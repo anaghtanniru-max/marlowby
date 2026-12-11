@@ -184,8 +184,9 @@ button:focus-visible {
 
 @media (max-width: 700px) {
   .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .nav-list {
@@ -200,6 +201,12 @@ button:focus-visible {
 
   .nav-list.open {
     display: flex;
+  }
+
+  .site-header nav{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
   }
 }
 
