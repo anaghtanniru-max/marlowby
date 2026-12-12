@@ -820,77 +820,89 @@ legend{
   border-left: 2px dashed var(--color-line);
 }
 
-/* Postage stamp: the dotted border in the paper color cuts the perforated edge */
+/* Postage stamp: white paper with perforated edges and a little landscape.
+   The holes are a grid of see-through circles in the white background;
+   the picture covers the middle ones, so only the half-circles on the edges show.
+   Width and height are multiples of 10px so the holes land exactly on the edges. */
 .stamp{
   position: absolute;
   top: 1.25rem;
   right: 1.5rem;
-  width: 88px;
-  height: 104px;
-  padding: 5px;
-  background-color: var(--color-light);
-  border: 6px dotted var(--color-paper);
-  box-shadow: 0 2px 6px rgba(22, 17, 94, 0.2);
-  transform: rotate(4deg);
+  width: 90px;
+  height: 110px;
+  padding: 7px;
+  background: radial-gradient(circle at 5px 5px, transparent 3px, var(--color-light) 3.4px) -5px -5px / 10px 10px;
+  filter: drop-shadow(0 1px 2px rgba(22, 17, 94, 0.3));
+  transform: rotate(3deg);
 }
 
+/* The picture: sun and two hills over a peach sky, drawn with gradients */
 .stamp-art{
+  position: relative;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, var(--color-secondary), var(--color-primary));
-  color: var(--color-highlight);
+  background:
+    radial-gradient(ellipse 85% 42% at 22% 100%, var(--color-primary) 98%, transparent 100%),
+    radial-gradient(ellipse 80% 55% at 88% 100%, var(--color-secondary) 98%, transparent 100%),
+    radial-gradient(circle at 66% 40%, var(--color-highlight) 0 10px, transparent 11px),
+    linear-gradient(180deg, #FFE3D6 0%, #FF9B7A 100%);
+  box-shadow: inset 0 0 0 1px rgba(22, 17, 94, 0.25);
   font-family: var(--font-accent);
   line-height: 1;
-  text-align: center;
 }
 
 .stamp-value{
-  font-size: 1.7rem;
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  font-size: 1rem;
+  color: var(--color-primary);
 }
 
-.stamp-name{
-  margin-top: 0.3rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
+.stamp-country{
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
   color: var(--color-light);
 }
 
-/* Round postmark with cancellation lines running across the stamp */
+/* Postmark: an SVG so the ring text can curve and the cancel lines can wave */
 .postmark{
   position: absolute;
-  top: 2.5rem;
-  right: 6.25rem;
-  width: 84px;
-  height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid rgba(22, 17, 94, 0.6);
-  border-radius: 50%;
-  color: rgba(22, 17, 94, 0.75);
-  font-family: var(--font-accent);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  text-align: center;
-  transform: rotate(-14deg);
+  top: 1.9rem;
+  right: 3.4rem;
+  width: 160px;
+  height: 80px;
+  transform: rotate(-8deg);
+  overflow: visible;
 }
 
-.postmark::after{
-  content: "";
-  position: absolute;
-  top: 28%;
-  left: 80%;
-  width: 96px;
-  height: 34px;
-  background: repeating-linear-gradient(
-    transparent 0 6px,
-    rgba(22, 17, 94, 0.4) 6px 8px
-  );
-  border-radius: 45%;
+.postmark-ring,
+.postmark-wave{
+  fill: none;
+  stroke: rgba(22, 17, 94, 0.6);
+  stroke-width: 2;
+}
+
+.postmark-ring-thin{
+  stroke-width: 1;
+}
+
+.postmark-curve,
+.postmark-date{
+  fill: rgba(22, 17, 94, 0.7);
+  font-family: var(--font-accent);
+}
+
+.postmark-curve{
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.postmark-date{
+  font-size: 11px;
+  text-anchor: middle;
 }
 
 /* Handwritten address on ruled lines */

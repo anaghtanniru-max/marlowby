@@ -202,13 +202,28 @@
 
             <!-- Decorative envelope front: hidden from screen readers -->
             <div class="gift-address" aria-hidden="true">
+              <!-- Postage stamp: a small landscape with a price and "USA", like a real stamp -->
               <div class="stamp">
                 <div class="stamp-art">
-                  <span class="stamp-value">USA</span>
-                  <span class="stamp-name">Marlowby</span>
+                  <span class="stamp-value">68¢</span>
+                  <span class="stamp-country">USA</span>
                 </div>
               </div>
-              <div class="postmark">Marlowby<br>Post<br>2027</div>
+              <!-- Postmark: round date stamp with wavy cancellation lines over the stamp -->
+              <svg class="postmark" viewBox="0 0 200 100" width="160" height="80">
+                <defs>
+                  <path id="postmark-ring" d="M50,50 m-31,0 a31,31 0 1,1 62,0 a31,31 0 1,1 -62,0"/>
+                </defs>
+                <circle cx="50" cy="50" r="44" class="postmark-ring"/>
+                <circle cx="50" cy="50" r="24" class="postmark-ring postmark-ring-thin"/>
+                <text class="postmark-curve"><textPath href="#postmark-ring">MARLOWBY · USA · MARLOWBY · USA ·</textPath></text>
+                <text x="50" y="49" class="postmark-date">JAN 1</text>
+                <text x="50" y="60" class="postmark-date">2027</text>
+                <path class="postmark-wave" d="M100,30 q10,-7 20,0 t20,0 t20,0 t20,0 t20,0"/>
+                <path class="postmark-wave" d="M100,43 q10,-7 20,0 t20,0 t20,0 t20,0 t20,0"/>
+                <path class="postmark-wave" d="M100,56 q10,-7 20,0 t20,0 t20,0 t20,0 t20,0"/>
+                <path class="postmark-wave" d="M100,69 q10,-7 20,0 t20,0 t20,0 t20,0 t20,0"/>
+              </svg>
               <p class="address-to">To:</p>
               <p class="address-line">Someone you love</p>
               <p class="address-line">Their front door</p>
