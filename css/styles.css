@@ -8,14 +8,16 @@
 :root {
   --color-primary: #16115E;    /* main brand color (navy) */
   --color-accent: #FF653F;     /* buttons and highlights (placeholder) */
-  --color-bg: #FFFFFF;         /* page background */
+  --color-bg: #F7F5F0;         /* page background */
   --color-text: #16115E;       /* body text */
   --color-light: #ffffff;
   --color-secondary: #3730AA;
   --color-highlight: #FFC85C;
+  --color-error: #B42318;
 
-  --font-heading: Bricolage Grotesque, Arial, sans-serif;   /* placeholder */
-  --font-body: Space Grotesk, Arial, sans-serif;           /* placeholder */
+  --font-heading: "Bricolage Grotesque", Arial, sans-serif;   
+  --font-body: "Space Grotesk", Arial, sans-serif;
+  --font-accent: "Staatliches", "Arial Narrow", sans-serif;           
 
   --max-width: 1140px;
   --radius: 8px;
@@ -59,7 +61,11 @@ a {
 
 /* Visible focus outline for keyboard users */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible, 
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible{
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -68,6 +74,10 @@ button:focus-visible {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+[hidden]{
+  display: none!important;
 }
 
 /* ----- 3. Skip link (hidden until focused) ----- */
@@ -146,9 +156,12 @@ button:focus-visible {
   color: var(--color-primary);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius);
+  border: none;
+  font: inherit;
   text-decoration: none;
   font-weight: bold;
   transition: transform 0.2s ease;
+  cursor: pointer;
 }
 
 .button:hover {
@@ -159,6 +172,13 @@ button:focus-visible {
 .hero {
   padding: 4rem 0;
   text-align: center;
+}
+
+.lead{
+  font-size: 1.25rem;
+  font-weight: 600;
+  max-width: 40rem;
+  margin: 0 auto;
 }
 
 /* ----- 7. Shared footer ----- */
@@ -237,6 +257,11 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
   }
+
+  /* Subscribe button fills the width so it's easy to tap */
+  #subscribe-form .button {
+    width: 100%;
+  }
 }
 
 /* Keep the footer at the bottom on short pages */
@@ -249,3 +274,280 @@ body {
 main {
   flex: 1;
 }
+
+/* ----- 9. Subscribe page ----- */
+.subscribe-layout{
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 701px) {
+  .subscribe-layout{
+    grid-template-columns: 2fr 1fr;
+  }
+  
+  .order-summary{
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+#thank-you{
+  grid-column: 1/-1;
+}
+
+.field{
+  margin-bottom: 1.5rem;
+}
+
+.field label{
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"], 
+select, 
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--color-text);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-light);
+}
+
+textarea{
+  resize: vertical;
+}
+
+.help{
+  font-size: 0.9rem;
+  margin: 0.35rem 0;
+  color: var(--color-secondary);
+}
+
+.error{
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.35rem 0 0;
+}
+
+.error:empty{
+  margin: 0;
+}
+
+[aria-invalid="true"]{
+  border-color: var(--color-error);
+}
+
+fieldset{
+  border: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+}
+
+legend{
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+
+.plan-cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+#plan-error{
+  grid-column: 1/-1;
+}
+
+.plan-card{
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background-color: var(--color-light);
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.25rem;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.plan-card:hover{
+  border-color: var(--color-accent);
+}
+
+.plan-card:has(input:checked){
+  border-color: var(--color-accent);
+  background-color: #FFF4EF;
+}
+
+.plan-card:has(input:focus-visible){
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.plan-card input{
+  accent-color: var(--color-accent);
+  align-self: flex-start;
+  margin: 0;
+}
+
+.plan-name,
+.plan-billing,
+.plan-shipping,
+.plan-feature{
+  display: block;
+}
+
+.plan-name{
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.plan-price{
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.price-amount{
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.price-term,
+.plan-billing,
+.plan-shipping{
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+}
+
+.plan-save{
+  font-family: var(--font-accent);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  align-self: flex-start;
+  background-color: var(--color-highlight);
+  color: var(--color-primary);
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+}
+
+.plan-features{
+  display: block;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-secondary);
+}
+
+.plan-feature{
+  font-size: 0.95rem;
+  padding: 0.2rem 0;
+}
+
+.plan-feature::before{
+  content: "✓";
+  color: var(--color-accent);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.plan-badge{
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  padding: 0.15rem 0.85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.gift-choice label{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 1.5rem;
+  cursor: pointer;
+}
+
+.gift-choice input{
+  accent-color: var(--color-accent);
+}
+
+#subscribe-form .button{
+  margin-top: 0.5rem;
+}
+
+.demo-note{
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  margin-top: 0.75rem;
+}
+
+.order-summary{
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background-color: var(--color-light);
+}
+
+.order-summary h2{
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+.summary-list{
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.summary-list li{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+.summary-list li:last-child{
+  border-bottom: none;
+  font-size: 1.15rem;
+  padding-top: 0.75rem;
+}
+
+.summary-note{
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+#thank-you{
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+#thank-you:focus {
+  outline: none;
+}
+

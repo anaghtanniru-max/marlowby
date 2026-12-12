@@ -26,3 +26,216 @@ if (menuButton && navList) {
         }
     });
 }
+
+// Subscribe page: summary, gift note, validation, thank-you
+const form = document.querySelector('#subscribe-form');
+
+if (form) {
+    form.noValidate = true;
+
+    //Finding each element of the form and storing it as a variable in one central place
+    
+    // Fields
+    const nameInput = document.querySelector('#name');
+    const emailInput = document.querySelector('#email');
+    const addressInput = document.querySelector('#address');
+    const monthSelect = document.querySelector('#month');
+    const giftNoteField = document.querySelector('#gift-note-field');
+    const giftNote = document.querySelector('#gift-note');
+    
+    // Error Messages
+    const nameError = document.querySelector('#name-error');
+    const emailError = document.querySelector('#email-error');
+    const addressError = document.querySelector('#address-error');
+    const planError = document.querySelector('#plan-error');
+    const monthError = document.querySelector('#month-error');
+    const giftNoteError = document.querySelector('#gift-note-error');
+    
+    // Summary Boxes
+    const summaryPlan = document.querySelector('#summary-plan');
+    const summaryCity = document.querySelector('#summary-city');
+    const summaryGift = document.querySelector('#summary-gift');
+    const summaryShipping = document.querySelector('#summary-shipping');
+    const summaryTotal = document.querySelector('#summary-total');
+    const summaryBox = document.querySelector('.order-summary');
+    
+    // Thank You Info
+    const thankYou = document.querySelector('#thank-you');
+    const thankYouName = document.querySelector('#thank-you-name');
+    const thankYouCity = document.querySelector('#thank-you-city');
+    const thankYouEmail = document.querySelector('#thank-you-email');
+    const subscribeIntro = document.querySelector('#subscribe-intro');
+
+    function updateSummary(){
+        const plan = form.querySelector('input[name="plan"]:checked');
+
+        if (plan) {
+            const price = Number(plan.dataset.price);
+            const shipping = Number(plan.dataset.shipping);
+
+            summaryPlan.textContent = plan.dataset.name;
+        
+            if (shipping === 0) {
+                summaryShipping.textContent = 'Free';
+            } else {
+                summaryShipping.textContent = '$' + shipping;
+            }
+
+            summaryTotal.textContent = '$' + (price + shipping);
+        }
+
+        else{
+            summaryPlan.textContent = 'Not selected';
+            summaryShipping.textContent = '$0';
+            summaryTotal.textContent = '$0';
+        }
+
+        const option = monthSelect.options[monthSelect.selectedIndex];
+        summaryCity.textContent = option.dataset.city || 'Not selected';
+            
+        const gift = form.querySelector('input[name="gift"]:checked');
+        summaryGift.textContent = gift.value === 'yes'? 'Yes' : 'No';
+    }
+
+    function updateGiftNote() {
+        const gift = form.querySelector('input[name="gift"]:checked');
+        const isGift = gift.value === 'yes';
+
+        giftNoteField.hidden = !isGift;
+
+        if (!isGift) {
+            clearError(giftNote, giftNoteError);
+        }
+    }
+
+    function showError(input, errorEL, message) {
+        errorEL.textContent = message;
+        if (input) {
+            input.setAttribute('aria-invalid', 'true');
+        }
+    }
+
+    function clearError(input, errorEL) {
+        errorEL.textContent = '';
+        if (input) {
+            input.removeAttribute('aria-invalid');
+        }
+    }
+
+    function validateForm() {
+        let isValid = true;
+        let firstInvalid = null;
+
+        if (nameInput.value.trim() === '') {
+            showError(nameInput, nameError, 'Please enter your full name.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = nameInput; }
+        } else {
+            clearError(nameInput, nameError);
+        }
+
+        if (emailInput.value.trim() === '') {
+            showError(emailInput, emailError, 'Please enter your email address.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = emailInput; }
+        } else if(emailInput.validity.typeMismatch) {
+            showError(emailInput, emailError, 'Enter an email like name@example.com.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = emailInput; }
+        } else {
+            clearError(emailInput, emailError);
+        }
+
+        if (addressInput.value.trim() === '') {
+            showError(addressInput, addressError, 'Please enter your shipping address.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = addressInput; }
+        } else {
+            clearError(addressInput, addressError);
+        }
+
+        if (!form.querySelector('input[name="plan"]:checked')) {
+            showError(null, planError, 'Please choose a plan.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = form.querySelector('input[name="plan"]'); }
+        } else {
+            clearError(null, planError);
+        }
+
+        if (monthSelect.value === '') {
+            showError(monthSelect, monthError, 'Please choose a start month.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = monthSelect; }
+        } else {
+            clearError(monthSelect, monthError);
+        }
+
+        const isGift = form.querySelector('input[name="gift"]:checked').value === 'yes';
+        if (isGift && giftNote.value.trim() === '') {
+            showError(giftNote, giftNoteError, 'Add a gift message, or choose No.');
+            isValid = false;
+            if (!firstInvalid) { firstInvalid = giftNote; }
+        } else {
+            clearError(giftNote, giftNoteError);
+        }
+
+        if (firstInvalid) {
+            firstInvalid.focus();
+        }
+
+        return isValid;
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!validateForm()) {
+            return;
+        }
+
+        thankYouName.textContent = nameInput.value.trim().split(' ')[0];
+        thankYouCity.textContent = monthSelect.options[monthSelect.selectedIndex].dataset.city;
+        thankYouEmail.textContent = emailInput.value.trim();
+
+        form.hidden = true;
+        summaryBox.hidden = true;
+        subscribeIntro.hidden = true;
+        thankYou.hidden = false;
+
+        thankYou.focus();
+    });
+
+    form.addEventListener('input', function (event) {
+        const field = event.target;
+        if (!field.id) { return; }
+
+        const errorEl = document.querySelector('#' + field.id + '-error');
+        if (errorEl && field.value.trim() !== '') {
+            clearError(field, errorEl);
+        }
+    });
+
+    form.addEventListener('change', function() {
+        updateSummary();
+        updateGiftNote();
+
+        if (form.querySelector('input[name="plan"]:checked')) {
+            clearError(null, planError);
+        }
+
+        if (monthSelect.value !== '') {
+            clearError(monthSelect, monthError);
+        }
+    });
+
+    const chosen = new URLSearchParams(window.location.search).get('plan');
+    if (chosen) {
+        const match = form.querySelector('input[name="plan"][value="' + chosen + '"]');
+        if (match) {
+            match.checked = true;
+        }
+    }
+    
+    updateSummary();
+    updateGiftNote();
+}
