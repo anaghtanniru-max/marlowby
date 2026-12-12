@@ -239,3 +239,26 @@ if (form) {
     updateSummary();
     updateGiftNote();
 }
+
+// Plans page: price toggle for per box and total
+const priceToggle = document.querySelector('.price-toggle');
+
+if (priceToggle) {
+    priceToggle.hidden = false;
+    const toggleButtons = priceToggle.querySelectorAll('.toggle-btn');
+    const priceItems = document.querySelectorAll('[data-per-box]');
+    
+    toggleButtons.forEach(function (button) {
+        button.addEventListener('click', function(){
+            const view = button.dataset.view;
+            
+            toggleButtons.forEach(function (otherButton) {
+                otherButton.setAttribute('aria-pressed', String(otherButton === button));
+            });
+
+            priceItems.forEach(function(item) {
+                item.textContent = view === 'total' ? item.dataset.total : item.dataset.perBox;
+            });
+        });
+    });
+}

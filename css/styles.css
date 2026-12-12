@@ -14,10 +14,13 @@
   --color-secondary: #3730AA;
   --color-highlight: #FFC85C;
   --color-error: #B42318;
+  --color-paper: #FFFBF2;      /* letter paper on the gift envelope */
+  --color-line: #E8E1D3;       /* soft dividers (table rows, letter lines) */
 
   --font-heading: "Bricolage Grotesque", Arial, sans-serif;   
   --font-body: "Space Grotesk", Arial, sans-serif;
-  --font-accent: "Staatliches", "Arial Narrow", sans-serif;           
+  --font-accent: "Staatliches", "Arial Narrow", sans-serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;   /* handwritten address on the gift envelope */           
 
   --max-width: 1140px;
   --radius: 8px;
@@ -551,3 +554,538 @@ legend{
   outline: none;
 }
 
+/* ----- 10. Plans page ----- */
+.img-slot{
+  border: 2px dashed var(--color-secondary);
+  border-radius: var(--radius);
+  background-color: #FFF4EF;
+}
+
+.img-slot-icon{
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 0.75rem;
+}
+
+.plan-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding-top: 1rem;
+  align-items: stretch;
+}
+
+.plan-grid .plan-card{
+  cursor: auto;
+}
+
+.plan-grid .plan-card h2,
+.plan-grid .plan-card p{
+  margin: 0;
+}
+
+.plan-grid .plan-features{
+  list-style: none;
+  padding-left: 0;
+}
+
+.plan-card .button{
+  margin-top: auto;
+  text-align: center;
+  min-height: 44px;
+}
+
+.plan-card--featured{
+  border-color: var(--color-accent);
+}
+
+.price-toggle{
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.toggle-btn{
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-light);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.toggle-btn[aria-pressed="true"]{
+  background-color: var(--color-primary);
+  color: var(--color-light);
+}
+
+.toggle-btn:hover{
+  border-color: var(--color-accent);
+}
+
+/* ----- Comparison table -----
+   White card with a soft shadow, a highlighted "Best value" column,
+   striped rows, a hover highlight, and a first column that stays put
+   when the table scrolls sideways on phones. */
+.compare{
+  margin-top: 4rem;
+}
+
+.compare h2{
+  margin-bottom: 1rem;
+}
+
+.table-wrap{
+  overflow-x: auto;
+  background-color: var(--color-light);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(22, 17, 94, 0.08);
+}
+
+.table-wrap:focus-visible{
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.compare table{
+  width: 100%;
+  min-width: 640px;
+  /* "separate" with no spacing keeps borders crisp on the sticky first column */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.compare caption{
+  text-align: left;
+  font-weight: 600;
+  padding: 1.1rem 1.25rem;
+  color: var(--color-secondary);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.compare th,
+.compare td{
+  padding: 0.9rem 1.1rem;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.2s ease;
+}
+
+/* Row labels and the top-left header stay left-aligned */
+.compare th[scope="row"],
+.compare thead th:first-child{
+  text-align: left;
+}
+
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td{
+  border-bottom: none;
+}
+
+/* Header row: navy, with the featured plan in orange */
+.compare thead th{
+  background-color: var(--color-primary);
+  color: var(--color-light);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+.compare thead th:nth-child(4){
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.compare thead th:nth-child(4)::after{
+  content: "Best value";
+  display: block;
+  font-family: var(--font-accent);
+  font-weight: 400;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+/* Rows: white, striped, and highlighted on hover.
+   Cells are see-through, so the row color shows behind them. */
+.compare tbody tr{
+  background-color: var(--color-light);
+  transition: background-color 0.2s ease;
+}
+
+.compare tbody tr:nth-child(even){
+  background-color: #FBF8F2;
+}
+
+.compare tbody tr:hover{
+  background-color: #FFF1DA;
+}
+
+/* Row labels */
+.compare tbody th{
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: inherit;   /* solid, so scrolled cells slide underneath */
+}
+
+/* The featured column gets a light orange tint over the row color */
+.compare tbody td:nth-child(4){
+  background-color: rgba(255, 101, 63, 0.09);
+  font-weight: 600;
+}
+
+/* The price row stands out */
+.compare tbody tr:first-child td{
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* First column stays visible while the table scrolls sideways */
+.compare th[scope="row"],
+.compare thead th:first-child{
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--color-line);
+}
+
+/* Phones: let row labels wrap so the pinned column doesn't hog the screen */
+@media (max-width: 700px) {
+  .compare tbody th{
+    white-space: normal;
+    min-width: 8.5rem;
+  }
+}
+
+.policy-note{
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  font-style: italic;
+  margin-top: 0.75rem;
+}
+
+/* ----- Gift section: an airmail envelope -----
+   The striped border is the envelope's background showing around the letter.
+   Left side: the message. Right side: stamp, postmark and a handwritten address. */
+.gift{
+  margin-top: 4rem;
+}
+
+.gift-box{
+  padding: 10px;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-accent) 0 14px,
+    var(--color-paper) 14px 28px,
+    var(--color-secondary) 28px 42px,
+    var(--color-paper) 42px 56px
+  );
+  box-shadow: 0 14px 32px rgba(22, 17, 94, 0.16);
+}
+
+.gift-letter{
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background-color: var(--color-paper);
+  border-radius: 4px;
+}
+
+.gift-message{
+  padding: 2.5rem 2rem;
+}
+
+.gift-message h2{
+  margin-top: 0;
+}
+
+.gift-message p{
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+}
+
+.gift-address{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 16rem;
+  padding: 2rem 2rem 2.25rem;
+  border-left: 2px dashed var(--color-line);
+}
+
+/* Postage stamp: the dotted border in the paper color cuts the perforated edge */
+.stamp{
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 88px;
+  height: 104px;
+  padding: 5px;
+  background-color: var(--color-light);
+  border: 6px dotted var(--color-paper);
+  box-shadow: 0 2px 6px rgba(22, 17, 94, 0.2);
+  transform: rotate(4deg);
+}
+
+.stamp-art{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--color-secondary), var(--color-primary));
+  color: var(--color-highlight);
+  font-family: var(--font-accent);
+  line-height: 1;
+  text-align: center;
+}
+
+.stamp-value{
+  font-size: 1.7rem;
+}
+
+.stamp-name{
+  margin-top: 0.3rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--color-light);
+}
+
+/* Round postmark with cancellation lines running across the stamp */
+.postmark{
+  position: absolute;
+  top: 2.5rem;
+  right: 6.25rem;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(22, 17, 94, 0.6);
+  border-radius: 50%;
+  color: rgba(22, 17, 94, 0.75);
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-14deg);
+}
+
+.postmark::after{
+  content: "";
+  position: absolute;
+  top: 28%;
+  left: 80%;
+  width: 96px;
+  height: 34px;
+  background: repeating-linear-gradient(
+    transparent 0 6px,
+    rgba(22, 17, 94, 0.4) 6px 8px
+  );
+  border-radius: 45%;
+}
+
+/* Handwritten address on ruled lines */
+.address-to{
+  margin: 0 0 0.25rem;
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary);
+}
+
+.address-line{
+  margin: 0;
+  padding: 0 0.25rem;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  line-height: 1.45;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-line);
+  transform: rotate(-1.5deg);
+}
+
+/* Phones: message on top, address below */
+@media (max-width: 700px) {
+  .gift-letter{
+    grid-template-columns: 1fr;
+  }
+
+  .gift-message{
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+
+  .gift-message p{
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gift-address{
+    min-height: 14rem;
+    padding: 2rem 1.25rem 2rem;
+    border-left: none;
+    border-top: 2px dashed var(--color-line);
+  }
+}
+
+/* ----- 11. Animations and transitions -----
+   Page-load fades, scroll reveals (classes added by js/animations.js,
+   so without JavaScript everything simply shows), and smooth hovers.
+   Everything here is switched off for people who ask for reduced motion. */
+html{
+  scroll-behavior: smooth;
+}
+
+@keyframes fade-in{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+@keyframes fade-up{
+  from{ opacity: 0; transform: translateY(16px); }
+  to{ opacity: 1; transform: none; }
+}
+
+@keyframes slide-down{
+  from{ opacity: 0; transform: translateY(-8px); }
+  to{ opacity: 1; transform: none; }
+}
+
+@keyframes pop-in{
+  from{ opacity: 0; transform: scale(0.96); }
+  to{ opacity: 1; transform: none; }
+}
+
+@keyframes price-swap{
+  from{ opacity: 0; transform: translateY(6px); }
+  to{ opacity: 1; transform: none; }
+}
+
+@keyframes value-flash{
+  from{ background-color: var(--color-highlight); }
+  to{ background-color: transparent; }
+}
+
+/* Page load: header fades in, hero text rises in */
+.site-header{
+  animation: fade-in 0.4s ease both;
+}
+
+.hero h1{
+  animation: fade-up 0.7s ease both;
+}
+
+.hero h1 ~ *{
+  animation: fade-up 0.7s ease 0.15s both;
+}
+
+/* Scroll reveal */
+.reveal{
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+/* Smooth hovers and state changes */
+.button{
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover{
+  box-shadow: 0 6px 14px rgba(22, 17, 94, 0.18);
+}
+
+.button:active{
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.nav-list a{
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.plan-card{
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(22, 17, 94, 0.12);
+}
+
+.toggle-btn{
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+input,
+select,
+textarea{
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Price toggle: prices slide in when they change (class added by js/animations.js) */
+.price-swap{
+  animation: price-swap 0.35s ease;
+}
+
+/* Order summary: a value briefly highlights when it changes */
+.value-flash{
+  animation: value-flash 0.9s ease;
+  border-radius: 4px;
+}
+
+/* Things that appear: they animate each time they're shown */
+#gift-note-field{
+  animation: slide-down 0.3s ease;
+}
+
+.error:not(:empty){
+  animation: fade-in 0.25s ease;
+}
+
+#thank-you{
+  animation: pop-in 0.5s ease both;
+}
+
+@media (max-width: 700px) {
+  .nav-list.open{
+    animation: slide-down 0.25s ease;
+  }
+}
+
+/* Reduced motion: no movement, everything shows immediately */
+@media (prefers-reduced-motion: reduce) {
+  html{
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .reveal{
+    opacity: 1;
+    transform: none;
+  }
+}

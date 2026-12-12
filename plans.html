@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare Marlowby subscription plans and find the box that fits you.">
-  <title>Plans & Pricing | Marlowby</title>
+  <meta name="description" content="Compare Marlowby plans from $30 to $35 a box. Choose monthly, 3 months, or a full year, and send any plan as a gift.">
+  <title>Plans and Pricing | Marlowby</title>
 
   <!--Link to Fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -39,11 +39,183 @@
   <!-- ===== END SHARED HEADER ===== -->
 
   <main id="main">
-    <!-- Page content goes here. Each page gets exactly one <h1>. -->
     <section class="hero">
       <div class="container">
-        <h1>Plans & Pricing</h1>
-        <p>Content coming soon</p>
+        <h1>Find the Plan that Fits You</h1>
+        <p class="lead">Every plan brings a new city to your door. Pick the way you like to explore.</p>
+      </div>
+    </section>
+
+    <div class="plans">
+      <div class="container">
+        <div class="price-toggle" role="group" aria-label="Show prices as" hidden>
+          <button type="button" class="toggle-btn" data-view="per-box" aria-pressed="true">Price per box</button>
+          <button type="button" class="toggle-btn" data-view="total" aria-pressed="false">Total price</button>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <!-- Card 1, Explorer-->
+            <!-- <img src="images/icons/icon-plan-small.svg" alt="Small box icon" width="96" height="96" class="img-slot-icon"> -->
+            <div class="img-slot img-slot-icon" role="img" aria-label="Small box icon"></div>
+            <h2 class="plan-name">The Explorer</h2>
+            
+            <p class="plan-price">
+              <span class="price-amount" data-per-box="$35" data-total="$35">$35</span>
+              <span class="price-term" data-per-box="per box" data-total="per month">per box</span>
+            </p>
+            <p class="plan-billing">billed monthly</p>
+            <p class="plan-shipping">+ $6 shipping</p>
+
+            <ul class="plan-features">
+              <li class="plan-feature">4 to 5 local items each month</li>
+              <li class="plan-feature">City guide card and maker story card</li>
+              <li class="plan-feature">Skip a month when you need to</li>
+              <li class="plan-feature">Cancel anytime</li>
+            </ul>
+
+            <a class="button" href="subscribe.html?plan=explorer">Choose The Explorer</a>
+          </article>
+          <article class="plan-card">
+            <!-- Card 2, The Season-->
+            <!-- <img src="images/icons/icon-plan-medium.svg" alt="Medium box icon" width="96" height="96" class="img-slot-icon"> -->
+            <div class="img-slot img-slot-icon" role="img" aria-label="Medium box icon"></div>
+            <h2 class="plan-name">The Season</h2>
+            
+            <p class="plan-price">
+              <span class="price-amount" data-per-box="$33" data-total="$99">$33</span>
+              <span class="price-term" data-per-box="per box" data-total="for 3 months">per box</span>
+            </p>
+            <p class="plan-billing">billed $99 every 3 months</p>
+            <p><span class="plan-save">Save $6</span></p>
+
+            <ul class="plan-features">
+              <li class="plan-feature">4 to 5 local items per box</li>
+              <li class="plan-feature">Free shipping</li>
+              <li class="plan-feature">City guide card and maker story card</li>
+              <li class="plan-feature">Skip a month when you need to</li>
+            </ul>
+
+            <a class="button" href="subscribe.html?plan=season">Choose The Season</a>
+          </article>
+          <article class="plan-card plan-card--featured">
+            <!-- Card 3, The Full Year-->
+            <span class="plan-badge">Best value</span>
+            <!-- <img src="images/icons/icon-plan-large.svg" alt="Large box icon" width="96" height="96" class="img-slot-icon"> -->
+            <div class="img-slot img-slot-icon" role="img" aria-label="Large box icon"></div>
+            <h2 class="plan-name">The Full Year</h2>
+            
+            <p class="plan-price">
+              <span class="price-amount" data-per-box="$30" data-total="$360">$30</span>
+              <span class="price-term" data-per-box="per box" data-total="for 12 months">per box</span>
+            </p>
+            <p class="plan-billing">billed $360 yearly</p>
+            <p><span class="plan-save">Save $60</span></p>
+
+            <ul class="plan-features">
+              <li class="plan-feature">5 to 6 local items per box</li>
+              <li class="plan-feature">Free shipping</li>
+              <li class="plan-feature">Bonus maker gift</li>
+              <li class="plan-feature">City poster set</li>
+            </ul>
+
+            <a class="button" href="subscribe.html?plan=year">Choose The Full Year</a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <section class="compare">
+      <div class="container">
+        <h2>Compare the plans</h2>
+        
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Plan comparison table">
+          <table>
+            <caption>Marlowby plans compared by price, box size, and extras.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Plan features</th>
+                <th scope="col">The Explorer</th>
+                <th scope="col">The Season</th>
+                <th scope="col">The Full Year</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th scope="row">Price</th>
+                <td>$35 per month</td>
+                <td>$99 for 3 months</td>
+                <td>$360 for 12 months</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Cost per box</th>
+                <td>$35</td>
+                <td>$33</td>
+                <td>$30</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Savings compared with monthly</th>
+                <td>None</td>
+                <td>$6</td>
+                <td>$60</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Items per box</th>
+                <td>4 to 5</td>
+                <td>4 to 5</td>
+                <td>5 to 6</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Shipping cost</th>
+                <td>$6 per box</td>
+                <td>Free</td>
+                <td>Free</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Extras</th>
+                <td>Cancel anytime</td>
+                <td>None</td>
+                <td>Bonus maker gift and city poster set</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="policy-note">Skip or cancel anytime before the 15th; boxes ship on the 1st.</p>
+      </div>
+    </section>
+
+    <section class="gift">
+      <div class="container">
+        <div class="gift-box">
+          <div class="gift-letter">
+            <div class="gift-message">
+              <h2>Give Marlowby as a Gift</h2>
+              <p>Any plan can be a gift, and we'll tuck in a printed card with your note. Add your recipient's address when you subscribe, and we'll ship it for you.</p>
+              <a class="button" href="subscribe.html">Send a gift</a>
+            </div>
+
+            <!-- Decorative envelope front: hidden from screen readers -->
+            <div class="gift-address" aria-hidden="true">
+              <div class="stamp">
+                <div class="stamp-art">
+                  <span class="stamp-value">USA</span>
+                  <span class="stamp-name">Marlowby</span>
+                </div>
+              </div>
+              <div class="postmark">Marlowby<br>Post<br>2027</div>
+              <p class="address-to">To:</p>
+              <p class="address-line">Someone you love</p>
+              <p class="address-line">Their front door</p>
+              <p class="address-line">Anywhere, USA</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -58,6 +230,7 @@
 
   <!--JS Link-->
   <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
 
 </body>
 </html>
