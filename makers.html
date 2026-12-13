@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet the small businesses and makers featured in Marlowby boxes.">
+  <meta name="description"
+    content="Meet the small batch of makers behind every Marlowby box and see how your subscription supports local businesses.">
   <title>Local Makers | Marlowby</title>
 
   <!--Link to Fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -20,6 +24,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
 </head>
+
 <body>
   <!-- Lets keyboard users jump past the menu (accessibility) -->
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,7 +37,7 @@
         Marlowby
       </a>
       <nav aria-label="Main navigation">
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
         <ul class="nav-list" id="nav-list">
           <!-- On each page, move class="active" and aria-current="page" to that page's link -->
           <li><a href="index.html">Home</a></li>
@@ -49,9 +54,105 @@
   <!-- ===== END SHARED HEADER ===== -->
 
   <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Meet the Makers Behind Your Box</h1>
+        <p class="lead">Small businesses make every Marlowby box special. We work with local makers because their
+          products come with stories, and we want those stories to travel. Every box helps a maker grow.</p>
+        <p class="fiction-note">(The makers on this page are fictional examples created for this project)</p>
+      </div>
+    </section>
+
     <div class="container">
-      <h1>Local Makers</h1>
-      <p>Content coming soon</p>
+      <div class="makers">
+        <div class="maker-grid">
+          <article class="maker-card">
+            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+            <div class="img-slot img-slot--maker" role="img"
+              aria-label="Photo of a woman stirring a pot of green chile salsa in a bright kitchen"></div>
+            <p class="maker-city">Albuquerque, New Mexico</p>
+            <h2>Mesa Verde Chile Co.</h2>
+            <p class="maker-products">Green chile salsa and blue corn pancake mix</p>
+            <p class="maker-story">Marisol started roasting chile in her family’s backyard every fall. Friends kept
+              asking for jars, so she turned her kitchen recipes into a small business. Today she makes each batch by
+              hand. </p>
+            <blockquote class="maker-quote">
+              <p>“Every jar tastes like the roasting season at home.”</p>
+            </blockquote>
+          </article>
+
+          <article class="maker-card">
+            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+            <div class="img-slot img-slot--maker" role="img" aria-label="Hands mixing red spices in a ceramic bowl">
+            </div>
+            <p class="maker-city">Boise, Idaho</p>
+            <h2>Lauburu Kitchen</h2>
+            <p class="maker-products">Chorizo seasoning</p>
+            <p class="maker-story">Ane learned to season chorizo from her grandmother, whose family comes from the
+              Basque Country. She carefully mixes hot paprika, garlic, and other spices by hand in her small Boise
+              kitchen.</p>
+            <blockquote class="maker-quote">
+              <p>“Every pinch carries a little of the old country.”</p>
+            </blockquote>
+          </article>
+
+          <article class="maker-card">
+            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+            <div class="img-slot img-slot--maker" role="img"
+              aria-label="Photo of Jars of Cajun spice blend lined up on a kitchen counter"></div>
+            <p class="maker-city">Lafayette, Louisiana</p>
+            <h2>Bayou Bell Kitchen</h2>
+            <p class="maker-products">Cajun spice blend</p>
+            <p class="maker-story">Celeste grew up cooking beside her grandfather, who mixed spices by feel. She
+              measured his recipe, wrote it down and now shares it with neighbors and Marlowby subscribers.</p>
+            <blockquote class="maker-quote">
+              <p>“Good spice brings the whole family to the table.”</p>
+            </blockquote>
+          </article>
+
+          <article class="maker-card">
+            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+            <div class="img-slot img-slot--maker" role="img"
+              aria-label="Almond trees in bloom beside a jar of almond butter"></div>
+            <p class="maker-city">Modesto, California</p>
+            <h2>Blossom Row Orchards</h2>
+            <p class="maker-products">Almond butter and dried fruit</p>
+            <p class="maker-story">The Reyes family has grown almonds near Modesto for three generations. Daniela, the
+              oldest daughter, roasts the almonds before grinding them into a smooth butter, and also dries fruit from
+              neighboring farms.</p>
+            <blockquote class="maker-quote">
+              <p>"We grow it, roast it, and jar it ourselves."</p>
+            </blockquote>
+          </article>
+        </div>
+      </div>
+
+      <section class="impact" aria-labelledby="impact-heading">
+        <h2 id="impact-heading">Our Impact</h2>
+
+        <ul class="impact-grid">
+          <li class="impact-stat">
+            <span class="impact-number">48</span>
+            <span class="impact-label">makers supported</span>
+          </li>
+          <li class="impact-stat">
+            <span class="impact-number">12</span>
+            <span class="impact-label">cities featured</span>
+          </li>
+          <li class="impact-stat">
+            <span class="impact-number">$120,000+</span>
+            <span class="impact-label">paid to local businesses</span>
+          </li>
+        </ul>
+        <p class="fiction-note">Sample figures (made-up numbers for this project)</p>
+      </section>
+
+      <section class="page-cta" aria-labelledby="become-heading">
+        <h2 id="become-heading">Become a Maker</h2>
+        <p>Do you run a small, local business? We would love to meet you. Tell us about your products and your story,
+          and we may feature you in a future box.</p>
+        <a class="button" href="about.html#contact">Become a maker</a>
+      </section>
     </div>
   </main>
 
@@ -100,4 +201,5 @@
   <script src="js/animations.js"></script>
 
 </body>
+
 </html>

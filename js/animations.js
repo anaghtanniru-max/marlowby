@@ -33,7 +33,10 @@ const revealSelectors = [
     '.city-grid > .city-card',
     '.fiction-note',
     '.coming-soon h2',
-    '.tile-grid > .city-tile'
+    '.tile-grid > .city-tile',
+    '.maker-grid > .maker-card',
+    '.impact h2',
+    '.impact-grid > .impact-stat'
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
