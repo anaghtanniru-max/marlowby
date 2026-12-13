@@ -31,7 +31,7 @@
         Marlowby
       </a>
       <nav aria-label="Main navigation">
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
         <ul class="nav-list" id="nav-list">
           <!-- On each page, move class="active" and aria-current="page" to that page's link -->
           <li><a href="index.html">Home</a></li>
@@ -86,7 +86,7 @@
               <span class="plan-name">The Explorer</span>
               <span class="plan-price">
                 <span class="price-amount">$35</span>
-                <span class="price-term">a box</span>
+                <span class="price-term">per box</span>
               </span>
               <span class="plan-billing">billed monthly</span>
               <span class="plan-shipping">+ $6 shipping</span>
@@ -102,7 +102,7 @@
               <span class="plan-name">The Season</span>
               <span class="plan-price">
                 <span class="price-amount">$33</span>
-                <span class="price-term">a box</span>
+                <span class="price-term">per box</span>
               </span>
               <span class="plan-billing">billed $99 every 3 months</span>
               <span class="plan-save">Save $6</span>
@@ -115,11 +115,11 @@
             </label>
             <label class="plan-card">
               <input type="radio" name="plan" value="year" data-price="360" data-name="The Full Year" required aria-describedby="plan-error" data-shipping="0">
-              <span class="plan-badge">Best Value</span>
+              <span class="plan-badge">Best value</span>
               <span class="plan-name">The Full Year</span>
               <span class="plan-price">
                 <span class="price-amount">$30</span>
-                <span class="price-term">a box</span>
+                <span class="price-term">per box</span>
               </span>
               <span class="plan-billing">billed $360 yearly</span>
               <span class="plan-save">Save $60</span>
@@ -141,6 +141,7 @@
               <option value="2027-02" data-city="Lafayette">February 2027: Lafayette</option>
               <option value="2027-03" data-city="Boise">March 2027: Boise</option>
               <option value="2027-04" data-city="Modesto">April 2027: Modesto</option>
+              <option value="2027-05" data-city="Tucson">May 2027: Tucson</option>
             </select>
             <p class="error" id="month-error"></p>
           </div>
@@ -173,7 +174,7 @@
             <li>Plan: <span id="summary-plan">Not selected</span></li>
             <li>First city: <span id="summary-city">Not selected</span></li>
             <li>Gift: <span id="summary-gift">No</span></li>
-            <li> Shipping: <span id="summary-shipping">$0</span></li>
+            <li>Shipping: <span id="summary-shipping">$0</span></li>
             <li><strong>Total:</strong> <span id="summary-total">$0</span></li>
           </ul>
           <p class="summary-note">Your first box will ship on the 1st of your start month, and we'll email you a tracking number to stay updated.</p>

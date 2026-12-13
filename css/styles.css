@@ -16,6 +16,11 @@
   --color-error: #B42318;
   --color-paper: #FFFBF2;      /* letter paper on the gift envelope */
   --color-line: #E8E1D3;       /* soft dividers (table rows, letter lines) */
+  --color-tint: #FFF4EF;       /* light orange tint for selected cards and slots */
+  --color-row-alt: #FBF8F2;    /* alternating comparison table row */
+  --color-row-hover: #FFF1DA;  /* hovered comparison table row */
+  --color-sky-top: #FFE3D6;    /* gift stamp sky gradient top */
+  --color-sky-bottom: #FF9B7A; /* gift stamp sky gradient bottom */
 
   --font-heading: "Bricolage Grotesque", Arial, sans-serif;   
   --font-body: "Space Grotesk", Arial, sans-serif;
@@ -313,7 +318,7 @@ summary:focus-visible{
     padding: 0.85rem;
   }
 
-  .nav-list a.active {
+  .nav-list a.active:not(.nav-cta) {
     border-bottom: 1px solid var(--color-secondary);
     color: var(--color-highlight);
     font-weight: 600;
@@ -463,7 +468,7 @@ legend{
 
 .plan-card:has(input:checked){
   border-color: var(--color-accent);
-  background-color: #FFF4EF;
+  background-color: var(--color-tint);
 }
 
 .plan-card:has(input:focus-visible){
@@ -629,7 +634,7 @@ legend{
 .img-slot{
   border: 2px dashed var(--color-secondary);
   border-radius: var(--radius);
-  background-color: #FFF4EF;
+  background-color: var(--color-tint);
 }
 
 .img-slot-icon{
@@ -790,11 +795,11 @@ legend{
 }
 
 .compare tbody tr:nth-child(even){
-  background-color: #FBF8F2;
+  background-color: var(--color-row-alt);
 }
 
 .compare tbody tr:hover{
-  background-color: #FFF1DA;
+  background-color: var(--color-row-hover);
 }
 
 /* Row labels */
@@ -915,7 +920,7 @@ legend{
     radial-gradient(ellipse 85% 42% at 22% 100%, var(--color-primary) 98%, transparent 100%),
     radial-gradient(ellipse 80% 55% at 88% 100%, var(--color-secondary) 98%, transparent 100%),
     radial-gradient(circle at 66% 40%, var(--color-highlight) 0 10px, transparent 11px),
-    linear-gradient(180deg, #FFE3D6 0%, #FF9B7A 100%);
+    linear-gradient(180deg, var(--color-sky-top) 0%, var(--color-sky-bottom) 100%);
   box-shadow: inset 0 0 0 1px rgba(22, 17, 94, 0.25);
   font-family: var(--font-accent);
   line-height: 1;
@@ -1044,7 +1049,7 @@ legend{
   content: "Step " counter(step);
   display: block;
   font-family: var(--font-accent);
-  color: var(--color-accent);
+  color: var(--color-secondary);
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
 }

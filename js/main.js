@@ -14,7 +14,7 @@ if (menuButton && navList) {
     menuButton.addEventListener('click', function () {
         navList.classList.toggle('open');
         const isOpen = navList.classList.contains('open');
-        menuButton.setAttribute('aria-expanded', isOpen);
+        menuButton.setAttribute('aria-expanded', String(isOpen));
         menuButton.textContent = isOpen ? 'Close' : 'Menu';
     });
 
@@ -230,10 +230,11 @@ if (form) {
 
     const chosen = new URLSearchParams(window.location.search).get('plan');
     if (chosen) {
-        const match = form.querySelector('input[name="plan"][value="' + chosen + '"]');
-        if (match) {
-            match.checked = true;
-        }
+        form.querySelectorAll('input[name="plan"]').forEach(function (radio) {
+            if (radio.value === chosen) {
+                radio.checked = true;
+            }
+        });
     }
     
     updateSummary();

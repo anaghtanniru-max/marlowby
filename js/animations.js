@@ -1,7 +1,7 @@
 // Marlowby animations: scroll reveals, price-toggle swap and order-summary highlights.
 // Everything here is decoration. Without JavaScript the page still shows normally,
 // and people who ask their device for reduced motion get no movement at all.
-// The matching CSS is in section 11 of css/styles.css.
+// The matching CSS is in section 12 of css/styles.css.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -111,6 +111,7 @@ if (stepList && !reduceMotion && 'IntersectionObserver' in window) {
         const direction = chooseStepDirection();
 
         if (direction === 'across') {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
             // One row: as soon as the row is in view, all cards go left to right
             steps.forEach(function (step, index) {
                 if (step.classList.contains('step-reveal') && !step.classList.contains('is-visible')) {
@@ -144,9 +145,12 @@ if (stepList && !reduceMotion && 'IntersectionObserver' in window) {
 
 // ----- 3. Plans page: prices slide in when the toggle changes them -----
 const toggleButtonsForAnimation = document.querySelectorAll('.toggle-btn');
+let currentView = 'per-box';
 
 toggleButtonsForAnimation.forEach(function (button) {
     button.addEventListener('click', function () {
+        if (button.dataset.view === currentView) { return; }
+        currentView = button.dataset.view;
         if (reduceMotion) { return; }
         document.querySelectorAll('.plan-grid .plan-price').forEach(function (price) {
             replayAnimation(price, 'price-swap');
