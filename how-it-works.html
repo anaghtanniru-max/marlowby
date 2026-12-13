@@ -12,6 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Link to Favicon -->
+  <link rel="icon" href="images/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
 </head>
 <body>
   <!-- Lets keyboard users jump past the menu (accessibility) -->
@@ -20,7 +26,10 @@
   <!-- ===== SHARED HEADER: copy this exact block onto every page ===== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html">Marlowby</a>
+      <a class="logo" href="index.html">
+        <img src="images/logo/marlowby-logo-transparent.svg" alt="" width="44" height="42">
+        Marlowby
+      </a>
       <nav aria-label="Main navigation">
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
         <ul class="nav-list" id="nav-list">
@@ -41,7 +50,36 @@
   <main id="main">
     <div class="container">
       <h1>How It Works</h1>
-      <p>Content coming soon.</p>
+      <section class="steps-section" aria-labelledby="steps-heading">
+        <h2 id="steps-heading">Five steps to your next city</h2>
+        <ol class="steps">
+          <li class="step">
+            <img src="images/icons/icon-step-1.svg" alt="" width="96" height="96">
+            <h3>Pick your plan.</h3>
+            <p>Choose monthly, 3 months, or a full year. Any plan can be sent as a gift.</p>
+          </li>
+          <li class="step">
+            <img src="images/icons/icon-step-2.svg" alt="" width="96" height="96">
+            <h3>We pick a city and its makers.</h3>
+            <p>Each month we pick one city and team up with local small businesses to give you a taste of the city. We do the digging, so you get the good stuff.</p>
+          </li>
+          <li class="step">
+            <img src="images/icons/icon-step-3.svg" alt="" width="96" height="96">
+            <h3>Your box ships.</h3>
+            <p>Your box ships on the 1st, packed by people who that every jar arrives in one piece.</p>
+          </li>
+          <li class="step">
+            <img src="images/icons/icon-step-4.svg" alt="" width="96" height="96">
+            <h3>Unbox and learn the stories.</h3>
+            <p>Dig into the snacks, hang up the handmade pieces, and read about the people who made it.</p>
+          </li>
+          <li class="step">
+            <img src="images/icons/icon-step-5.svg" alt="" width="96" height="96">
+            <h3>Meet the makers.</h3>
+            <p>Every box comes with cards about the makers. Visit our <a href="makers.html">Local Makers</a> page to read their stories, shop from them, or stop by when you're in town.</p>
+          </li>
+        </ol>
+      </section>
     </div>
   </main>
 

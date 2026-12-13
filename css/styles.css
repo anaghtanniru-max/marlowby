@@ -119,6 +119,16 @@ summary:focus-visible{
   font-weight: bold;
   color: var(--color-light);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo img{
+  background: var(--color-bg);
+  border-radius: 50%;
+  padding: 4px;
+  box-sizing: content-box;
 }
 
 .nav-list {
@@ -949,7 +959,45 @@ legend{
   }
 }
 
-/* ----- 11. Animations and transitions -----
+/* 11. How It Works */
+.steps {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  background: var(--color-light);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(22,17,94,0.08);
+}
+
+.step::before{
+  content: "Step " counter(step);
+  display: block;
+  font-family: var(--font-accent);
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.step img{
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.step a{
+  color: var(--color-accent);
+}
+
+/* ----- 12. Animations and transitions -----
    Page-load fades, scroll reveals (classes added by js/animations.js,
    so without JavaScript everything simply shows), and smooth hovers.
    Everything here is switched off for people who ask for reduced motion. */
@@ -1009,6 +1057,27 @@ html{
 }
 
 .reveal.is-visible{
+  opacity: 1;
+  transform: none;
+}
+
+/* How It Works steps: direction is chosen by js/animations.js
+   (.steps-across = one row on desktop, .steps-down = wrapped or phone) */
+.step-reveal{
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--step-delay, 0s);
+}
+
+.steps-across .step-reveal{
+  transform: translateX(-32px);
+}
+
+.steps-down .step-reveal{
+  transform: translateY(-24px);
+}
+
+.steps .step-reveal.is-visible{
   opacity: 1;
   transform: none;
 }
@@ -1096,7 +1165,8 @@ textarea{
     transition-delay: 0s !important;
   }
 
-  .reveal{
+  .reveal,
+  .step-reveal{
     opacity: 1;
     transform: none;
   }

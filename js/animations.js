@@ -66,7 +66,80 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     });
 }
 
-// ----- 2. Plans page: prices slide in when the toggle changes them -----
+// ----- 2. How It Works: the five steps arrive in reading order -----
+// Desktop, all five cards in one row: they slide in from the left, one after another.
+// Cards wrapped onto more than one row, or any phone: each card drops down from
+// above as it scrolls into view, so they arrive top to bottom.
+const stepList = document.querySelector('.steps');
+
+if (stepList && !reduceMotion && 'IntersectionObserver' in window) {
+    const steps = Array.from(stepList.querySelectorAll('.step'));
+    const phoneQuery = window.matchMedia('(max-width: 700px)');
+    let stepsRevealed = 0;
+
+    // Picks "across" or "down" from how the cards are laid out right now
+    function chooseStepDirection() {
+        const oneRow = steps.every(function (step) {
+            return step.offsetTop === steps[0].offsetTop;
+        });
+        const direction = (oneRow && !phoneQuery.matches) ? 'across' : 'down';
+        stepList.classList.toggle('steps-across', direction === 'across');
+        stepList.classList.toggle('steps-down', direction === 'down');
+        return direction;
+    }
+
+    function showStep(step, delay) {
+        step.style.setProperty('--step-delay', delay + 's');
+        step.classList.add('is-visible');
+        stepsRevealed++;
+        stepObserver.unobserve(step);
+
+        // Once it has arrived, clean up so nothing is left half-styled
+        step.addEventListener('transitionend', function finishStep(event) {
+            if (event.target === step && event.propertyName === 'transform') {
+                step.classList.remove('step-reveal', 'is-visible');
+                step.style.removeProperty('--step-delay');
+                step.removeEventListener('transitionend', finishStep);
+            }
+        });
+    }
+
+    const stepObserver = new IntersectionObserver(function (entries) {
+        const direction = chooseStepDirection();
+
+        if (direction === 'across') {
+            // One row: as soon as the row is in view, all cards go left to right
+            steps.forEach(function (step, index) {
+                if (step.classList.contains('step-reveal') && !step.classList.contains('is-visible')) {
+                    showStep(step, index * 0.12);
+                }
+            });
+        } else {
+            // Wrapped or phone: only the cards that just came into view, top first
+            entries
+                .filter(function (entry) { return entry.isIntersecting; })
+                .forEach(function (entry, order) {
+                    showStep(entry.target, order * 0.12);
+                });
+        }
+
+        if (stepsRevealed === steps.length) {
+            stepObserver.disconnect();
+            window.removeEventListener('resize', chooseStepDirection);
+        }
+    }, { threshold: 0.2, rootMargin: '0px 0px -40px 0px' });
+
+    chooseStepDirection();
+    // If the window is resized before the steps are reached, update the direction
+    window.addEventListener('resize', chooseStepDirection);
+
+    steps.forEach(function (step) {
+        step.classList.add('step-reveal');
+        stepObserver.observe(step);
+    });
+}
+
+// ----- 3. Plans page: prices slide in when the toggle changes them -----
 const toggleButtonsForAnimation = document.querySelectorAll('.toggle-btn');
 
 toggleButtonsForAnimation.forEach(function (button) {
@@ -78,7 +151,7 @@ toggleButtonsForAnimation.forEach(function (button) {
     });
 });
 
-// ----- 3. Subscribe page: a summary value flashes when it changes -----
+// ----- 4. Subscribe page: a summary value flashes when it changes -----
 const summaryValues = document.querySelectorAll('.summary-list span');
 
 if (summaryValues.length && !reduceMotion) {
