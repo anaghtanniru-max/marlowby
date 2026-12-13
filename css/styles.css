@@ -101,6 +101,7 @@ summary:focus-visible{
 .site-header {
   background-color: var(--color-primary);
   position: relative;
+  z-index: 20; /* keeps the phone menu above animated page content */
 }
 
 .header-inner {
@@ -1049,24 +1050,24 @@ html{
 }
 
 /* Scroll reveal */
+/* The transition sits on .is-visible only, so hiding is instant
+   and the browser always has a hidden starting point to fade in from */
 .reveal{
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: var(--reveal-delay, 0s);
 }
 
 .reveal.is-visible{
   opacity: 1;
   transform: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0s);
 }
 
 /* How It Works steps: direction is chosen by js/animations.js
    (.steps-across = one row on desktop, .steps-down = wrapped or phone) */
 .step-reveal{
   opacity: 0;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: var(--step-delay, 0s);
 }
 
 .steps-across .step-reveal{
@@ -1080,6 +1081,8 @@ html{
 .steps .step-reveal.is-visible{
   opacity: 1;
   transform: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--step-delay, 0s);
 }
 
 /* Smooth hovers and state changes */
