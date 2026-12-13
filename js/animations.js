@@ -25,7 +25,10 @@ const revealSelectors = [
     '#subscribe-form > .field',
     '#subscribe-form > fieldset',
     '.order-summary',
-    '.faq details'
+    '.faq details',
+    '.box-list > .box-item',
+    '.shipping-info',
+    '.page-cta'
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
