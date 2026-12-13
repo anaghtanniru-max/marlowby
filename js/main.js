@@ -4,7 +4,7 @@ const navList = document.querySelector('#nav-list');
 
 // Closes the menu (used by the Escape key)
 if (menuButton && navList) {
-    function closeMenu () {
+    function closeMenu() {
         navList.classList.remove('open');
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.textContent = 'Menu';
@@ -34,7 +34,7 @@ if (form) {
     form.noValidate = true;
 
     //Finding each element of the form and storing it as a variable in one central place
-    
+
     // Fields
     const nameInput = document.querySelector('#name');
     const emailInput = document.querySelector('#email');
@@ -42,7 +42,7 @@ if (form) {
     const monthSelect = document.querySelector('#month');
     const giftNoteField = document.querySelector('#gift-note-field');
     const giftNote = document.querySelector('#gift-note');
-    
+
     // Error Messages
     const nameError = document.querySelector('#name-error');
     const emailError = document.querySelector('#email-error');
@@ -50,7 +50,7 @@ if (form) {
     const planError = document.querySelector('#plan-error');
     const monthError = document.querySelector('#month-error');
     const giftNoteError = document.querySelector('#gift-note-error');
-    
+
     // Summary Boxes
     const summaryPlan = document.querySelector('#summary-plan');
     const summaryCity = document.querySelector('#summary-city');
@@ -58,7 +58,7 @@ if (form) {
     const summaryShipping = document.querySelector('#summary-shipping');
     const summaryTotal = document.querySelector('#summary-total');
     const summaryBox = document.querySelector('.order-summary');
-    
+
     // Thank You Info
     const thankYou = document.querySelector('#thank-you');
     const thankYouName = document.querySelector('#thank-you-name');
@@ -66,7 +66,7 @@ if (form) {
     const thankYouEmail = document.querySelector('#thank-you-email');
     const subscribeIntro = document.querySelector('#subscribe-intro');
 
-    function updateSummary(){
+    function updateSummary() {
         const plan = form.querySelector('input[name="plan"]:checked');
 
         if (plan) {
@@ -74,7 +74,7 @@ if (form) {
             const shipping = Number(plan.dataset.shipping);
 
             summaryPlan.textContent = plan.dataset.name;
-        
+
             if (shipping === 0) {
                 summaryShipping.textContent = 'Free';
             } else {
@@ -84,7 +84,7 @@ if (form) {
             summaryTotal.textContent = '$' + (price + shipping);
         }
 
-        else{
+        else {
             summaryPlan.textContent = 'Not selected';
             summaryShipping.textContent = '$0';
             summaryTotal.textContent = '$0';
@@ -92,9 +92,9 @@ if (form) {
 
         const option = monthSelect.options[monthSelect.selectedIndex];
         summaryCity.textContent = option.dataset.city || 'Not selected';
-            
+
         const gift = form.querySelector('input[name="gift"]:checked');
-        summaryGift.textContent = gift.value === 'yes'? 'Yes' : 'No';
+        summaryGift.textContent = gift.value === 'yes' ? 'Yes' : 'No';
     }
 
     function updateGiftNote() {
@@ -138,7 +138,7 @@ if (form) {
             showError(emailInput, emailError, 'Please enter your email address.');
             isValid = false;
             if (!firstInvalid) { firstInvalid = emailInput; }
-        } else if(emailInput.validity.typeMismatch) {
+        } else if (emailInput.validity.typeMismatch) {
             showError(emailInput, emailError, 'Enter an email like name@example.com.');
             isValid = false;
             if (!firstInvalid) { firstInvalid = emailInput; }
@@ -215,7 +215,7 @@ if (form) {
         }
     });
 
-    form.addEventListener('change', function() {
+    form.addEventListener('change', function () {
         updateSummary();
         updateGiftNote();
 
@@ -236,7 +236,7 @@ if (form) {
             }
         });
     }
-    
+
     updateSummary();
     updateGiftNote();
 }
@@ -248,18 +248,60 @@ if (priceToggle) {
     priceToggle.hidden = false;
     const toggleButtons = priceToggle.querySelectorAll('.toggle-btn');
     const priceItems = document.querySelectorAll('[data-per-box]');
-    
+
     toggleButtons.forEach(function (button) {
-        button.addEventListener('click', function(){
+        button.addEventListener('click', function () {
             const view = button.dataset.view;
-            
+
             toggleButtons.forEach(function (otherButton) {
                 otherButton.setAttribute('aria-pressed', String(otherButton === button));
             });
 
-            priceItems.forEach(function(item) {
+            priceItems.forEach(function (item) {
                 item.textContent = view === 'total' ? item.dataset.total : item.dataset.perBox;
             });
         });
     });
+}
+
+// Cities page: filter buttons and search
+const cityControls = document.querySelector('.city-controls');
+
+if (cityControls) {
+    cityControls.hidden = false;
+    const filterButtons = cityControls.querySelectorAll('.filter-btn');
+    const searchInput = document.querySelector('#city-search');
+    const cityItems = document.querySelectorAll('.city-card, .city-tile');
+    const noResults = document.querySelector('#no-results');
+    let activeRegion = 'all';
+
+    function filterCities() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cityItems.forEach(function (item) {
+            const matchesRegion = activeRegion === 'all' || item.dataset.region === activeRegion;
+            const matchesSearch = item.dataset.name.toLowerCase().includes(query);
+            item.hidden = !(matchesRegion && matchesSearch);
+            if (matchesRegion && matchesSearch) {
+                visibleCount++;
+            }
+        });
+
+        noResults.hidden = visibleCount > 0;
+    }
+
+    filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            activeRegion = button.dataset.region;
+
+            filterButtons.forEach(function (otherButton) {
+                otherButton.setAttribute('aria-pressed', String(otherButton === button));
+            });
+
+            filterCities();
+        });
+    });
+
+    searchInput.addEventListener('input', filterCities);
 }

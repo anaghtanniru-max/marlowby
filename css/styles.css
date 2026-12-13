@@ -6,26 +6,38 @@
    Your design lead fills these in from the style guide.
    Change a color or font here and it updates the whole site. */
 :root {
-  --color-primary: #16115E;    /* main brand color (navy) */
-  --color-accent: #FF653F;     /* buttons and highlights (placeholder) */
-  --color-bg: #F7F5F0;         /* page background */
-  --color-text: #16115E;       /* body text */
+  --color-primary: #16115E;
+  /* main brand color (navy) */
+  --color-accent: #FF653F;
+  /* buttons and highlights (placeholder) */
+  --color-bg: #F7F5F0;
+  /* page background */
+  --color-text: #16115E;
+  /* body text */
   --color-light: #ffffff;
   --color-secondary: #3730AA;
   --color-highlight: #FFC85C;
   --color-error: #B42318;
-  --color-paper: #FFFBF2;      /* letter paper on the gift envelope */
-  --color-line: #E8E1D3;       /* soft dividers (table rows, letter lines) */
-  --color-tint: #FFF4EF;       /* light orange tint for selected cards and slots */
-  --color-row-alt: #FBF8F2;    /* alternating comparison table row */
-  --color-row-hover: #FFF1DA;  /* hovered comparison table row */
-  --color-sky-top: #FFE3D6;    /* gift stamp sky gradient top */
-  --color-sky-bottom: #FF9B7A; /* gift stamp sky gradient bottom */
+  --color-paper: #FFFBF2;
+  /* letter paper on the gift envelope */
+  --color-line: #E8E1D3;
+  /* soft dividers (table rows, letter lines) */
+  --color-tint: #FFF4EF;
+  /* light orange tint for selected cards and slots */
+  --color-row-alt: #FBF8F2;
+  /* alternating comparison table row */
+  --color-row-hover: #FFF1DA;
+  /* hovered comparison table row */
+  --color-sky-top: #FFE3D6;
+  /* gift stamp sky gradient top */
+  --color-sky-bottom: #FF9B7A;
+  /* gift stamp sky gradient bottom */
 
-  --font-heading: "Bricolage Grotesque", Arial, sans-serif;   
+  --font-heading: "Bricolage Grotesque", Arial, sans-serif;
   --font-body: "Space Grotesk", Arial, sans-serif;
   --font-accent: "Staatliches", "Arial Narrow", sans-serif;
-  --font-script: "Caveat", "Brush Script MT", cursive;   /* handwritten address on the gift envelope */           
+  --font-script: "Caveat", "Brush Script MT", cursive;
+  /* handwritten address on the gift envelope */
 
   --max-width: 1140px;
   --radius: 8px;
@@ -69,11 +81,11 @@ a {
 
 /* Visible focus outline for keyboard users */
 a:focus-visible,
-button:focus-visible, 
+button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
-summary:focus-visible{
+summary:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -84,8 +96,8 @@ summary:focus-visible{
   padding: 0 1.25rem;
 }
 
-[hidden]{
-  display: none!important;
+[hidden] {
+  display: none !important;
 }
 
 /* ----- 3. Skip link (hidden until focused) ----- */
@@ -106,7 +118,8 @@ summary:focus-visible{
 .site-header {
   background-color: var(--color-primary);
   position: relative;
-  z-index: 20; /* keeps the phone menu above animated page content */
+  z-index: 20;
+  /* keeps the phone menu above animated page content */
 }
 
 .header-inner {
@@ -130,7 +143,7 @@ summary:focus-visible{
   gap: 0.6rem;
 }
 
-.logo img{
+.logo img {
   background: var(--color-bg);
   border-radius: 50%;
   padding: 4px;
@@ -152,7 +165,7 @@ summary:focus-visible{
   padding-bottom: 0.25rem;
 }
 
-.nav-list a.nav-cta{
+.nav-list a.nav-cta {
   color: var(--color-primary);
 }
 
@@ -193,7 +206,7 @@ summary:focus-visible{
   text-align: center;
 }
 
-.lead{
+.lead {
   font-size: 1.25rem;
   font-weight: 600;
   max-width: 40rem;
@@ -214,12 +227,12 @@ summary:focus-visible{
   gap: 2rem;
 }
 
-.footer-brand p{
+.footer-brand p {
   max-width: 22rem;
   opacity: 0.85;
 }
 
-.footer-heading{
+.footer-heading {
   font-family: var(--font-accent);
   font-weight: 400;
   font-size: 1.1rem;
@@ -228,27 +241,27 @@ summary:focus-visible{
   margin: 0 0 0.75rem;
 }
 
-.footer-links{
+.footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.footer-links li{
+.footer-links li {
   margin-bottom: 0.5rem;
 }
 
-.footer-links a{
+.footer-links a {
   color: var(--color-light);
   text-decoration: none;
 }
 
-.footer-links a:hover{
+.footer-links a:hover {
   color: var(--color-accent);
   text-decoration: underline;
 }
 
-.footer-bottom{
+.footer-bottom {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-secondary);
@@ -257,17 +270,17 @@ summary:focus-visible{
   opacity: 0.8;
 }
 
-.footer-bottom p{
+.footer-bottom p {
   margin: 0.25rem 0;
 }
 
 /* ----- 8. Phones ----- */
 .menu-toggle {
-  display:none;
+  display: none;
   color: var(--color-light);
   background-color: transparent;
   border: 1px solid var(--color-light);
-  border-radius:  var(--radius);
+  border-radius: var(--radius);
 
   padding: 0.4rem 0.9rem;
   font: inherit;
@@ -324,7 +337,7 @@ summary:focus-visible{
     font-weight: 600;
   }
 
-  .site-header nav{
+  .site-header nav {
     display: flex;
     flex-direction: column;
   }
@@ -355,40 +368,40 @@ main {
 }
 
 /* ----- 9. Subscribe page ----- */
-.subscribe-layout{
+.subscribe-layout {
   display: grid;
   gap: 2.5rem;
   align-items: start;
 }
 
 @media (min-width: 701px) {
-  .subscribe-layout{
+  .subscribe-layout {
     grid-template-columns: 2fr 1fr;
   }
-  
-  .order-summary{
+
+  .order-summary {
     position: sticky;
     top: 1.5rem;
   }
 }
 
-#thank-you{
+#thank-you {
   grid-column: 1/-1;
 }
 
-.field{
+.field {
   margin-bottom: 1.5rem;
 }
 
-.field label{
+.field label {
   display: block;
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
 
 input[type="text"],
-input[type="email"], 
-select, 
+input[type="email"],
+select,
 textarea {
   width: 100%;
   padding: 0.75rem;
@@ -399,38 +412,38 @@ textarea {
   background-color: var(--color-light);
 }
 
-textarea{
+textarea {
   resize: vertical;
 }
 
-.help{
+.help {
   font-size: 0.9rem;
   margin: 0.35rem 0;
   color: var(--color-secondary);
 }
 
-.error{
+.error {
   color: var(--color-error);
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0.35rem 0 0;
 }
 
-.error:empty{
+.error:empty {
   margin: 0;
 }
 
-[aria-invalid="true"]{
+[aria-invalid="true"] {
   border-color: var(--color-error);
 }
 
-fieldset{
+fieldset {
   border: none;
   padding: 0;
   margin: 0 0 1.75rem;
 }
 
-legend{
+legend {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
@@ -438,18 +451,18 @@ legend{
   margin-bottom: 0.75rem;
 }
 
-.plan-cards{
+.plan-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
   padding-top: 0.75rem;
 }
 
-#plan-error{
+#plan-error {
   grid-column: 1/-1;
 }
 
-.plan-card{
+.plan-card {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -462,21 +475,21 @@ legend{
   transition: border-color 0.2s ease;
 }
 
-.plan-card:hover{
+.plan-card:hover {
   border-color: var(--color-accent);
 }
 
-.plan-card:has(input:checked){
+.plan-card:has(input:checked) {
   border-color: var(--color-accent);
   background-color: var(--color-tint);
 }
 
-.plan-card:has(input:focus-visible){
+.plan-card:has(input:focus-visible) {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-.plan-card input{
+.plan-card input {
   accent-color: var(--color-accent);
   align-self: flex-start;
   margin: 0;
@@ -485,23 +498,23 @@ legend{
 .plan-name,
 .plan-billing,
 .plan-shipping,
-.plan-feature{
+.plan-feature {
   display: block;
 }
 
-.plan-name{
+.plan-name {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
 }
 
-.plan-price{
+.plan-price {
   display: flex;
   align-items: baseline;
   gap: 0.35rem;
 }
 
-.price-amount{
+.price-amount {
   font-family: var(--font-heading);
   font-size: 2.5rem;
   font-weight: 800;
@@ -510,12 +523,12 @@ legend{
 
 .price-term,
 .plan-billing,
-.plan-shipping{
+.plan-shipping {
   font-size: 0.9rem;
   color: var(--color-secondary);
 }
 
-.plan-save{
+.plan-save {
   font-family: var(--font-accent);
   font-size: 0.95rem;
   font-weight: 400;
@@ -527,26 +540,26 @@ legend{
   border-radius: 999px;
 }
 
-.plan-features{
+.plan-features {
   display: block;
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-secondary);
 }
 
-.plan-feature{
+.plan-feature {
   font-size: 0.95rem;
   padding: 0.2rem 0;
 }
 
-.plan-feature::before{
+.plan-feature::before {
   content: "✓";
   color: var(--color-accent);
   font-weight: 700;
   margin-right: 0.5rem;
 }
 
-.plan-badge{
+.plan-badge {
   font-family: var(--font-accent);
   font-size: 0.9rem;
   font-weight: 400;
@@ -554,7 +567,7 @@ legend{
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   background-color: var(--color-accent);
   color: var(--color-primary);
   padding: 0.15rem 0.85rem;
@@ -562,7 +575,7 @@ legend{
   white-space: nowrap;
 }
 
-.gift-choice label{
+.gift-choice label {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -570,39 +583,39 @@ legend{
   cursor: pointer;
 }
 
-.gift-choice input{
+.gift-choice input {
   accent-color: var(--color-accent);
 }
 
-#subscribe-form .button{
+#subscribe-form .button {
   margin-top: 0.5rem;
 }
 
-.demo-note{
+.demo-note {
   font-size: 0.85rem;
   color: var(--color-secondary);
   margin-top: 0.75rem;
 }
 
-.order-summary{
+.order-summary {
   border: 2px solid var(--color-primary);
   border-radius: var(--radius);
   padding: 1.5rem;
   background-color: var(--color-light);
 }
 
-.order-summary h2{
+.order-summary h2 {
   margin-top: 0;
   font-size: 1.35rem;
 }
 
-.summary-list{
+.summary-list {
   list-style: none;
   padding: 0;
   margin: 0 0 1rem;
 }
 
-.summary-list li{
+.summary-list li {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -610,18 +623,18 @@ legend{
   border-bottom: 1px solid var(--color-secondary);
 }
 
-.summary-list li:last-child{
+.summary-list li:last-child {
   border-bottom: none;
   font-size: 1.15rem;
   padding-top: 0.75rem;
 }
 
-.summary-note{
+.summary-note {
   font-size: 0.85rem;
   margin: 0.5rem 0 0;
 }
 
-#thank-you{
+#thank-you {
   text-align: center;
   padding: 3rem 1rem;
 }
@@ -631,20 +644,20 @@ legend{
 }
 
 /* ----- 10. Plans page ----- */
-.img-slot{
+.img-slot {
   border: 2px dashed var(--color-secondary);
   border-radius: var(--radius);
   background-color: var(--color-tint);
 }
 
-.img-slot-icon{
+.img-slot-icon {
   display: block;
   width: 96px;
   height: 96px;
   margin-bottom: 0.75rem;
 }
 
-.plan-grid{
+.plan-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
@@ -652,38 +665,38 @@ legend{
   align-items: stretch;
 }
 
-.plan-grid .plan-card{
+.plan-grid .plan-card {
   cursor: auto;
 }
 
 .plan-grid .plan-card h2,
-.plan-grid .plan-card p{
+.plan-grid .plan-card p {
   margin: 0;
 }
 
-.plan-grid .plan-features{
+.plan-grid .plan-features {
   list-style: none;
   padding-left: 0;
 }
 
-.plan-card .button{
+.plan-card .button {
   margin-top: auto;
   text-align: center;
   min-height: 44px;
 }
 
-.plan-card--featured{
+.plan-card--featured {
   border-color: var(--color-accent);
 }
 
-.price-toggle{
+.price-toggle {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
   margin-bottom: 2rem;
 }
 
-.toggle-btn{
+.toggle-btn {
   min-height: 44px;
   padding: 0.5rem 1.25rem;
   font: inherit;
@@ -695,12 +708,12 @@ legend{
   cursor: pointer;
 }
 
-.toggle-btn[aria-pressed="true"]{
+.toggle-btn[aria-pressed="true"] {
   background-color: var(--color-primary);
   color: var(--color-light);
 }
 
-.toggle-btn:hover{
+.toggle-btn:hover {
   border-color: var(--color-accent);
 }
 
@@ -708,15 +721,15 @@ legend{
    White card with a soft shadow, a highlighted "Best value" column,
    striped rows, a hover highlight, and a first column that stays put
    when the table scrolls sideways on phones. */
-.compare{
+.compare {
   margin-top: 4rem;
 }
 
-.compare h2{
+.compare h2 {
   margin-bottom: 1rem;
 }
 
-.table-wrap{
+.table-wrap {
   overflow-x: auto;
   background-color: var(--color-light);
   border: 1px solid var(--color-line);
@@ -724,12 +737,12 @@ legend{
   box-shadow: 0 10px 30px rgba(22, 17, 94, 0.08);
 }
 
-.table-wrap:focus-visible{
+.table-wrap:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-.compare table{
+.compare table {
   width: 100%;
   min-width: 640px;
   /* "separate" with no spacing keeps borders crisp on the sticky first column */
@@ -737,7 +750,7 @@ legend{
   border-spacing: 0;
 }
 
-.compare caption{
+.compare caption {
   text-align: left;
   font-weight: 600;
   padding: 1.1rem 1.25rem;
@@ -746,7 +759,7 @@ legend{
 }
 
 .compare th,
-.compare td{
+.compare td {
   padding: 0.9rem 1.1rem;
   text-align: center;
   vertical-align: middle;
@@ -756,29 +769,29 @@ legend{
 
 /* Row labels and the top-left header stay left-aligned */
 .compare th[scope="row"],
-.compare thead th:first-child{
+.compare thead th:first-child {
   text-align: left;
 }
 
 .compare tbody tr:last-child th,
-.compare tbody tr:last-child td{
+.compare tbody tr:last-child td {
   border-bottom: none;
 }
 
 /* Header row: navy, with the featured plan in orange */
-.compare thead th{
+.compare thead th {
   background-color: var(--color-primary);
   color: var(--color-light);
   font-family: var(--font-heading);
   font-size: 1.05rem;
 }
 
-.compare thead th:nth-child(4){
+.compare thead th:nth-child(4) {
   background-color: var(--color-accent);
   color: var(--color-primary);
 }
 
-.compare thead th:nth-child(4)::after{
+.compare thead th:nth-child(4)::after {
   content: "Best value";
   display: block;
   font-family: var(--font-accent);
@@ -789,34 +802,35 @@ legend{
 
 /* Rows: white, striped, and highlighted on hover.
    Cells are see-through, so the row color shows behind them. */
-.compare tbody tr{
+.compare tbody tr {
   background-color: var(--color-light);
   transition: background-color 0.2s ease;
 }
 
-.compare tbody tr:nth-child(even){
+.compare tbody tr:nth-child(even) {
   background-color: var(--color-row-alt);
 }
 
-.compare tbody tr:hover{
+.compare tbody tr:hover {
   background-color: var(--color-row-hover);
 }
 
 /* Row labels */
-.compare tbody th{
+.compare tbody th {
   font-weight: 600;
   white-space: nowrap;
-  background-color: inherit;   /* solid, so scrolled cells slide underneath */
+  background-color: inherit;
+  /* solid, so scrolled cells slide underneath */
 }
 
 /* The featured column gets a light orange tint over the row color */
-.compare tbody td:nth-child(4){
+.compare tbody td:nth-child(4) {
   background-color: rgba(255, 101, 63, 0.09);
   font-weight: 600;
 }
 
 /* The price row stands out */
-.compare tbody tr:first-child td{
+.compare tbody tr:first-child td {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.05rem;
@@ -824,7 +838,7 @@ legend{
 
 /* First column stays visible while the table scrolls sideways */
 .compare th[scope="row"],
-.compare thead th:first-child{
+.compare thead th:first-child {
   position: sticky;
   left: 0;
   z-index: 1;
@@ -833,13 +847,13 @@ legend{
 
 /* Phones: let row labels wrap so the pinned column doesn't hog the screen */
 @media (max-width: 700px) {
-  .compare tbody th{
+  .compare tbody th {
     white-space: normal;
     min-width: 8.5rem;
   }
 }
 
-.policy-note{
+.policy-note {
   font-size: 0.9rem;
   color: var(--color-secondary);
   font-style: italic;
@@ -849,44 +863,42 @@ legend{
 /* ----- Gift section: an airmail envelope -----
    The striped border is the envelope's background showing around the letter.
    Left side: the message. Right side: stamp, postmark and a handwritten address. */
-.gift{
+.gift {
   margin-top: 4rem;
 }
 
-.gift-box{
+.gift-box {
   padding: 10px;
   border-radius: var(--radius);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--color-accent) 0 14px,
-    var(--color-paper) 14px 28px,
-    var(--color-secondary) 28px 42px,
-    var(--color-paper) 42px 56px
-  );
+  background: repeating-linear-gradient(-45deg,
+      var(--color-accent) 0 14px,
+      var(--color-paper) 14px 28px,
+      var(--color-secondary) 28px 42px,
+      var(--color-paper) 42px 56px);
   box-shadow: 0 14px 32px rgba(22, 17, 94, 0.16);
 }
 
-.gift-letter{
+.gift-letter {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   background-color: var(--color-paper);
   border-radius: 4px;
 }
 
-.gift-message{
+.gift-message {
   padding: 2.5rem 2rem;
 }
 
-.gift-message h2{
+.gift-message h2 {
   margin-top: 0;
 }
 
-.gift-message p{
+.gift-message p {
   max-width: 34rem;
   margin: 0 0 1.5rem;
 }
 
-.gift-address{
+.gift-address {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -900,7 +912,7 @@ legend{
    The holes are a grid of see-through circles in the white background;
    the picture covers the middle ones, so only the half-circles on the edges show.
    Width and height are multiples of 10px so the holes land exactly on the edges. */
-.stamp{
+.stamp {
   position: absolute;
   top: 1.25rem;
   right: 1.5rem;
@@ -913,7 +925,7 @@ legend{
 }
 
 /* The picture: sun and two hills over a peach sky, drawn with gradients */
-.stamp-art{
+.stamp-art {
   position: relative;
   height: 100%;
   background:
@@ -926,7 +938,7 @@ legend{
   line-height: 1;
 }
 
-.stamp-value{
+.stamp-value {
   position: absolute;
   top: 5px;
   left: 6px;
@@ -934,7 +946,7 @@ legend{
   color: var(--color-primary);
 }
 
-.stamp-country{
+.stamp-country {
   position: absolute;
   right: 6px;
   bottom: 5px;
@@ -944,7 +956,7 @@ legend{
 }
 
 /* Postmark: an SVG so the ring text can curve and the cancel lines can wave */
-.postmark{
+.postmark {
   position: absolute;
   top: 1.9rem;
   right: 3.4rem;
@@ -955,34 +967,34 @@ legend{
 }
 
 .postmark-ring,
-.postmark-wave{
+.postmark-wave {
   fill: none;
   stroke: rgba(22, 17, 94, 0.6);
   stroke-width: 2;
 }
 
-.postmark-ring-thin{
+.postmark-ring-thin {
   stroke-width: 1;
 }
 
 .postmark-curve,
-.postmark-date{
+.postmark-date {
   fill: rgba(22, 17, 94, 0.7);
   font-family: var(--font-accent);
 }
 
-.postmark-curve{
+.postmark-curve {
   font-size: 10px;
   letter-spacing: 1.5px;
 }
 
-.postmark-date{
+.postmark-date {
   font-size: 11px;
   text-anchor: middle;
 }
 
 /* Handwritten address on ruled lines */
-.address-to{
+.address-to {
   margin: 0 0 0.25rem;
   font-family: var(--font-accent);
   font-size: 0.9rem;
@@ -990,7 +1002,7 @@ legend{
   color: var(--color-secondary);
 }
 
-.address-line{
+.address-line {
   margin: 0;
   padding: 0 0.25rem;
   font-family: var(--font-script);
@@ -1003,21 +1015,21 @@ legend{
 
 /* Phones: message on top, address below */
 @media (max-width: 700px) {
-  .gift-letter{
+  .gift-letter {
     grid-template-columns: 1fr;
   }
 
-  .gift-message{
+  .gift-message {
     padding: 2rem 1.25rem;
     text-align: center;
   }
 
-  .gift-message p{
+  .gift-message p {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .gift-address{
+  .gift-address {
     min-height: 14rem;
     padding: 2rem 1.25rem 2rem;
     border-left: none;
@@ -1042,10 +1054,10 @@ legend{
   border-radius: 14px;
   padding: 1.5rem 1.25rem;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(22,17,94,0.08);
+  box-shadow: 0 4px 14px rgba(22, 17, 94, 0.08);
 }
 
-.step::before{
+.step::before {
   content: "Step " counter(step);
   display: block;
   font-family: var(--font-accent);
@@ -1054,7 +1066,7 @@ legend{
   margin-bottom: 0.5rem;
 }
 
-.step img{
+.step img {
   display: block;
   margin: 0 auto 1rem;
 }
@@ -1150,184 +1162,190 @@ legend{
   text-align: center;
 }
 
-.step a{
+.step a {
   color: var(--color-secondary);
   font-weight: 600;
 }
 
-/* ----- 12. Animations and transitions -----
-   Page-load fades, scroll reveals (classes added by js/animations.js,
-   so without JavaScript everything simply shows), and smooth hovers.
-   Everything here is switched off for people who ask for reduced motion. */
-html{
-  scroll-behavior: smooth;
+/* ----- 12. Featured Cities ----- */
+.city-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
-@keyframes fade-in{
-  from{ opacity: 0; }
-  to{ opacity: 1; }
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-@keyframes fade-up{
-  from{ opacity: 0; transform: translateY(16px); }
-  to{ opacity: 1; transform: none; }
+.filter-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-light);
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
 }
 
-@keyframes slide-down{
-  from{ opacity: 0; transform: translateY(-8px); }
-  to{ opacity: 1; transform: none; }
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-light);
 }
 
-@keyframes pop-in{
-  from{ opacity: 0; transform: scale(0.96); }
-  to{ opacity: 1; transform: none; }
+.filter-btn:hover {
+  border-color: var(--color-secondary);
 }
 
-@keyframes price-swap{
-  from{ opacity: 0; transform: translateY(6px); }
-  to{ opacity: 1; transform: none; }
+.city-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
 }
 
-@keyframes value-flash{
-  from{ background-color: var(--color-highlight); }
-  to{ background-color: transparent; }
+.city-search input {
+  min-height: 44px;
+  min-width: 15rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-light);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
 }
 
-/* Page load: header fades in, hero text rises in */
-.site-header{
-  animation: fade-in 0.4s ease both;
+.no-results {
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-secondary);
+  padding: 2rem 1rem;
 }
 
-.hero h1{
-  animation: fade-up 0.7s ease both;
+.img-slot--city {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin-bottom: 1rem;
 }
 
-.hero h1 ~ *{
-  animation: fade-up 0.7s ease 0.15s both;
+.img-slot--tile {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
 }
 
-/* Scroll reveal */
-/* The transition sits on .is-visible only, so hiding is instant
-   and the browser always has a hidden starting point to fade in from */
-.reveal{
-  opacity: 0;
-  transform: translateY(24px);
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
 }
 
-.reveal.is-visible{
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: var(--reveal-delay, 0s);
+.city-card {
+  background-color: var(--color-light);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
-/* How It Works steps: direction is chosen by js/animations.js
-   (.steps-across = one row on desktop, .steps-down = wrapped or phone) */
-.step-reveal{
-  opacity: 0;
+.city-card--current {
+  grid-column: 1 / -1;
+  border-color: var(--color-accent);
 }
 
-.steps-across .step-reveal{
-  transform: translateX(-32px);
+.city-badge {
+  font-family: var(--font-accent);
+  letter-spacing: 0.08em;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  padding: 0.15rem 0.85rem;
+  border-radius: 999px;
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
 }
 
-.steps-down .step-reveal{
-  transform: translateY(-24px);
+.city-month {
+  font-family: var(--font-accent);
+  color: var(--color-secondary);
+  letter-spacing: 0.05em;
+  margin: 0 0 0.25rem;
 }
 
-.steps .step-reveal.is-visible{
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: var(--step-delay, 0s);
+.city-card h2 {
+  margin: 0 0 0.75rem;
 }
 
-/* Smooth hovers and state changes */
-.button{
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.city-story {
+  margin: 0;
 }
 
-.button:hover{
-  box-shadow: 0 6px 14px rgba(22, 17, 94, 0.18);
+.fiction-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-secondary);
+  margin-top: 1rem;
 }
 
-.button:active{
-  transform: translateY(0);
-  box-shadow: none;
+.coming-soon {
+  margin-top: 4rem;
 }
 
-.nav-list a{
-  transition: color 0.2s ease, border-color 0.2s ease;
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
 }
 
-.plan-card{
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+.city-tile {
+  background-color: var(--color-light);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1rem;
 }
 
-.plan-card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(22, 17, 94, 0.12);
+.city-tile p {
+  margin: 0;
+  font-size: 0.95rem;
 }
 
-.toggle-btn{
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+.city-tile .tile-month {
+  font-family: var(--font-accent);
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.2rem;
 }
 
-input,
-select,
-textarea{
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Price toggle: prices slide in when they change (class added by js/animations.js) */
-.price-swap{
-  animation: price-swap 0.35s ease;
-}
-
-/* Order summary: a value briefly highlights when it changes */
-.value-flash{
-  animation: value-flash 0.9s ease;
-  border-radius: 4px;
-}
-
-/* Things that appear: they animate each time they're shown */
-#gift-note-field{
-  animation: slide-down 0.3s ease;
-}
-
-.error:not(:empty){
-  animation: fade-in 0.25s ease;
-}
-
-#thank-you{
-  animation: pop-in 0.5s ease both;
+.city-tile h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
 }
 
 @media (max-width: 700px) {
-  .nav-list.open{
-    animation: slide-down 0.25s ease;
-  }
-}
-
-/* Reduced motion: no movement, everything shows immediately */
-@media (prefers-reduced-motion: reduce) {
-  html{
-    scroll-behavior: auto;
+  .city-grid {
+    grid-template-columns: 1fr;
   }
 
-  *,
-  *::before,
-  *::after{
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+  .tile-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .reveal,
-  .step-reveal{
-    opacity: 1;
-    transform: none;
+  .city-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .city-search input {
+    width: 100%;
+    min-width: 0;
   }
 }

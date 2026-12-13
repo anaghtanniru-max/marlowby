@@ -1,7 +1,7 @@
 // Marlowby animations: scroll reveals, price-toggle swap and order-summary highlights.
 // Everything here is decoration. Without JavaScript the page still shows normally,
 // and people who ask their device for reduced motion get no movement at all.
-// The matching CSS is in section 12 of css/styles.css.
+// The matching CSS is in css/animations.css.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,7 +28,12 @@ const revealSelectors = [
     '.faq details',
     '.box-list > .box-item',
     '.shipping-info',
-    '.page-cta'
+    '.page-cta',
+    '.city-controls',
+    '.city-grid > .city-card',
+    '.fiction-note',
+    '.coming-soon h2',
+    '.tile-grid > .city-tile'
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
