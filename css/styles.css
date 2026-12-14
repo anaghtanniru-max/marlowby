@@ -243,6 +243,19 @@ summary:focus-visible {
   padding: 3rem 0 1.5rem;
   background-color: var(--color-primary);
   color: var(--color-light);
+  position: relative;
+}
+
+/* Wave above the footer (made with Haikei) */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 80px;
+  background: url("../images/texture/footer-wave.svg") bottom / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .footer-grid {
