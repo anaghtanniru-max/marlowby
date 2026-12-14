@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +10,9 @@
   <!--Link to Fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -20,6 +23,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
 </head>
+
 <body>
   <!-- Lets keyboard users jump past the menu (accessibility) -->
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,7 +36,7 @@
         Marlowby
       </a>
       <nav aria-label="Main navigation">
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
         <ul class="nav-list" id="nav-list">
           <!-- On each page, move class="active" and aria-current="page" to that page's link -->
           <li><a href="index.html">Home</a></li>
@@ -53,8 +57,10 @@
       <div class="container">
         <h1>Travel the U.S. with Marlowby today.</h1>
         <div id="subscribe-intro">
-          <p class="lead">Choose the right Marlowby plan for you, select an upcoming start month, and discover a new U.S. city every month.</p>
-          <p>Fill out this form, and we’ll take care of the rest. Your first box ships on the 1st of your start month, and we’ll email you a tracking number once it’s on its way.</p>
+          <p class="lead">Choose the right Marlowby plan for you, select an upcoming start month, and discover a new
+            U.S. city every month.</p>
+          <p>Fill out this form, and we’ll take care of the rest. Your first box ships on the 1st of your start month,
+            and we’ll email you a tracking number once it’s on its way.</p>
         </div>
       </div>
     </section>
@@ -69,21 +75,25 @@
           </div>
           <div class="field">
             <label for="email">Email address</label>
-            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-help email-error">
+            <input type="email" id="email" name="email" autocomplete="email" required
+              aria-describedby="email-help email-error">
             <p class="help" id="email-help">We’ll send your order confirmation and shipment tracking number here.</p>
             <p class="error" id="email-error"></p>
           </div>
           <div class="field">
             <label for="address">Shipping address</label>
-            <textarea id="address" name="address" autocomplete="street-address" required aria-describedby="address-help address-error" rows="3"></textarea>
-            <p class="help" id="address-help">Please provide your street, apartment number (if applicable), city, state, and ZIP code. If it’s a gift, enter the recipient’s address.</p>
+            <textarea id="address" name="address" autocomplete="street-address" required
+              aria-describedby="address-help address-error" rows="3"></textarea>
+            <p class="help" id="address-help">Please provide your street, apartment number (if applicable), city, state,
+              and ZIP code. If it’s a gift, enter the recipient’s address.</p>
             <p class="error" id="address-error"></p>
           </div>
 
           <fieldset class="plan-cards">
             <legend>Choose your plan</legend>
             <label class="plan-card">
-              <input type="radio" name="plan" value="explorer" data-price="35" data-name="The Explorer" required aria-describedby="plan-error" data-shipping="6">
+              <input type="radio" name="plan" value="explorer" data-price="35" data-name="The Explorer" required
+                aria-describedby="plan-error" data-shipping="6">
               <span class="plan-name">The Explorer</span>
               <span class="plan-price">
                 <span class="price-amount">$35</span>
@@ -99,7 +109,8 @@
               </span>
             </label>
             <label class="plan-card">
-              <input type="radio" name="plan" value="season" data-price="99" data-name="The Season" required aria-describedby="plan-error" data-shipping="0">
+              <input type="radio" name="plan" value="season" data-price="99" data-name="The Season" required
+                aria-describedby="plan-error" data-shipping="0">
               <span class="plan-name">The Season</span>
               <span class="plan-price">
                 <span class="price-amount">$33</span>
@@ -115,7 +126,8 @@
               </span>
             </label>
             <label class="plan-card">
-              <input type="radio" name="plan" value="year" data-price="360" data-name="The Full Year" required aria-describedby="plan-error" data-shipping="0">
+              <input type="radio" name="plan" value="year" data-price="360" data-name="The Full Year" required
+                aria-describedby="plan-error" data-shipping="0">
               <span class="plan-badge">Best value</span>
               <span class="plan-name">The Full Year</span>
               <span class="plan-price">
@@ -154,8 +166,10 @@
           </fieldset>
           <div class="field" id="gift-note-field" hidden>
             <label for="gift-note">Gift message</label>
-            <p class="help" id="gift-note-help">We'll print this on a card and tuck it inside the box. Up to 200 characters.</p>
-            <textarea id="gift-note" name="gift-note" rows="3" aria-describedby="gift-note-help gift-note-error" maxlength="200"></textarea>
+            <p class="help" id="gift-note-help">We'll print this on a card and tuck it inside the box. Up to 200
+              characters.</p>
+            <textarea id="gift-note" name="gift-note" rows="3" aria-describedby="gift-note-help gift-note-error"
+              maxlength="200"></textarea>
             <p class="error" id="gift-note-error"></p>
           </div>
 
@@ -164,11 +178,12 @@
             <p class="help" id="note-help">Allergies, delivery instructions, or anything else.</p>
             <textarea id="note" name="note" rows="3" aria-describedby="note-help"></textarea>
           </div>
-          
+
           <button type="submit" class="button" aria-describedby="demo-note">Start My Subscription</button>
-          <p class="demo-note" id="demo-note">This is a student design project. No order is placed and no payment is collected.</p>
+          <p class="demo-note" id="demo-note">This is a student design project. No order is placed and no payment is
+            collected.</p>
         </form>
-        
+
         <aside class="order-summary" aria-labelledby="summary-heading">
           <h2 id="summary-heading">Your order</h2>
           <ul class="summary-list">
@@ -178,13 +193,16 @@
             <li>Shipping: <span id="summary-shipping">$0</span></li>
             <li><strong>Total:</strong> <span id="summary-total">$0</span></li>
           </ul>
-          <p class="summary-note">Your first box will ship on the 1st of your start month, and we'll email you a tracking number to stay updated.</p>
-          <p class="summary-note">We only use your information to deliver your box. We never sell or share it. Questions? Read our <a href="how-it-works.html#faq">FAQ</a> on the How It Works page.</p>
+          <p class="summary-note">Your first box will ship on the 1st of your start month, and we'll email you a
+            tracking number to stay updated.</p>
+          <p class="summary-note">We only use your information to deliver your box. We never sell or share it.
+            Questions? Read our <a href="how-it-works.html#faq">FAQ</a> on the How It Works page.</p>
         </aside>
 
         <div id="thank-you" hidden tabindex="-1" role="status">
           <h2>Thanks, <span id="thank-you-name">Explorer</span>! You're in.</h2>
-          <p>Now the fun part. Your first box from <span id="thank-you-city">your first city</span> ships on the 1st of your start month. We'll email a tracking number to <span id="thank-you-email">your inbox</span>.</p>
+          <p>Now the fun part. Your first box from <span id="thank-you-city">your first city</span> ships on the 1st of
+            your start month. We'll email a tracking number to <span id="thank-you-email">your inbox</span>.</p>
           <p>Remember, this is a student project. No order was placed.</p>
           <a class="button" href="cities.html">Explore some of our other featured cities!</a>
         </div>
@@ -237,4 +255,5 @@
   <script src="js/animations.js"></script>
 
 </body>
+
 </html>

@@ -203,6 +203,17 @@ if (form) {
         thankYou.hidden = false;
 
         thankYou.focus();
+
+        // Celebrate a completed signup (skipped for reduced-motion users)
+        if (typeof confetti === 'function') {
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#16115E', '#FF653F', '#FFC85C', '#3730AA'],
+                disableForReducedMotion: true
+            });
+        }
     });
 
     form.addEventListener('input', function (event) {

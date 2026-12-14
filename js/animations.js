@@ -206,3 +206,81 @@ if (summaryValues.length && !reduceMotion) {
         summaryObserver.observe(value, { childList: true });
     });
 }
+
+// ----- 5. Subscribe page: hand-coded canvas confetti burst -----
+// Replaces external confetti libraries so the site stays 100% vanilla JS and works offline.
+function confetti(options) {
+    const opts = options || {};
+    if (opts.disableForReducedMotion && reduceMotion) { return; }
+
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.position = 'fixed';
+    canvas.style.inset = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '9999';
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    const count = opts.particleCount || 100;
+    const spreadRad = ((opts.spread || 70) * Math.PI) / 180;
+    const originX = ((opts.origin && opts.origin.x !== undefined) ? opts.origin.x : 0.5) * canvas.width;
+    const originY = ((opts.origin && opts.origin.y !== undefined) ? opts.origin.y : 0.6) * canvas.height;
+    const colors = opts.colors || ['#16115E', '#FF653F', '#FFC85C', '#3730AA'];
+
+    const particles = [];
+    for (let i = 0; i < count; i++) {
+        // Fan upward around -90 degrees (-Math.PI / 2)
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * spreadRad;
+        const speed = 6 + Math.random() * 10;
+        particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rotation: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.25,
+            alpha: 1
+        });
+    }
+
+    function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        particles.forEach(function (p) {
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + 0.32;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.spin;
+            p.alpha -= 0.011;
+
+            if (p.alpha > 0 && p.y < canvas.height + 20) {
+                alive = true;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            }
+        });
+
+        if (alive) {
+            requestAnimationFrame(tick);
+        } else {
+            canvas.remove();
+        }
+    }
+
+    requestAnimationFrame(tick);
+}
