@@ -284,3 +284,65 @@ function confetti(options) {
 
     requestAnimationFrame(tick);
 }
+
+// ----- 6. Local Makers: animated count-up for impact stats -----
+const impactNumbers = document.querySelectorAll('.impact-number');
+
+if (impactNumbers.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const impactObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { return; }
+            impactObserver.unobserve(entry.target);
+
+            const el = entry.target;
+            const match = el.textContent.trim().match(/^([^0-9]*)([0-9,]+)(.*)$/);
+            if (!match) { return; }
+
+            const prefix = match[1];
+            const target = Number(match[2].replace(/,/g, ''));
+            const suffix = match[3];
+            const duration = 900;
+            const start = performance.now();
+
+            function stepCount(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(target * eased);
+                el.textContent = prefix + current.toLocaleString() + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(stepCount);
+                }
+            }
+
+            requestAnimationFrame(stepCount);
+        });
+    }, { threshold: 0.35 });
+
+    impactNumbers.forEach(function (num) {
+        impactObserver.observe(num);
+    });
+}
+
+// ----- 7. Sticky header elevation and Back-to-Top button -----
+const siteHeader = document.querySelector('.site-header');
+const backToTop = document.createElement('button');
+backToTop.type = 'button';
+backToTop.className = 'back-to-top';
+backToTop.setAttribute('aria-label', 'Back to top');
+backToTop.textContent = '↑';
+backToTop.hidden = true;
+document.body.appendChild(backToTop);
+
+function updateScrollUI() {
+    if (siteHeader) {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    backToTop.hidden = window.scrollY < 400;
+}
+
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+updateScrollUI();
+
+backToTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});

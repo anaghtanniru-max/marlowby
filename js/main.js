@@ -283,8 +283,13 @@ if (cityControls) {
     const filterButtons = cityControls.querySelectorAll('.filter-btn');
     const searchInput = document.querySelector('#city-search');
     const cityItems = document.querySelectorAll('.city-card, .city-tile');
+    const cityCount = document.querySelector('#city-count');
     const noResults = document.querySelector('#no-results');
     let activeRegion = 'all';
+
+    if (cityCount) {
+        cityCount.hidden = false;
+    }
 
     function filterCities() {
         const query = searchInput.value.trim().toLowerCase();
@@ -299,8 +304,15 @@ if (cityControls) {
             }
         });
 
+        if (cityCount) {
+            const noun = visibleCount === 1 ? 'city' : 'cities';
+            cityCount.textContent = 'Showing ' + visibleCount + ' of ' + cityItems.length + ' ' + noun;
+        }
+
         noResults.hidden = visibleCount > 0;
     }
+
+    filterCities();
 
     filterButtons.forEach(function (button) {
         button.addEventListener('click', function () {
