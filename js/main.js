@@ -340,3 +340,197 @@ if (giftYesRadio) {
         giftYesRadio.dispatchEvent(new Event('change', { bubbles: true }));
     }
 }
+
+// Home page: interactive hero box previewer (uses real Marlowby cities)
+const cityTabs = document.querySelector('.city-tabs');
+
+if (cityTabs) {
+    cityTabs.hidden = false;
+    const boxCities = {
+        albuquerque: {
+            badge: 'January Box · Albuquerque, NM',
+            title: 'Albuquerque, New Mexico',
+            items: 'Green chile salsa, blue corn pancake mix, and a handmade clay dish.',
+            alt: 'An open Marlowby box filled with local goods from Albuquerque, New Mexico'
+        },
+        lafayette: {
+            badge: 'February Box · Lafayette, LA',
+            title: 'Lafayette, Louisiana',
+            items: 'Cajun spice blend, small-batch pralines, and a zydeco playlist.',
+            alt: 'An open Marlowby box filled with local goods from Lafayette, Louisiana'
+        },
+        boise: {
+            badge: 'March Box · Boise, ID',
+            title: 'Boise, Idaho',
+            items: 'Basque chorizo seasoning, wild huckleberry jam, and Idaho potato chips.',
+            alt: 'An open Marlowby box filled with local goods from Boise, Idaho'
+        }
+    };
+
+    const tabButtons = cityTabs.querySelectorAll('.city-tab');
+    const badgeEl = document.querySelector('#box-badge');
+    const titleEl = document.querySelector('#box-title');
+    const itemsEl = document.querySelector('#box-items');
+    const imageEl = document.querySelector('#box-image');
+
+    tabButtons.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            tabButtons.forEach(function (otherTab) {
+                const isSelected = otherTab === tab;
+                otherTab.classList.toggle('active', isSelected);
+                otherTab.setAttribute('aria-selected', String(isSelected));
+            });
+
+            const data = boxCities[tab.dataset.city];
+            if (!data) { return; }
+            badgeEl.textContent = data.badge;
+            titleEl.textContent = data.title;
+            itemsEl.textContent = data.items;
+            imageEl.setAttribute('aria-label', data.alt);
+        });
+    });
+}
+
+// Home page: live countdown to the 1st of next month
+const countdownEl = document.querySelector('#ship-countdown');
+
+if (countdownEl) {
+    function updateShippingCountdown() {
+        const now = new Date();
+        const nextFirst = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        const diff = nextFirst - now;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+        countdownEl.textContent = 'next in ' + days + 'd ' + hours + 'h ' + mins + 'm';
+    }
+
+    countdownEl.hidden = false;
+    updateShippingCountdown();
+    setInterval(updateShippingCountdown, 60000);
+}
+
+// Plans page: "Sending as a gift?" toggle appends &gift=yes to plan links
+const planGiftToggle = document.querySelector('#plan-gift-toggle');
+
+if (planGiftToggle) {
+    const giftToggleWrap = document.querySelector('.gift-toggle-wrap');
+    const planButtons = document.querySelectorAll('.plan-grid .plan-card .button');
+
+    if (giftToggleWrap) {
+        giftToggleWrap.hidden = false;
+    }
+
+    planButtons.forEach(function (btn) {
+        btn.dataset.baseHref = btn.getAttribute('href');
+    });
+
+    planGiftToggle.addEventListener('change', function () {
+        const isGift = planGiftToggle.checked;
+        planButtons.forEach(function (btn) {
+            btn.setAttribute('href', isGift ? btn.dataset.baseHref + '&gift=yes' : btn.dataset.baseHref);
+        });
+    });
+}
+
+// Cities page: "Find Your City Box Vibe" 3-question quiz with localStorage state
+const vibeQuiz = document.querySelector('#vibe-quiz');
+
+if (vibeQuiz) {
+    vibeQuiz.hidden = false;
+    const answers = {};
+    const quizButtons = vibeQuiz.querySelectorAll('.quiz-option');
+    const quizResult = document.querySelector('#quiz-result');
+    const quizMatch = document.querySelector('#quiz-match');
+    const quizReason = document.querySelector('#quiz-reason');
+    const quizCta = document.querySelector('#quiz-cta');
+
+    function getMatch(picks) {
+        if (picks.vibe === 'southwest' || (picks.flavor === 'spicy' && picks.favorite === 'craft')) {
+            return {
+                month: '2027-01',
+                city: 'Albuquerque, New Mexico (January Box)',
+                reason: 'Green chile salsa, blue corn pancake mix, and a handmade clay dish from Cottonwood Clay Studio.',
+                note: 'City Box Vibe: ' + picks.flavor + ', ' + picks.favorite
+            };
+        }
+        if (picks.flavor === 'spicy') {
+            return {
+                month: '2027-03',
+                city: 'Boise, Idaho (March Box)',
+                reason: 'Basque chorizo seasoning from Lauburu Kitchen, wild huckleberry jam, and Idaho potato chips.',
+                note: 'City Box Vibe: ' + picks.flavor + ', ' + picks.favorite
+            };
+        }
+        if (picks.favorite === 'pantry') {
+            return {
+                month: '2027-04',
+                city: 'Modesto, California (April Box)',
+                reason: 'Small-batch almond butter and dried fruit from Blossom Row Orchards plus cheese crackers.',
+                note: 'City Box Vibe: ' + picks.flavor + ', ' + picks.favorite
+            };
+        }
+        return {
+            month: '2027-02',
+            city: 'Lafayette, Louisiana (February Box)',
+            reason: 'Cajun spice blend, small-batch pralines from Bayou Bell Kitchen, and a zydeco playlist.',
+            note: 'City Box Vibe: ' + picks.flavor + ', ' + picks.favorite
+        };
+    }
+
+    quizButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const q = btn.dataset.q;
+            answers[q] = btn.dataset.val;
+
+            vibeQuiz.querySelectorAll('.quiz-option[data-q="' + q + '"]').forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+
+            if (answers.flavor && answers.favorite && answers.vibe) {
+                const match = getMatch(answers);
+                quizMatch.textContent = 'Your match: ' + match.city;
+                quizReason.textContent = match.reason;
+                quizCta.setAttribute('href', 'subscribe.html?month=' + match.month);
+                quizResult.hidden = false;
+
+                try {
+                    localStorage.setItem('marlowbyVibe', JSON.stringify(match));
+                } catch (e) {
+                    // Ignore storage errors in private mode
+                }
+            }
+        });
+    });
+}
+
+// Subscribe page: restore saved City Box Vibe from URL or localStorage
+const subscribeMonthSelect = document.querySelector('#subscribe-form #month');
+
+if (subscribeMonthSelect) {
+    const urlMonth = new URLSearchParams(window.location.search).get('month');
+    let savedVibe = null;
+    try {
+        const raw = localStorage.getItem('marlowbyVibe');
+        if (raw) { savedVibe = JSON.parse(raw); }
+    } catch (e) {
+        savedVibe = null;
+    }
+
+    const targetMonth = urlMonth || (savedVibe && savedVibe.month);
+    if (targetMonth && subscribeMonthSelect.value === '') {
+        Array.from(subscribeMonthSelect.options).forEach(function (opt) {
+            if (opt.value === targetMonth) {
+                subscribeMonthSelect.value = targetMonth;
+                subscribeMonthSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    }
+
+    const noteField = document.querySelector('#subscribe-form #note');
+    if (noteField && savedVibe && savedVibe.note && noteField.value.trim() === '') {
+        noteField.value = savedVibe.note;
+    }
+}

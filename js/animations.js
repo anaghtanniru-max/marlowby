@@ -323,8 +323,16 @@ if (impactNumbers.length && !reduceMotion && 'IntersectionObserver' in window) {
     });
 }
 
-// ----- 7. Sticky header elevation and Back-to-Top button -----
+// ----- 7. Sticky header elevation, scroll progress bar, and Back-to-Top button -----
 const siteHeader = document.querySelector('.site-header');
+let progressBar = null;
+if (siteHeader) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    siteHeader.appendChild(progressBar);
+}
+
 const backToTop = document.createElement('button');
 backToTop.type = 'button';
 backToTop.className = 'back-to-top';
@@ -336,6 +344,11 @@ document.body.appendChild(backToTop);
 function updateScrollUI() {
     if (siteHeader) {
         siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    if (progressBar) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? Math.min((window.scrollY / docHeight) * 100, 100) : 0;
+        progressBar.style.width = scrollPercent + '%';
     }
     backToTop.hidden = window.scrollY < 400;
 }

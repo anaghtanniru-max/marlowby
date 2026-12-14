@@ -39,6 +39,16 @@ html {
   to { background-color: transparent; }
 }
 
+@keyframes route-draw {
+  from { stroke-dashoffset: 260; }
+  to { stroke-dashoffset: 0; }
+}
+
+.hero-route-path {
+  stroke-dashoffset: 0;
+  animation: route-draw 1.4s ease 0.25s both;
+}
+
 /* Page load: header fades in, hero text drops down into place */
 .site-header {
   animation: fade-in 0.4s ease both;

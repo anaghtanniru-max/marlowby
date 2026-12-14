@@ -264,6 +264,39 @@
         </div>
       </section>
 
+      <section class="vibe-quiz postcard" id="vibe-quiz" aria-labelledby="quiz-heading" hidden>
+        <h2 id="quiz-heading">Find Your City Box Vibe</h2>
+        <p class="quiz-intro">Answer 3 quick questions and we'll match you with a Marlowby box (and save your preference for checkout).</p>
+        <div class="quiz-steps">
+          <fieldset class="quiz-step">
+            <legend>1. Pick a flavor</legend>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" data-q="flavor" data-val="spicy" aria-pressed="false">Smoky &amp; Spicy</button>
+              <button type="button" class="quiz-option" data-q="flavor" data-val="sweet" aria-pressed="false">Sweet &amp; Nutty</button>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend>2. Favorite item</legend>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" data-q="favorite" data-val="craft" aria-pressed="false">Handmade Crafts</button>
+              <button type="button" class="quiz-option" data-q="favorite" data-val="pantry" aria-pressed="false">Pantry &amp; Snacks</button>
+            </div>
+          </fieldset>
+          <fieldset class="quiz-step">
+            <legend>3. Travel mood</legend>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option" data-q="vibe" data-val="southwest" aria-pressed="false">Desert &amp; Southwest</button>
+              <button type="button" class="quiz-option" data-q="vibe" data-val="festivals" aria-pressed="false">Festivals &amp; Farms</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="quiz-result" id="quiz-result" aria-live="polite" hidden>
+          <p class="quiz-match" id="quiz-match"></p>
+          <p class="quiz-reason" id="quiz-reason"></p>
+          <a class="button" id="quiz-cta" href="subscribe.html">Start With This City</a>
+        </div>
+      </section>
+
       <section class="page-cta" aria-labelledby="suggest-heading">
         <h2 id="suggest-heading">Suggest a City</h2>
         <p>Know a city with great makers? Tell us where to visit next.</p>
