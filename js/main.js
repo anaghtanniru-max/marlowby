@@ -305,3 +305,15 @@ if (cityControls) {
 
     searchInput.addEventListener('input', filterCities);
 }
+
+// Subscribe page: pre-select Gift = Yes when ?gift=yes is in the URL
+const giftYesRadio = document.querySelector('#subscribe-form input[name="gift"][value="yes"]');
+
+if (giftYesRadio) {
+    const isGiftParam = new URLSearchParams(window.location.search).get('gift') === 'yes';
+    if (isGiftParam) {
+        giftYesRadio.checked = true;
+        // Trigger the form's existing change handler to reveal the gift note and update summary
+        giftYesRadio.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+}

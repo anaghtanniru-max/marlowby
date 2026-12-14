@@ -14,8 +14,8 @@ html {
   to { opacity: 1; }
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-16px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -30,7 +30,7 @@ html {
 }
 
 @keyframes price-swap {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -39,17 +39,19 @@ html {
   to { background-color: transparent; }
 }
 
-/* Page load: header fades in, hero text rises in */
+/* Page load: header fades in, hero text drops down into place */
 .site-header {
   animation: fade-in 0.4s ease both;
 }
 
-.hero h1 {
-  animation: fade-up 0.7s ease both;
+.hero h1,
+.hero .home-tagline {
+  animation: fade-down 0.7s ease both;
 }
 
-.hero h1 ~ * {
-  animation: fade-up 0.7s ease 0.15s both;
+.hero h1 ~ *,
+.hero .home-hero-media {
+  animation: fade-down 0.7s ease 0.15s both;
 }
 
 /* Scroll reveal */
@@ -57,7 +59,7 @@ html {
    and the browser always has a hidden starting point to fade in from */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(-24px);
 }
 
 .reveal.is-visible {

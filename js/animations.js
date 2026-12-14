@@ -13,7 +13,7 @@ function replayAnimation(element, className) {
 }
 
 // ----- 1. Scroll reveal -----
-// Elements fade and rise into place the first time they scroll into view.
+// Elements fade and drop into place the first time they scroll into view.
 // Items in the same group (like the three plan cards) arrive one after another.
 const revealSelectors = [
     '.plan-grid > .plan-card',
@@ -25,8 +25,13 @@ const revealSelectors = [
     '#subscribe-form > .field',
     '#subscribe-form > fieldset',
     '.order-summary',
+    '.faq h2',
     '.faq details',
+    '.steps-section h2',
+    '.box-contents h2',
     '.box-list > .box-item',
+    '.box-includes h2',
+    '.includes-grid > .includes-item',
     '.shipping-info',
     '.page-cta',
     '.city-controls',
@@ -36,7 +41,24 @@ const revealSelectors = [
     '.tile-grid > .city-tile',
     '.maker-grid > .maker-card',
     '.impact h2',
-    '.impact-grid > .impact-stat'
+    '.impact-grid > .impact-stat',
+    '.trust-list > li',
+    '.home-about-inner',
+    '.home-section h2',
+    '.home-section-link',
+    '.home-featured-grid',
+    '.explore-grid > .explore-card',
+    '.reviews-grid > .review-card',
+    '.gift-band-inner',
+    '.home-cta .container',
+    '.story-text',
+    '.story-media',
+    '.about-values h2',
+    '.values-grid > .value-card',
+    '.about-team h2',
+    '.team-grid > .team-card',
+    '.about-contact',
+    '.about-cta .container'
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
