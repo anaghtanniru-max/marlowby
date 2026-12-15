@@ -20,7 +20,7 @@
   <!--Link to Fonts-->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&family=Staatliches&display=block" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -232,6 +232,54 @@
           <summary>How do you pick cities?</summary>
           <p>We feature one medium-sized U.S. city each month and spread them across the country, so you land somewhere new every time.</p>
         </details>
+      </section>
+
+      <section class="faq-contact" id="ask-question" aria-labelledby="faq-contact-heading">
+        <div class="faq-contact-intro">
+          <h2 id="faq-contact-heading">Still Have a Question?</h2>
+          <p>Didn’t see what you were looking for above? Send us a quick note and our team will get back to you within one business day.</p>
+          <p class="faq-contact-alt">Prefer email? Write to <a href="mailto:hello@marlowbybox.com">hello@marlowbybox.com</a>.</p>
+        </div>
+
+        <form class="faq-contact-form" id="faq-contact-form" novalidate>
+          <div class="faq-form-row">
+            <div class="field">
+              <label for="faq-name">Your name</label>
+              <input type="text" id="faq-name" name="name" autocomplete="name" required>
+              <span class="error" id="faq-name-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="faq-email">Email address</label>
+              <input type="email" id="faq-email" name="email" autocomplete="email" required>
+              <span class="error" id="faq-email-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="faq-topic">Topic</label>
+            <select id="faq-topic" name="topic">
+              <option value="Shipping & Delivery">Shipping &amp; Delivery</option>
+              <option value="Plans & Billing">Plans &amp; Billing</option>
+              <option value="Gifting a Box">Gifting a Box</option>
+              <option value="Allergies & Ingredients">Allergies &amp; Ingredients</option>
+              <option value="Something Else">Something Else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="faq-message">Your question</label>
+            <textarea id="faq-message" name="message" rows="4" placeholder="Ask us anything about boxes, shipping, or local makers..." required></textarea>
+            <span class="error" id="faq-message-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="button">Send Question</button>
+        </form>
+
+        <div class="faq-contact-thanks" id="faq-contact-thanks" aria-live="polite" hidden>
+          <h3>Thanks for reaching out!</h3>
+          <p id="faq-thanks-msg"></p>
+          <button type="button" class="button button--secondary" id="faq-ask-another">Ask another question</button>
+        </div>
       </section>
 
       <section class="page-cta">

@@ -18,12 +18,24 @@ if (marlowbyLoader && !reduceMotion) {
     if (!alreadyLoaded) {
         marlowbyLoader.hidden = false;
         try { sessionStorage.setItem('marlowbyLoaded', 'true'); } catch (e) { /* ignore */ }
-        setTimeout(function () {
+        const minWait = new Promise(function (resolve) { setTimeout(resolve, 750); });
+        const fontsReady = (document.fonts && document.fonts.ready)
+            ? Promise.race([
+                Promise.all([
+                    document.fonts.ready,
+                    document.fonts.load('700 1em "Fraunces"'),
+                    document.fonts.load('400 1em "Sedgwick Ave Display"')
+                ]),
+                new Promise(function (resolve) { setTimeout(resolve, 2000); })
+            ])
+            : Promise.resolve();
+
+        Promise.all([minWait, fontsReady]).then(function () {
             marlowbyLoader.classList.add('is-done');
             setTimeout(function () {
                 marlowbyLoader.hidden = true;
             }, 550);
-        }, 750);
+        });
     }
 }
 
@@ -87,6 +99,7 @@ const revealSelectors = [
     '.credits-section',
     '.box-stage',
     '.shipping-estimator',
+    '.faq-contact',
     '.home-impact-strip'
 ];
 
@@ -388,3 +401,109 @@ updateScrollUI();
 backToTop.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
+
+// ----- 8. Sequential U.S. Route Path Draw (Cities page) -----
+const routeMapEl = document.querySelector('#us-route-map');
+if (routeMapEl && !reduceMotion && 'IntersectionObserver' in window) {
+    const featuredLegs = routeMapEl.querySelectorAll('.us-routes path:not([stroke-dasharray])');
+    if (featuredLegs.length) {
+        featuredLegs.forEach(function (leg) {
+            const len = typeof leg.getTotalLength === 'function' ? leg.getTotalLength() : 0;
+            if (len > 0) {
+                leg.style.strokeDasharray = String(len);
+                leg.style.strokeDashoffset = String(len);
+                leg.classList.add('us-route-animated');
+            }
+        });
+
+        const routeObserver = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+            featuredLegs.forEach(function (leg, index) {
+                leg.style.transitionDelay = (index * 0.24) + 's';
+                leg.style.strokeDashoffset = '0';
+            });
+            routeObserver.disconnect();
+        }, { threshold: 0.25 });
+
+        routeObserver.observe(routeMapEl);
+    }
+}
+
+// ----- 9. Subtle 3D Perspective Tilt (Envelopes & Plan Cards) & Magnetic Buttons -----
+const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+if (isFinePointer && !reduceMotion) {
+    document.querySelectorAll('.city-card.postcard.city-letter, .plan-card').forEach(function (card) {
+        card.classList.add('tilt-card');
+        card.addEventListener('pointermove', function (event) {
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            const rotateX = (-y * 5).toFixed(2);
+            const rotateY = (x * 5).toFixed(2);
+            card.style.transform = 'perspective(900px) translateY(-4px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+        });
+        card.addEventListener('pointerleave', function () {
+            card.style.transform = '';
+        });
+    });
+
+    document.querySelectorAll('.button').forEach(function (btn) {
+        btn.addEventListener('pointermove', function (event) {
+            const rect = btn.getBoundingClientRect();
+            const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+            const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
+            btn.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+        });
+        btn.addEventListener('pointerleave', function () {
+            btn.style.transform = '';
+        });
+    });
+}
+
+// ----- 10. Animated Cost Breakdown Bar Fill (About page) -----
+const costBar = document.querySelector('.cost-bar');
+if (costBar && !reduceMotion && 'IntersectionObserver' in window) {
+    costBar.classList.add('is-ready');
+    const costObserver = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+        costBar.classList.remove('is-ready');
+        costBar.classList.add('is-animated');
+        costObserver.disconnect();
+    }, { threshold: 0.35 });
+    costObserver.observe(costBar);
+}
+
+// ----- 11. Plans page: pop-open card + confetti celebration when selecting a plan -----
+const planSelectButtons = document.querySelectorAll('.plan-card a.button');
+if (planSelectButtons.length && !reduceMotion) {
+    planSelectButtons.forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+            event.preventDefault();
+
+            const card = btn.closest('.plan-card');
+            if (card) {
+                card.classList.remove('is-popping');
+                void card.offsetWidth;
+                card.classList.add('is-popping');
+            }
+
+            const rect = btn.getBoundingClientRect();
+            const originX = (rect.left + rect.width / 2) / window.innerWidth;
+            const originY = (rect.top + rect.height / 2) / window.innerHeight;
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 80,
+                    origin: { x: originX, y: originY },
+                    disableForReducedMotion: true
+                });
+            }
+
+            setTimeout(function () {
+                window.location.href = btn.href;
+            }, 520);
+        });
+    });
+}

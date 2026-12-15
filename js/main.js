@@ -1141,3 +1141,67 @@ if (lightboxImages.length) {
         }
     });
 }
+
+// How It Works: FAQ question contact form
+const faqContactForm = document.querySelector('#faq-contact-form');
+if (faqContactForm) {
+    const faqName = document.querySelector('#faq-name');
+    const faqEmail = document.querySelector('#faq-email');
+    const faqTopic = document.querySelector('#faq-topic');
+    const faqMessage = document.querySelector('#faq-message');
+    const faqNameErr = document.querySelector('#faq-name-error');
+    const faqEmailErr = document.querySelector('#faq-email-error');
+    const faqMessageErr = document.querySelector('#faq-message-error');
+    const faqThanks = document.querySelector('#faq-contact-thanks');
+    const faqThanksMsg = document.querySelector('#faq-thanks-msg');
+    const faqAskAnother = document.querySelector('#faq-ask-another');
+
+    faqContactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        faqNameErr.textContent = '';
+        faqEmailErr.textContent = '';
+        faqMessageErr.textContent = '';
+
+        let firstBad = null;
+        const nameVal = faqName.value.trim();
+        const emailVal = faqEmail.value.trim();
+        const msgVal = faqMessage.value.trim();
+
+        if (!nameVal) {
+            faqNameErr.textContent = 'Please enter your name.';
+            firstBad = firstBad || faqName;
+        }
+        if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+            faqEmailErr.textContent = 'Please enter a valid email address.';
+            firstBad = firstBad || faqEmail;
+        }
+        if (msgVal.length < 5) {
+            faqMessageErr.textContent = 'Please write a short question (at least 5 characters).';
+            firstBad = firstBad || faqMessage;
+        }
+
+        if (firstBad) {
+            firstBad.focus();
+            return;
+        }
+
+        faqThanksMsg.textContent =
+            'Thanks, ' + nameVal + '! Your ' + faqTopic.value.toLowerCase() +
+            ' question has been noted for ' + emailVal +
+            ' (demo form for our BPA student project — no message was sent).';
+        faqContactForm.hidden = true;
+        faqThanks.hidden = false;
+    });
+
+    if (faqAskAnother) {
+        faqAskAnother.addEventListener('click', function () {
+            faqContactForm.reset();
+            faqNameErr.textContent = '';
+            faqEmailErr.textContent = '';
+            faqMessageErr.textContent = '';
+            faqThanks.hidden = true;
+            faqContactForm.hidden = false;
+            faqName.focus();
+        });
+    }
+}

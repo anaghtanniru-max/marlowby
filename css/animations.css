@@ -360,8 +360,84 @@ textarea {
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.plan-card:hover .plan-icon {
-  transform: translateY(-4px) scale(1.06);
+.plan-card:hover .plan-icon,
+.plan-icon:hover {
+  transform: translateY(-6px) scale(1.16);
+}
+
+@keyframes plan-pop-open {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06) translateY(-6px);
+  }
+  100% {
+    transform: scale(1.02) translateY(-4px);
+  }
+}
+
+@keyframes icon-pop-open {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.32) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1.18);
+  }
+}
+
+.plan-card.is-popping {
+  animation: plan-pop-open 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plan-card.is-popping .plan-icon {
+  animation: icon-pop-open 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes faq-answer-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.faq details[open] > p {
+  animation: faq-answer-open 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#faq-contact-thanks:not([hidden]) {
+  animation: pop-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cost-bar .cost-seg--makers,
+.cost-bar .cost-seg--pack,
+.cost-bar .cost-seg--ship {
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cost-bar.is-ready > span {
+  transform: scaleX(0);
+}
+
+.cost-bar.is-animated > span {
+  transform: scaleX(1);
+}
+
+.tilt-card {
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.us-route-animated {
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Reduced motion: no movement, everything shows immediately */

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&family=Staatliches&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&family=Staatliches&display=block"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
@@ -113,16 +113,24 @@
             <path d="M835 0 Q855 295 880 589"/>
           </g>
 
-          <!-- Ocean labels + minimal compass -->
+          <!-- Ocean labels + 4-direction compass -->
           <text class="map-water-label" x="48" y="295">PACIFIC</text>
           <text class="map-water-label" x="52" y="311">OCEAN</text>
           <text class="map-water-label" x="885" y="385">ATLANTIC</text>
           <text class="map-water-label" x="893" y="401">OCEAN</text>
-          <text class="map-water-label" x="560" y="546">GULF OF MEXICO</text>
-          <g class="map-compass" transform="translate(946, 540)" aria-hidden="true">
-            <circle cx="0" cy="0" r="18" fill="var(--color-light)" fill-opacity="0.72" stroke="var(--map-water-label)" stroke-width="1.2"/>
-            <path d="M0 -12 L4 3 L0 0 L-4 3 Z" fill="var(--color-primary)"/>
-            <text x="0" y="-13" text-anchor="middle" font-size="8" font-weight="700" fill="var(--color-primary)" font-family="var(--font-body)">N</text>
+          <text class="map-water-label" x="695" y="528" text-anchor="middle">GULF OF</text>
+          <text class="map-water-label" x="695" y="544" text-anchor="middle">MEXICO</text>
+          <g class="map-compass" transform="translate(932, 526)" aria-hidden="true">
+            <circle cx="0" cy="0" r="28" fill="var(--color-light)" fill-opacity="0.78" stroke="var(--map-water-label)" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="16" fill="none" stroke="var(--map-grid)" stroke-width="0.8"/>
+            <path d="M0 -14 L3.5 -3.5 L0 0 L-3.5 -3.5 Z" fill="var(--color-accent)"/>
+            <path d="M0 14 L3.5 3.5 L0 0 L-3.5 3.5 Z" fill="var(--color-primary)"/>
+            <path d="M14 0 L3.5 3.5 L0 0 L3.5 -3.5 Z" fill="var(--color-primary)"/>
+            <path d="M-14 0 L-3.5 3.5 L0 0 L-3.5 -3.5 Z" fill="var(--color-primary)"/>
+            <text x="0" y="-17" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--color-primary)" font-family="var(--font-body)">N</text>
+            <text x="0" y="24" text-anchor="middle" font-size="8" font-weight="700" fill="var(--color-primary)" font-family="var(--font-body)">S</text>
+            <text x="20" y="3" text-anchor="middle" font-size="8" font-weight="700" fill="var(--color-primary)" font-family="var(--font-body)">E</text>
+            <text x="-20" y="3" text-anchor="middle" font-size="8" font-weight="700" fill="var(--color-primary)" font-family="var(--font-body)">W</text>
           </g>
 
           <!-- True-to-life 50-state paths from images/map/us.svg -->
