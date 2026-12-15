@@ -309,6 +309,15 @@ if (cityControls) {
             cityCount.textContent = 'Showing ' + visibleCount + ' of ' + cityItems.length + ' ' + noun;
         }
 
+        document.querySelectorAll('#us-route-map .map-pin').forEach(function (pin) {
+            const pinRegion = pin.dataset.region;
+            pin.classList.toggle('is-dimmed', activeRegion !== 'all' && pinRegion !== activeRegion);
+        });
+        document.querySelectorAll('#us-route-map .us-state').forEach(function (stateEl) {
+            const stateRegion = stateEl.dataset.region;
+            stateEl.classList.toggle('is-dimmed', activeRegion !== 'all' && stateRegion !== activeRegion);
+        });
+
         noResults.hidden = visibleCount > 0;
     }
 
@@ -329,12 +338,12 @@ if (cityControls) {
     searchInput.addEventListener('input', filterCities);
 }
 
-// Subscribe page: pre-select Gift = Yes when ?gift=yes is in the URL
+// Subscribe page: pre-select Gift = Yes when ?gift=yes or ?gift=true is in the URL
 const giftYesRadio = document.querySelector('#subscribe-form input[name="gift"][value="yes"]');
 
 if (giftYesRadio) {
-    const isGiftParam = new URLSearchParams(window.location.search).get('gift') === 'yes';
-    if (isGiftParam) {
+    const giftParam = new URLSearchParams(window.location.search).get('gift');
+    if (giftParam === 'yes' || giftParam === 'true') {
         giftYesRadio.checked = true;
         // Trigger the form's existing change handler to reveal the gift note and update summary
         giftYesRadio.dispatchEvent(new Event('change', { bubbles: true }));
@@ -506,11 +515,18 @@ if (vibeQuiz) {
     });
 }
 
-// Subscribe page: restore saved City Box Vibe from URL or localStorage
+// Subscribe page: restore saved City Box Vibe and gift note from URL or localStorage
 const subscribeMonthSelect = document.querySelector('#subscribe-form #month');
 
 if (subscribeMonthSelect) {
-    const urlMonth = new URLSearchParams(window.location.search).get('month');
+    const params = new URLSearchParams(window.location.search);
+    const cityMap = {
+        albuquerque: '2027-01',
+        lafayette: '2027-02',
+        boise: '2027-03',
+        modesto: '2027-04'
+    };
+    const urlMonth = params.get('month') || cityMap[(params.get('city') || '').toLowerCase()];
     let savedVibe = null;
     try {
         const raw = localStorage.getItem('marlowbyVibe');
@@ -533,4 +549,504 @@ if (subscribeMonthSelect) {
     if (noteField && savedVibe && savedVibe.note && noteField.value.trim() === '') {
         noteField.value = savedVibe.note;
     }
+
+    const giftNoteEl = document.querySelector('#subscribe-form #gift-note');
+    const urlGiftTo = params.get('gift_to');
+    const urlGiftNote = params.get('gift_note');
+    if (giftNoteEl && (urlGiftTo || urlGiftNote) && giftNoteEl.value.trim() === '') {
+        const prefix = urlGiftTo ? 'For ' + urlGiftTo + ': ' : '';
+        giftNoteEl.value = (prefix + (urlGiftNote || '')).slice(0, 200);
+    }
+}
+
+// Shared helper: native <dialog> modals
+document.querySelectorAll('[data-open-dialog]').forEach(function (trigger) {
+    trigger.hidden = false;
+    trigger.addEventListener('click', function () {
+        const dlg = document.getElementById(trigger.dataset.openDialog);
+        if (dlg && typeof dlg.showModal === 'function') {
+            dlg.showModal();
+        }
+    });
+});
+
+document.querySelectorAll('.marlowby-dialog').forEach(function (dlg) {
+    const closeBtn = dlg.querySelector('.dialog-close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            dlg.close();
+        });
+    }
+    dlg.addEventListener('click', function (event) {
+        if (event.target === dlg) {
+            dlg.close();
+        }
+    });
+});
+
+// About page: favorite local food toggles and contact modal
+document.querySelectorAll('.team-food-btn').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+        const note = btn.nextElementSibling;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        if (note) { note.hidden = expanded; }
+    });
+});
+
+const contactModalForm = document.querySelector('#contact-modal-form');
+if (contactModalForm) {
+    contactModalForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const status = document.querySelector('#contact-dialog-status');
+        const name = document.querySelector('#contact-name').value.trim();
+        contactModalForm.hidden = true;
+        status.textContent = 'Thanks, ' + (name || 'friend') + '! This is a student demo—no message was sent, but our real email is hello@marlowbybox.com.';
+        status.hidden = false;
+    });
+}
+
+// Subscribe page: gift character counter, live card preview, and preference chips
+const giftCharCount = document.querySelector('#gift-char-count');
+const giftCardPreview = document.querySelector('#gift-card-preview');
+const subGiftNote = document.querySelector('#subscribe-form #gift-note');
+
+if (subGiftNote && giftCharCount && giftCardPreview) {
+    function syncGiftPreview() {
+        const val = subGiftNote.value;
+        giftCharCount.textContent = val.length + ' / 200';
+        giftCardPreview.textContent = val.trim() || 'Your message will appear here.';
+    }
+    subGiftNote.addEventListener('input', syncGiftPreview);
+    syncGiftPreview();
+}
+
+const prefChipsWrap = document.querySelector('.pref-chips');
+const subNoteArea = document.querySelector('#subscribe-form #note');
+
+if (prefChipsWrap && subNoteArea) {
+    prefChipsWrap.hidden = false;
+    prefChipsWrap.querySelectorAll('.pref-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            const pref = chip.dataset.pref;
+            const isActive = chip.getAttribute('aria-pressed') === 'true';
+            chip.setAttribute('aria-pressed', String(!isActive));
+            const current = subNoteArea.value.trim();
+            if (!isActive && !current.includes(pref)) {
+                subNoteArea.value = current ? current + ', ' + pref : pref;
+            }
+        });
+    });
+}
+
+// Home page: interactive Albuquerque box inspector
+const abqDetail = document.querySelector('#abq-inspector-detail');
+
+if (abqDetail) {
+    abqDetail.hidden = false;
+    const abqItems = {
+        salsa: {
+            text: 'Small-batch roasted green chile salsa by Marisol at Mesa Verde Chile Co.',
+            label: 'Meet Mesa Verde Chile Co. →',
+            href: 'makers.html#mesa-verde'
+        },
+        pancake: {
+            text: 'Stone-ground blue corn pancake mix packed by Mesa Verde Chile Co.',
+            label: 'Meet Mesa Verde Chile Co. →',
+            href: 'makers.html#mesa-verde'
+        },
+        clay: {
+            text: 'Wheel-thrown ceramic salsa dish shaped by Teo at Cottonwood Clay Studio.',
+            label: 'Meet Cottonwood Clay Studio →',
+            href: 'makers.html#cottonwood-clay'
+        },
+        guide: {
+            text: 'Illustrated Albuquerque food guide & maker story cards tucked inside every box.',
+            label: 'Explore Albuquerque →',
+            href: 'cities.html'
+        }
+    };
+
+    const inspectorBtns = document.querySelectorAll('.inspector-btn');
+    const detailText = document.querySelector('#abq-inspector-text');
+    const detailLink = document.querySelector('#abq-inspector-link');
+
+    inspectorBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            inspectorBtns.forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+            const info = abqItems[btn.dataset.item];
+            if (!info) { return; }
+            detailText.textContent = info.text;
+            detailLink.textContent = info.label;
+            detailLink.setAttribute('href', info.href);
+        });
+    });
+}
+
+// Home page: interactive Give a City postcard preview
+const homeGiftTo = document.querySelector('#home-gift-to');
+const homeGiftNote = document.querySelector('#home-gift-note');
+const homeGiftCta = document.querySelector('#home-gift-cta');
+
+if (homeGiftTo && homeGiftNote && homeGiftCta) {
+    const giftFormWrap = document.querySelector('.gift-preview-form');
+    if (giftFormWrap) { giftFormWrap.hidden = false; }
+    const previewTo = document.querySelector('#home-gift-preview-to');
+    const previewNote = document.querySelector('#home-gift-preview-note');
+
+    function syncHomeGift() {
+        const toVal = homeGiftTo.value.trim();
+        const noteVal = homeGiftNote.value.trim();
+        previewTo.textContent = 'To: ' + (toVal || 'Someone you love');
+        previewNote.textContent = noteVal ? '"' + noteVal + '"' : '"A new U.S. city in your mailbox—enjoy every bite!"';
+        const q = new URLSearchParams({ gift: 'yes' });
+        if (toVal) { q.set('gift_to', toVal); }
+        if (noteVal) { q.set('gift_note', noteVal); }
+        homeGiftCta.setAttribute('href', 'subscribe.html?' + q.toString());
+    }
+
+    homeGiftTo.addEventListener('input', syncHomeGift);
+    homeGiftNote.addEventListener('input', syncHomeGift);
+}
+
+// How It Works page: interactive "Open the Box" stage, shipping estimator, and FAQ filter
+const boxStage = document.querySelector('#box-stage');
+
+if (boxStage) {
+    boxStage.hidden = false;
+    const stageData = {
+        snacks: {
+            title: 'Snacks',
+            desc: 'A small batch of treats to share or keep to yourself.',
+            example: 'January example: Blue corn & green chile tortilla snacks from Albuquerque.'
+        },
+        pantry: {
+            title: 'Pantry goods',
+            desc: 'Sauces, mixes, and spices that you can use to cook with.',
+            example: 'January example: Green chile salsa & blue corn pancake mix from Mesa Verde Chile Co.'
+        },
+        handmade: {
+            title: 'A handmade item',
+            desc: 'A clay dish, a print, or another piece made by a local maker.',
+            example: 'January example: Wheel-thrown clay dish by Teo at Cottonwood Clay Studio.'
+        },
+        guide: {
+            title: 'A city guide card',
+            desc: 'Foods to try, places to know, and a fun fact about the city.',
+            example: 'January example: "Red or green?" ordering guide and local Albuquerque spots.'
+        },
+        story: {
+            title: 'A maker story card',
+            desc: 'Meet the person behind your favorite item.',
+            example: 'January example: Marisol and Teo\'s workshop stories and recipes.'
+        }
+    };
+
+    const stageTabs = boxStage.querySelectorAll('.box-stage-tab');
+    const stageTitle = document.querySelector('#stage-title');
+    const stageDesc = document.querySelector('#stage-desc');
+    const stageExample = document.querySelector('#stage-example');
+
+    stageTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            stageTabs.forEach(function (other) {
+                other.setAttribute('aria-selected', String(other === tab));
+            });
+            const d = stageData[tab.dataset.part];
+            if (!d) { return; }
+            stageTitle.textContent = d.title;
+            stageDesc.textContent = d.desc;
+            stageExample.textContent = d.example;
+        });
+    });
+}
+
+const shippingEst = document.querySelector('#shipping-estimator');
+if (shippingEst) {
+    shippingEst.hidden = false;
+    const estState = document.querySelector('#est-state');
+    const estMonth = document.querySelector('#est-month');
+    const estOutput = document.querySelector('#est-output');
+
+    function updateEstimate() {
+        const days = Number(estState.value);
+        const minDay = 1 + days;
+        const maxDay = minDay + 2;
+        const monthName = estMonth.value.split(' ')[0];
+        estOutput.textContent = estMonth.value + ' ships ' + monthName + ' 1st — estimated arrival: ' + monthName + ' ' + minDay + '–' + maxDay + '.';
+    }
+    estState.addEventListener('change', updateEstimate);
+    estMonth.addEventListener('change', updateEstimate);
+    updateEstimate();
+}
+
+const faqFilters = document.querySelector('.faq-filters');
+if (faqFilters) {
+    faqFilters.hidden = false;
+    const faqItems = document.querySelectorAll('.faq details[data-faq-cat]');
+    const faqBtns = faqFilters.querySelectorAll('.filter-btn');
+
+    faqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const cat = btn.dataset.faq;
+            faqBtns.forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+            faqItems.forEach(function (item) {
+                item.hidden = !(cat === 'all' || item.dataset.faqCat === cat);
+            });
+        });
+    });
+}
+
+// Plans page: interactive postcard recipient name
+const plansGiftTo = document.querySelector('#plans-gift-to');
+const plansPostcardTo = document.querySelector('#plans-postcard-to');
+const plansPostcardForm = document.querySelector('#plans-postcard-form');
+
+if (plansGiftTo && plansPostcardTo && plansPostcardForm) {
+    plansPostcardForm.hidden = false;
+    plansGiftTo.addEventListener('input', function () {
+        plansPostcardTo.textContent = plansGiftTo.value.trim() || 'Someone you love';
+    });
+}
+
+// Cities page: interactive U.S. route map pins + floating City Preview Card
+const usRouteMap = document.querySelector('#us-route-map');
+if (usRouteMap) {
+    usRouteMap.hidden = false;
+    const mapPins = usRouteMap.querySelectorAll('.map-pin');
+    const previewMonth = document.querySelector('#map-preview-month');
+    const previewCity = document.querySelector('#map-preview-city');
+    const previewDesc = document.querySelector('#map-preview-desc');
+    const jumpBtn = document.querySelector('#map-jump-btn');
+    const subLink = document.querySelector('#map-sub-link');
+    let selectedCity = 'Albuquerque, New Mexico';
+
+    const usStates = usRouteMap.querySelectorAll('.us-state');
+
+    function selectPin(pin) {
+        mapPins.forEach(function (other) {
+            other.classList.toggle('is-active', other === pin);
+        });
+        if (pin.parentNode) { pin.parentNode.appendChild(pin); }
+        const targetState = pin.dataset.state;
+        usStates.forEach(function (stateEl) {
+            const isMatch = stateEl.dataset.state === targetState;
+            stateEl.classList.toggle('is-active', isMatch);
+            if (isMatch && stateEl.parentNode) { stateEl.parentNode.appendChild(stateEl); }
+        });
+        selectedCity = pin.dataset.cityTarget;
+        if (previewMonth) { previewMonth.textContent = pin.dataset.month; }
+        if (previewCity) { previewCity.textContent = selectedCity; }
+        if (previewDesc) { previewDesc.textContent = pin.dataset.preview; }
+        if (subLink) {
+            const slug = pin.dataset.slug;
+            subLink.hidden = !slug;
+            if (slug) { subLink.setAttribute('href', 'subscribe.html?city=' + slug); }
+        }
+    }
+
+    usStates.forEach(function (stateEl) {
+        function activateState() {
+            const matchingPin = usRouteMap.querySelector('.map-pin[data-state="' + stateEl.dataset.state + '"]');
+            if (matchingPin) { selectPin(matchingPin); }
+        }
+        stateEl.addEventListener('click', activateState);
+        stateEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activateState();
+            }
+        });
+    });
+
+    mapPins.forEach(function (pin) {
+        pin.addEventListener('click', function () { selectPin(pin); });
+        pin.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                selectPin(pin);
+            }
+        });
+    });
+
+    const backToMapBtn = document.querySelector('#back-to-map-btn');
+
+    if (jumpBtn) {
+        jumpBtn.addEventListener('click', function () {
+            const searchBox = document.querySelector('#city-search');
+            const allBtn = document.querySelector('.filter-btn[data-region="all"]');
+            if (allBtn) { allBtn.click(); }
+            if (searchBox) {
+                searchBox.value = selectedCity.split(',')[0];
+                searchBox.dispatchEvent(new Event('input', { bubbles: true }));
+                searchBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (backToMapBtn) { backToMapBtn.hidden = false; }
+        });
+    }
+
+    if (backToMapBtn) {
+        backToMapBtn.addEventListener('click', function () {
+            const searchBox = document.querySelector('#city-search');
+            if (searchBox) {
+                searchBox.value = '';
+                searchBox.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            usRouteMap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            backToMapBtn.hidden = true;
+        });
+    }
+}
+
+const suggestForm = document.querySelector('#suggest-city-form');
+const wishlistStatus = document.querySelector('#wishlist-status');
+const wishlistCount = document.querySelector('#wishlist-count');
+if (wishlistStatus) { wishlistStatus.hidden = false; }
+if (suggestForm) {
+    suggestForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const city = document.querySelector('#suggest-city-name').value.trim();
+        const status = document.querySelector('#suggest-dialog-status');
+        suggestForm.hidden = true;
+        if (wishlistCount) { wishlistCount.textContent = String(Number(wishlistCount.textContent) + 1); }
+        status.textContent = 'Added ' + (city || 'your city') + ' to the Subscriber Wishlist!';
+        status.hidden = false;
+    });
+}
+
+// Makers page: filter pills + Become a Maker modal
+const makerFilters = document.querySelector('.maker-filters');
+if (makerFilters) {
+    makerFilters.hidden = false;
+    const makerCards = document.querySelectorAll('.maker-card');
+    const makerBtns = makerFilters.querySelectorAll('.filter-btn');
+
+    makerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const val = btn.dataset.makerFilter;
+            makerBtns.forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+            makerCards.forEach(function (card) {
+                card.hidden = !(val === 'all' || card.dataset.city === val || card.dataset.cat === val);
+            });
+        });
+    });
+}
+
+const makerApplyForm = document.querySelector('#maker-apply-form');
+if (makerApplyForm) {
+    makerApplyForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const biz = document.querySelector('#maker-biz').value.trim();
+        const status = document.querySelector('#maker-dialog-status');
+        makerApplyForm.hidden = true;
+        status.textContent = 'Thanks for applying, ' + (biz || 'maker') + '! (Demo submission—no data sent.)';
+        status.hidden = false;
+    });
+}
+
+// Credits page: category filter pills + one-click Copy buttons
+const creditsFilters = document.querySelector('.credits-filters');
+if (creditsFilters) {
+    creditsFilters.hidden = false;
+    const creditSections = document.querySelectorAll('.credits-section[data-credit-cat]');
+    const creditBtns = creditsFilters.querySelectorAll('.filter-btn');
+
+    creditBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const cat = btn.dataset.creditFilter;
+            creditBtns.forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+            creditSections.forEach(function (sec) {
+                sec.hidden = !(cat === 'all' || sec.dataset.creditCat === cat);
+            });
+        });
+    });
+
+    document.querySelectorAll('.credits-list li').forEach(function (li) {
+        const text = li.textContent.trim();
+        const span = document.createElement('span');
+        span.className = 'credit-text';
+        while (li.firstChild) { span.appendChild(li.firstChild); }
+        li.appendChild(span);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-cite-btn';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                    copyBtn.textContent = 'Copied!';
+                    setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+                });
+            }
+        });
+        li.appendChild(copyBtn);
+    });
+}
+
+// Cities page: 3-slide image carousel (hover arrows + swipe + oval dot indicator)
+const cityCarousels = document.querySelectorAll('[data-city-carousel]');
+if (cityCarousels.length) {
+    cityCarousels.forEach(function (carousel) {
+        const track = carousel.querySelector('.city-carousel-track');
+        const slides = carousel.querySelectorAll('.city-carousel-slide');
+        const prevBtn = carousel.querySelector('.carousel-arrow--prev');
+        const nextBtn = carousel.querySelector('.carousel-arrow--next');
+        const dotsWrap = carousel.querySelector('.carousel-dots');
+        const dots = carousel.querySelectorAll('.carousel-dot');
+        if (!track || !slides.length) { return; }
+
+        if (prevBtn) { prevBtn.hidden = false; }
+        if (nextBtn) { nextBtn.hidden = false; }
+        if (dotsWrap) { dotsWrap.hidden = false; }
+
+        let currentIndex = 0;
+
+        function updateDots(index) {
+            dots.forEach(function (dot, i) {
+                const active = i === index;
+                dot.classList.toggle('is-active', active);
+                dot.setAttribute('aria-selected', String(active));
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + slides.length) % slides.length;
+            track.scrollTo({ left: currentIndex * track.clientWidth, behavior: 'smooth' });
+            updateDots(currentIndex);
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function () { goToSlide(currentIndex - 1); });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function () { goToSlide(currentIndex + 1); });
+        }
+        dots.forEach(function (dot, i) {
+            dot.addEventListener('click', function () { goToSlide(i); });
+        });
+
+        let scrollTimer;
+        track.addEventListener('scroll', function () {
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function () {
+                if (track.clientWidth > 0) {
+                    const idx = Math.round(track.scrollLeft / track.clientWidth);
+                    if (idx !== currentIndex && idx >= 0 && idx < slides.length) {
+                        currentIndex = idx;
+                        updateDots(currentIndex);
+                    }
+                }
+            }, 60);
+        }, { passive: true });
+    });
 }

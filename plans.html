@@ -144,6 +144,7 @@
               <li class="plan-feature">Bonus maker gift</li>
               <li class="plan-feature">City poster set</li>
             </ul>
+            <p><button type="button" class="team-food-btn" data-open-dialog="full-year-dialog" hidden>Preview bonus gifts</button></p>
 
             <a class="button" href="subscribe.html?plan=year">Choose The Full Year</a>
           </article>
@@ -252,14 +253,30 @@
                 <path class="postmark-wave" d="M100,69 q10,-7 20,0 t20,0 t20,0 t20,0 t20,0"/>
               </svg>
               <p class="address-to">To:</p>
-              <p class="address-line">Someone you love</p>
+              <p class="address-line" id="plans-postcard-to">Someone you love</p>
               <p class="address-line">Their front door</p>
               <p class="address-line">Anywhere, USA</p>
             </div>
           </div>
+          <div class="gift-preview-form" id="plans-postcard-form" style="padding: 1rem 2rem; background-color: var(--color-paper); border-top: 1px dashed var(--color-line);" hidden>
+            <label for="plans-gift-to">Preview recipient name on postcard</label>
+            <input type="text" id="plans-gift-to" placeholder="Someone you love" maxlength="32">
+          </div>
         </div>
       </div>
     </section>
+
+    <dialog class="marlowby-dialog" id="full-year-dialog" aria-labelledby="full-year-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <h3 id="full-year-dialog-title">Full Year Bonus Extras</h3>
+          <button type="button" class="dialog-close" aria-label="Close">✕</button>
+        </div>
+        <p><strong>Bonus Maker Gift:</strong> An extra full-size pantry or craft item from our featured makers in your first box.</p>
+        <p><strong>City Poster Set:</strong> Heavyweight 8×10 prints of our original city illustrations—ready to frame.</p>
+        <a class="button" href="subscribe.html?plan=year">Choose The Full Year</a>
+      </div>
+    </dialog>
   </main>
 
   <!-- ===== SHARED FOOTER: copy this exact block onto every page ===== -->

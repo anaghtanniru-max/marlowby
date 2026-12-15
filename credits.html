@@ -68,7 +68,15 @@
     </section>
 
     <div class="container credits-content">
-      <section class="credits-section" aria-labelledby="original-work-heading">
+      <div class="credits-filters" role="group" aria-label="Filter credits by category" hidden>
+        <button type="button" class="filter-btn" data-credit-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-credit-filter="original" aria-pressed="false">Original Work</button>
+        <button type="button" class="filter-btn" data-credit-filter="ai" aria-pressed="false">AI Tools</button>
+        <button type="button" class="filter-btn" data-credit-filter="design" aria-pressed="false">Design &amp; Fonts</button>
+        <button type="button" class="filter-btn" data-credit-filter="research" aria-pressed="false">City Research</button>
+      </div>
+
+      <section class="credits-section" data-credit-cat="original" aria-labelledby="original-work-heading">
         <h2 id="original-work-heading">Original Work</h2>
         <ul class="credits-list">
           <li>Website design, writing, and code: the Marlowby student team, 2026.</li>
@@ -79,7 +87,7 @@
         </ul>
       </section>
 
-      <section class="credits-section" aria-labelledby="fonts-heading">
+      <section class="credits-section" data-credit-cat="design" aria-labelledby="fonts-heading">
         <h2 id="fonts-heading">Fonts (all from Google Fonts, used under the SIL Open Font License)</h2>
         <ul class="credits-list">
           <li>Triay, Mathieu, designer. <cite>Bricolage Grotesque</cite>. Google Fonts, <a href="https://fonts.google.com/specimen/Bricolage+Grotesque">fonts.google.com/specimen/Bricolage+Grotesque</a>.</li>
@@ -89,17 +97,18 @@
         </ul>
       </section>
 
-      <section class="credits-section" aria-labelledby="design-tools-heading">
+      <section class="credits-section" data-credit-cat="design" aria-labelledby="design-tools-heading">
         <h2 id="design-tools-heading">Design Tools</h2>
         <ul class="credits-list">
           <li><cite>Canva</cite>. Canva Pty Ltd, <a href="https://www.canva.com">www.canva.com</a>. Accessed 13 Dec. 2026.</li>
           <li><cite>Haikei</cite>. z creative labs, <a href="https://haikei.app">haikei.app</a>. Accessed 13 Dec. 2026. (footer wave)</li>
           <li>Noël, Sébastien. "nnnoise: SVG Noise Texture Generator." <cite>fffuel</cite>, <a href="https://www.fffuel.co/nnnoise/">www.fffuel.co/nnnoise/</a>. Accessed 13 Dec. 2026. (paper texture)</li>
           <li><cite>GitHub Pages</cite>. GitHub, <a href="https://pages.github.com">pages.github.com</a>. Accessed 13 Dec. 2026. (hosting)</li>
+          <li>U.S. Census Bureau. <cite>Cartographic Boundary Files</cite> (Contiguous United States outline reference). <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html</a>. Accessed 14 Dec. 2026. (route map)</li>
         </ul>
       </section>
 
-      <section class="credits-section" aria-labelledby="ai-tools-heading">
+      <section class="credits-section" data-credit-cat="ai" aria-labelledby="ai-tools-heading">
         <h2 id="ai-tools-heading">AI Tools (also disclosed on our BPA AI Usage and Documentation Form)</h2>
         <ul class="credits-list">
           <li>"Coding tutoring, content and wording feedback, research help, logo vector cleanup, and prop label designs for the Marlowby website" prompts. <cite>Claude</cite>, Claude Opus 5.5, Anthropic, Nov.-Dec. 2026, <a href="https://claude.ai">claude.ai</a>.</li>
@@ -109,7 +118,7 @@
         </ul>
       </section>
 
-      <section class="credits-section" aria-labelledby="research-sources-heading">
+      <section class="credits-section" data-credit-cat="research" aria-labelledby="research-sources-heading">
         <h2 id="research-sources-heading">Research Sources (city facts)</h2>
         <ul class="credits-list">
           <li>Barker, Jeanette. "Best Cities for Foodies: 5 Hidden Hotspots in Mid-Sized Cities." <cite>Livability</cite>, 29 May 2026, <a href="https://livability.com/topics/food-scenes/best-mid-sized-cities-for-foodies-5-hidden-hotspots/">livability.com/topics/food-scenes/best-mid-sized-cities-for-foodies-5-hidden-hotspots/</a>. Accessed 23 Nov. 2026.</li>
@@ -136,7 +145,7 @@
         </ul>
       </section>
 
-      <section class="credits-section" aria-labelledby="competition-heading">
+      <section class="credits-section" data-credit-cat="research" aria-labelledby="competition-heading">
         <h2 id="competition-heading">Competition</h2>
         <ul class="credits-list">
           <li><cite>Workplace Skills Assessment Program Guidelines, 2026–2027</cite>. Initial release v1.0, Business Professionals of America. Accessed 4 Nov. 2026.</li>

@@ -131,6 +131,20 @@
 
       <section class="box-contents" aria-labelledby="box-heading">
         <h2 id="box-heading">What's in a box</h2>
+        <div class="box-stage" id="box-stage" hidden>
+          <div class="box-stage-tabs" role="tablist" aria-label="Inside a Marlowby box">
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="true" data-part="snacks">Snacks</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="pantry">Pantry goods</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="handmade">A handmade item</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="guide">A city guide card</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="story">A maker story card</button>
+          </div>
+          <div class="box-stage-panel" aria-live="polite">
+            <h3 id="stage-title">Snacks</h3>
+            <p id="stage-desc">A small batch of treats to share or keep to yourself.</p>
+            <p class="quiz-match" id="stage-example">January example: Blue corn &amp; green chile tortilla snacks from Albuquerque.</p>
+          </div>
+        </div>
         <ul class="box-list">
           <li class="box-item">
             <h3>Snacks</h3>
@@ -158,37 +172,63 @@
       <section class="shipping-info" aria-labelledby="shipping-heading">
         <h2 id="shipping-heading">Shipping</h2>
         <p>Boxes ship on the 1st of every month and usually arrive in 3 to 5 business days. We email you a tracking number so you always know where your box is. For now, we ship only in the United States.</p>
+        <div class="shipping-estimator" id="shipping-estimator" hidden>
+          <div class="field">
+            <label for="est-state">Your state</label>
+            <select id="est-state">
+              <option value="3">Southwest / West (NM, TX, AZ, CO, ID, CA)</option>
+              <option value="4" selected>Midwest / South (OH, LA, GA, AL, WI)</option>
+              <option value="5">Northeast / East Coast (PA, RI, VA, NY)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="est-month">Start month</label>
+            <select id="est-month">
+              <option value="January 2027">January 2027 (Albuquerque)</option>
+              <option value="February 2027">February 2027 (Lafayette)</option>
+              <option value="March 2027">March 2027 (Boise)</option>
+              <option value="April 2027">April 2027 (Modesto)</option>
+            </select>
+          </div>
+          <p class="shipping-estimate-out" id="est-output" aria-live="polite"></p>
+        </div>
       </section>
 
       <section class="faq" id="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-filters" role="group" aria-label="Filter FAQ topics" hidden>
+          <button type="button" class="filter-btn" data-faq="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-faq="billing" aria-pressed="false">Skipping &amp; Canceling</button>
+          <button type="button" class="filter-btn" data-faq="gifting" aria-pressed="false">Gifting</button>
+          <button type="button" class="filter-btn" data-faq="shipping" aria-pressed="false">Allergies &amp; Shipping</button>
+        </div>
 
-        <details>
+        <details data-faq-cat="billing">
           <summary>Can I skip a month?</summary>
           <p>Yes. Tell us before the 15th and we'll skip that month. On 3-month and full-year plans, the skipped box moves to the end of your plan.</p>
         </details>
 
-        <details>
+        <details data-faq-cat="gifting">
           <summary>Can I gift a box?</summary>
           <p>Yes. Any plan can be sent as a gift with a printed card. Add your recipient's address when you subscribe.</p>
         </details>
 
-        <details>
+        <details data-faq-cat="billing">
           <summary>Can I cancel anytime?</summary>
           <p>Yes. Cancel before the 15th and your next box won’t ship.</p>
         </details>
 
-        <details>
+        <details data-faq-cat="shipping">
           <summary>What about allergies?</summary>
           <p>Every item lists its ingredients on its label. Some makers use nuts, wheat, or dairy, so please read each label. If you have allergies, tell us in the note on the sign-up form, and we'll do our best to help.</p>
         </details>
 
-        <details>
+        <details data-faq-cat="shipping">
           <summary>Where do you ship?</summary>
           <p>We ship anywhere in the United States.</p>
         </details>
 
-        <details>
+        <details data-faq-cat="shipping">
           <summary>How do you pick cities?</summary>
           <p>We feature one medium-sized U.S. city each month and spread them across the country, so you land somewhere new every time.</p>
         </details>

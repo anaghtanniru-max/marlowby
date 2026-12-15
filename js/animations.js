@@ -5,6 +5,28 @@
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ----- 0. Branded Postmark Loading Screen (once per session, skipped for reduced motion) -----
+const marlowbyLoader = document.querySelector('#marlowby-loader');
+if (marlowbyLoader && !reduceMotion) {
+    let alreadyLoaded = false;
+    try {
+        alreadyLoaded = sessionStorage.getItem('marlowbyLoaded') === 'true';
+    } catch (e) {
+        alreadyLoaded = false;
+    }
+
+    if (!alreadyLoaded) {
+        marlowbyLoader.hidden = false;
+        try { sessionStorage.setItem('marlowbyLoaded', 'true'); } catch (e) { /* ignore */ }
+        setTimeout(function () {
+            marlowbyLoader.classList.add('is-done');
+            setTimeout(function () {
+                marlowbyLoader.hidden = true;
+            }, 550);
+        }, 750);
+    }
+}
+
 // Restarts a CSS animation on an element, even if it already ran once
 function replayAnimation(element, className) {
     element.classList.remove(className);

@@ -44,6 +44,24 @@
   --color-hero-light: #4E47C9;
   /* lighter royal blue for homepage hero banner */
 
+  /* featured city artwork colors (handmade city illustrations) */
+  --city-nm: #923A36;
+  --city-id: #5F7556;
+  --city-la: #227C6B;
+  --city-ca: #3B66CE;
+  --city-va: #F2A85B;
+
+  /* Google-Maps-style cartographic map tokens */
+  --map-ocean-top: #D8EBF8;
+  --map-ocean-bottom: #BDD9EE;
+  --map-grid: #A3C4DE;
+  --map-water-label: #6B92B0;
+  --map-neighbor: #ECE9E1;
+  --map-neighbor-stroke: #D6D1C4;
+  --map-land: #FAF7F0;
+  --map-state-border: #D2CCC0;
+  --map-soon-state: #DCE3F2;
+
   --font-heading: "Bricolage Grotesque", Arial, sans-serif;
   --font-body: "Space Grotesk", Arial, sans-serif;
   --font-accent: "Staatliches", "Arial Narrow", sans-serif;
@@ -97,6 +115,11 @@ body {
 
 main {
   flex: 1;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.025em;
 }
 
 h1,
@@ -166,8 +189,8 @@ summary:focus-visible {
 
 .site-header.is-scrolled {
   background-color: rgba(22, 17, 94, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-elevation-medium);
 }
 
@@ -1902,7 +1925,7 @@ legend {
 }
 
 .home-section {
-  padding: 4rem 0;
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
 }
 
 .home-section h2 {
@@ -2002,7 +2025,12 @@ legend {
   gap: 1.25rem;
 }
 
+.bento-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+
 .explore-card {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
   min-height: 44px;
@@ -2012,7 +2040,40 @@ legend {
   padding: 1.5rem;
   text-decoration: none;
   color: var(--color-text);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-card--wide {
+  grid-column: span 4;
+}
+
+.explore-card--tall {
+  grid-column: span 2;
+}
+
+.explore-card--quote {
+  grid-column: span 3;
+}
+
+.explore-card--accent {
+  background-color: var(--color-paper);
+  border-color: var(--color-accent);
+}
+
+.bento-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin: 0 0 0.75rem;
+}
+
+.bento-quote {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  border-left: 3px solid var(--color-accent);
+  padding-left: 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .explore-card:hover {
@@ -2035,6 +2096,11 @@ legend {
   font-weight: 700;
   color: var(--color-secondary);
   font-size: 1.25rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-card:hover .explore-arrow {
+  transform: translateX(6px);
 }
 
 .home-reviews {
@@ -2106,6 +2172,13 @@ main:has(.home-cta)+.site-footer {
   .explore-grid,
   .home-steps-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-grid .explore-card,
+  .explore-card--wide,
+  .explore-card--tall,
+  .explore-card--quote {
+    grid-column: span 1;
   }
 }
 
@@ -2625,5 +2698,1075 @@ main:has(.home-cta)+.site-footer {
 
   .home-featured-grid.postcard {
     padding: 1.25rem;
+  }
+}
+
+/* ----- 18. Interactive upgrades & modals ----- */
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--color-secondary);
+  margin: 0 0 0.4rem;
+}
+
+.home-featured .section-eyebrow {
+  color: var(--color-secondary);
+}
+
+.hero-tab-cue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin: 0 0 0.45rem;
+}
+
+.button-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border: 2px solid var(--color-highlight);
+  border-radius: var(--radius);
+  color: var(--color-highlight);
+  background-color: transparent;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button-ghost-light:hover {
+  background-color: var(--color-highlight);
+  color: var(--color-primary);
+}
+
+/* Home: Albuquerque interactive box inspector */
+.box-inspector-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+.inspector-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.inspector-btn:hover,
+.inspector-btn[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-tint);
+}
+
+.inspector-detail {
+  background-color: var(--color-light);
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.inspector-detail p {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.inspector-link {
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+/* Home: Who We Are impact strip */
+.home-impact-strip {
+  list-style: none;
+  margin: 1.75rem auto 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 44rem;
+}
+
+.home-impact-item {
+  background-color: var(--color-light);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 0.9rem 0.75rem;
+}
+
+.home-impact-item .impact-number {
+  font-size: 1.65rem;
+}
+
+.home-impact-item .impact-label {
+  font-size: 0.88rem;
+}
+
+/* Home: Step 4 folded highlights */
+.step-includes-tags {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.step-includes-tags li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--color-tint);
+  color: var(--color-primary);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+/* Home: Bento explore badge */
+.explore-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  background-color: var(--color-tint);
+  color: var(--color-secondary);
+  border: 1px solid var(--color-line);
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+/* Home & Plans: Interactive gift postcard preview */
+.gift-band-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  text-align: left;
+}
+
+.gift-preview-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.gift-preview-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.gift-mini-card {
+  background-color: var(--color-light);
+  border: 2px solid var(--color-line);
+  border-top: 5px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+.gift-mini-to {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  color: var(--color-primary);
+  margin: 0 0 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gift-mini-note {
+  margin: 0;
+  font-style: italic;
+  color: var(--color-secondary);
+  min-height: 2.5rem;
+}
+
+.gift-to-input {
+  width: 100%;
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px dashed var(--color-secondary);
+  border-radius: var(--radius);
+  background-color: var(--color-light);
+  color: var(--color-primary);
+}
+
+/* Native accessible dialog modal */
+.marlowby-dialog {
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 0;
+  max-width: 34rem;
+  width: calc(100% - 2rem);
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  box-shadow: var(--shadow-elevation-high);
+}
+
+.marlowby-dialog::backdrop {
+  background-color: rgba(22, 17, 94, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-inner {
+  padding: 1.75rem;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dialog-header h2,
+.dialog-header h3 {
+  margin: 0;
+}
+
+.dialog-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  background-color: var(--color-primary);
+  color: var(--color-light);
+}
+
+.dialog-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-tint);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+/* How It Works: interactive box stage, shipping estimator, FAQ filter pills */
+.box-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+
+.box-stage-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.box-stage-tab {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.box-stage-tab[aria-selected="true"],
+.box-stage-tab:hover {
+  border-color: var(--color-accent);
+  background-color: var(--color-tint);
+}
+
+.box-stage-panel {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-line);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-elevation-low);
+}
+
+.box-stage-panel h3 {
+  margin: 0 0 0.5rem;
+}
+
+.box-stage-panel p {
+  margin: 0 0 0.75rem;
+}
+
+.shipping-estimator {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--color-line);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.shipping-estimate-out {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-light);
+  border-left: 4px solid var(--color-secondary);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.faq-filters,
+.maker-filters,
+.credits-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Cities: interactive U.S. SVG route map + wishlist */
+.us-map-card {
+  background-color: var(--color-paper);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+.us-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.us-map-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.us-map-legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+}
+
+.legend-dot--featured {
+  background-color: var(--color-accent);
+}
+
+.legend-dot--soon {
+  background-color: var(--color-secondary);
+}
+
+.us-route-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 2px 10px rgb(22 17 94 / 0.08);
+}
+
+.map-graticule {
+  stroke: var(--map-grid);
+  stroke-width: 0.75;
+  fill: none;
+  opacity: 0.55;
+}
+
+.map-water-label {
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  fill: var(--map-water-label);
+  opacity: 0.75;
+  user-select: none;
+}
+
+.us-land-group {
+  filter: drop-shadow(0 6px 10px rgb(22 17 94 / 0.18)) drop-shadow(0 14px 26px rgb(22 17 94 / 0.14));
+}
+
+.us-state-bg {
+  fill: var(--map-land);
+  stroke: var(--map-state-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.us-state {
+  fill: var(--map-soon-state);
+  stroke: var(--color-light);
+  stroke-width: 1.6;
+  cursor: pointer;
+  transition: fill 0.25s cubic-bezier(0.22, 1, 0.36, 1), fill-opacity 0.25s ease, opacity 0.25s ease;
+}
+
+.us-state--featured {
+  fill-opacity: 0.8;
+}
+
+.us-state[data-state="NM"] { fill: var(--city-nm); }
+.us-state[data-state="ID"] { fill: var(--city-id); }
+.us-state[data-state="LA"] { fill: var(--city-la); }
+.us-state[data-state="CA"] { fill: var(--city-ca); }
+.us-state[data-state="VA"] { fill: var(--city-va); }
+
+.us-state:hover,
+.us-state:focus-visible {
+  fill: var(--color-highlight);
+  fill-opacity: 1;
+  outline: none;
+}
+
+.us-state--featured:hover,
+.us-state--featured:focus-visible {
+  fill-opacity: 1;
+  stroke: var(--color-primary);
+  stroke-width: 2.2;
+}
+
+.us-state--featured[data-state="NM"]:hover { fill: var(--city-nm); }
+.us-state--featured[data-state="ID"]:hover { fill: var(--city-id); }
+.us-state--featured[data-state="LA"]:hover { fill: var(--city-la); }
+.us-state--featured[data-state="CA"]:hover { fill: var(--city-ca); }
+.us-state--featured[data-state="VA"]:hover { fill: var(--city-va); }
+
+.us-state.is-active {
+  fill: var(--color-secondary);
+  fill-opacity: 1;
+  stroke: var(--color-light);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 4px 10px rgb(22 17 94 / 0.32));
+}
+
+.us-state--featured.is-active[data-state="NM"] { fill: var(--city-nm); }
+.us-state--featured.is-active[data-state="ID"] { fill: var(--city-id); }
+.us-state--featured.is-active[data-state="LA"] { fill: var(--city-la); }
+.us-state--featured.is-active[data-state="CA"] { fill: var(--city-ca); }
+.us-state--featured.is-active[data-state="VA"] { fill: var(--city-va); }
+
+.us-state.is-dimmed {
+  opacity: 0.25;
+}
+
+.map-pin {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.map-pin.is-dimmed {
+  opacity: 0.22;
+}
+
+.pin-pulse {
+  fill: var(--color-accent);
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulse 2.2s ease-out infinite;
+}
+
+.pin-halo {
+  fill: var(--color-highlight);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.map-pin.is-active .pin-halo {
+  opacity: 0.95;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.map-pin.is-active .pin-dot {
+  fill: var(--color-primary);
+  stroke: var(--color-light);
+  stroke-width: 3;
+  transform: scale(1.25);
+}
+
+.map-pin circle {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), fill 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-pin:hover circle,
+.map-pin:focus-visible circle {
+  transform: scale(1.25);
+}
+
+.map-pin text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-primary);
+  paint-order: stroke;
+  stroke: var(--color-light);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.map-pin.is-active text {
+  font-size: 14.5px;
+  font-weight: 800;
+  fill: var(--color-primary);
+  stroke: var(--color-highlight);
+  stroke-width: 5px;
+}
+
+.map-preview-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-light);
+  border: 2px solid var(--color-line);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.map-preview-card h3 {
+  margin: 0.2rem 0 0.35rem;
+}
+
+.map-preview-card p {
+  margin: 0;
+  max-width: 55ch;
+}
+
+.map-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Makers: Field Notes / Origin Dispatch tags */
+.coord-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+  background-color: var(--color-tint);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.provenance-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  background-color: var(--color-highlight);
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  margin: 0 0 0.5rem;
+}
+
+.wishlist-bar {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+/* Makers: deep-link highlight pulse */
+.maker-card:target,
+.maker-card.is-highlighted {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+/* About: food favorite toggle + $35 cost breakdown */
+.team-food-btn {
+  margin-top: 0.75rem;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.team-food-btn[aria-expanded="true"],
+.team-food-btn:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-light);
+}
+
+.team-food-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.cost-breakdown {
+  margin-top: 2.5rem;
+  background-color: var(--color-light);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.cost-breakdown h3 {
+  margin: 0 0 0.75rem;
+}
+
+.cost-bar {
+  display: flex;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.cost-seg--makers {
+  width: 68%;
+  background-color: var(--color-primary);
+}
+
+.cost-seg--pack {
+  width: 17%;
+  background-color: var(--color-accent);
+}
+
+.cost-seg--ship {
+  width: 15%;
+  background-color: var(--color-highlight);
+}
+
+.cost-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Subscribe: char counter, live gift card preview, preference chips */
+.char-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin: 0.35rem 0 0.75rem;
+  text-align: right;
+}
+
+.pref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.pref-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: 999px;
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pref-chip[aria-pressed="true"],
+.pref-chip:hover {
+  background-color: var(--color-primary);
+  color: var(--color-light);
+}
+
+/* Credits: copy button */
+.credits-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.credit-text {
+  flex: 1 1 22rem;
+}
+
+.copy-cite-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-cite-btn:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-light);
+}
+
+@media (max-width: 700px) {
+  .box-inspector-list,
+  .home-impact-strip,
+  .gift-band-grid,
+  .box-stage,
+  .shipping-estimator {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-band-grid {
+    text-align: center;
+  }
+}
+
+/* ----- Cities: Full-Color Decorated Envelope Cards, Image Carousel & Back-to-Map ----- */
+.city-card.postcard.city-letter {
+  --letter-accent: var(--color-primary);
+  position: relative;
+  background-color: var(--letter-accent);
+  background-image: none;
+  color: var(--color-light);
+  border: 2px solid rgb(255 255 255 / 0.35);
+  box-shadow: var(--shadow-elevation-medium), inset 0 0 0 8px rgb(255 255 255 / 0.14);
+  overflow: hidden;
+  padding-top: 2.35rem;
+}
+
+/* Subtle envelope V-flap seam at the top */
+.city-card.postcard.city-letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background:
+    linear-gradient(to bottom right, transparent 49.2%, rgb(255 255 255 / 0.24) 49.5%, rgb(255 255 255 / 0.24) 50.5%, transparent 50.8%) left top / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent 49.2%, rgb(255 255 255 / 0.24) 49.5%, rgb(255 255 255 / 0.24) 50.5%, transparent 50.8%) right top / 50% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.city-card.postcard.city-letter[data-city-theme="nm"] { --letter-accent: var(--city-nm); }
+.city-card.postcard.city-letter[data-city-theme="la"] { --letter-accent: var(--city-la); }
+.city-card.postcard.city-letter[data-city-theme="id"] { --letter-accent: var(--city-id); }
+.city-card.postcard.city-letter[data-city-theme="ca"] { --letter-accent: var(--city-ca); }
+.city-card.postcard.city-letter[data-city-theme="va"] {
+  --letter-accent: var(--city-va);
+  color: var(--color-primary);
+  border-color: rgb(22 17 94 / 0.25);
+  box-shadow: var(--shadow-elevation-medium), inset 0 0 0 8px rgb(22 17 94 / 0.08);
+}
+
+.city-card.postcard.city-letter[data-city-theme="va"]::before {
+  background:
+    linear-gradient(to bottom right, transparent 49.2%, rgb(22 17 94 / 0.16) 49.5%, rgb(22 17 94 / 0.16) 50.5%, transparent 50.8%) left top / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent 49.2%, rgb(22 17 94 / 0.16) 49.5%, rgb(22 17 94 / 0.16) 50.5%, transparent 50.8%) right top / 50% 100% no-repeat;
+}
+
+.envelope-decor {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius);
+  background-color: rgb(255 255 255 / 0.14);
+  border: 1px dashed rgb(255 255 255 / 0.45);
+  position: relative;
+  z-index: 2;
+}
+
+.city-letter[data-city-theme="va"] .envelope-decor {
+  background-color: rgb(22 17 94 / 0.08);
+  border-color: rgb(22 17 94 / 0.28);
+}
+
+.envelope-symbol {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.envelope-postmark {
+  font-family: var(--font-accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.envelope-lines {
+  flex: 1;
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 1.5px,
+    transparent 1.5px 4px
+  );
+  opacity: 0.4;
+}
+
+.city-letter .postcard-stamp {
+  border-color: var(--color-light);
+  background-color: var(--color-paper);
+  z-index: 3;
+}
+
+.city-letter[data-city-theme="va"] .postcard-stamp {
+  border-color: var(--color-primary);
+}
+
+.city-letter .city-badge {
+  background-color: var(--color-highlight);
+  color: var(--color-primary);
+}
+
+.city-letter .city-month {
+  display: inline-block;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 0.2);
+  color: var(--color-light);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.city-letter[data-city-theme="va"] .city-month {
+  background-color: var(--color-primary);
+  color: var(--color-highlight);
+}
+
+.city-letter h2,
+.city-letter .city-card-link,
+.city-letter .city-story {
+  color: inherit;
+}
+
+.city-letter .city-card-link {
+  text-decoration-color: rgb(255 255 255 / 0.55);
+}
+
+.city-letter[data-city-theme="va"] .city-card-link {
+  text-decoration-color: rgb(22 17 94 / 0.45);
+}
+
+.city-carousel {
+  position: relative;
+  z-index: 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.city-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.city-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.city-carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.city-carousel-slide .img-slot--city {
+  margin-bottom: 0;
+  position: relative;
+}
+
+.slide-tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  background-color: rgb(22 17 94 / 0.8);
+  color: var(--color-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--color-light);
+  background-color: rgb(22 17 94 / 0.82);
+  color: var(--color-light);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  z-index: 3;
+}
+
+.carousel-arrow[hidden] {
+  display: none;
+}
+
+.carousel-arrow--prev {
+  left: 0.65rem;
+}
+
+.carousel-arrow--next {
+  right: 0.65rem;
+}
+
+.city-carousel:hover .carousel-arrow,
+.city-carousel:focus-within .carousel-arrow {
+  opacity: 1;
+}
+
+.carousel-arrow:hover,
+.carousel-arrow:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  outline: none;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgb(22 17 94 / 0.68);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+.carousel-dots[hidden] {
+  display: none;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.45);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background-color: var(--color-highlight);
+}
+
+.back-to-map-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-highlight);
+  border: 2px solid var(--color-highlight);
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-elevation-high);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-map-btn[hidden] {
+  display: none;
+}
+
+.back-to-map-btn:hover,
+.back-to-map-btn:focus-visible {
+  background-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .carousel-arrow {
+    display: none;
   }
 }

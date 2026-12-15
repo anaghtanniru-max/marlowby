@@ -39,6 +39,17 @@
 </head>
 
 <body>
+  <div id="marlowby-loader" class="marlowby-loader" aria-hidden="true" hidden>
+    <div class="loader-emblem">
+      <svg class="loader-ring-svg" viewBox="0 0 112 112" width="112" height="112">
+        <circle class="loader-ring-track" cx="56" cy="56" r="48" fill="none" stroke="rgba(255, 200, 92, 0.2)" stroke-width="3"/>
+        <circle class="loader-ring" cx="56" cy="56" r="48" fill="none" stroke="var(--color-highlight)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <img src="images/logo/marlowby-logo-transparent.svg" alt="" width="56" height="54">
+    </div>
+    <p class="loader-label">POSTMARKED · USA</p>
+  </div>
+
   <!-- Lets keyboard users jump past the menu (accessibility) -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -74,8 +85,8 @@
           <h1>A New City <span class="hero-accent">at Your Door</span> Every Month</h1>
           <p class="lead">Every month, a box of handmade local goods from a new U.S. city lands on your doorstep.</p>
           <div class="home-hero-actions">
-            <a class="button" href="subscribe.html">Subscribe</a>
-            <a class="button-secondary" href="plans.html">See Plans</a>
+            <a class="button" href="subscribe.html">Start Your Box</a>
+            <a class="button-secondary" href="#month-heading">Peek Inside January's Box</a>
           </div>
           <svg class="hero-route" viewBox="0 0 260 36" width="260" height="36" fill="none" aria-hidden="true">
             <path class="hero-route-path" d="M4 28 Q 95 4, 244 16" stroke="currentColor" stroke-width="2.5"
@@ -85,6 +96,7 @@
         </div>
         <div class="home-hero-media">
           <div class="box-showcase" aria-live="polite">
+            <p class="hero-tab-cue">Select a city to preview</p>
             <div class="city-tabs" role="tablist" aria-label="Sample Monthly Boxes" hidden>
               <button type="button" class="city-tab active" role="tab" aria-selected="true"
                 data-city="albuquerque">Albuquerque</button>
@@ -118,16 +130,32 @@
 
     <section class="home-section home-about" aria-labelledby="who-heading">
       <div class="container home-about-inner">
+        <span class="section-eyebrow">01 — MISSION</span>
         <h2 id="who-heading">Who We Are</h2>
         <p>Marlowby is a monthly box for people who love finding the good stuff in a new place. We work with small
           makers in each city and pack their food, crafts, and stories into one box. Every box helps a local business
           keep going.</p>
         <a class="home-link" href="about.html">Learn why we started Marlowby</a>
+        <ul class="home-impact-strip" aria-label="Local impact sample figures">
+          <li class="home-impact-item">
+            <span class="impact-number">12</span>
+            <span class="impact-label">U.S. Cities</span>
+          </li>
+          <li class="home-impact-item">
+            <span class="impact-number">48</span>
+            <span class="impact-label">Small Makers</span>
+          </li>
+          <li class="home-impact-item">
+            <span class="impact-number">$120,000+</span>
+            <span class="impact-label">Paid to Local Businesses</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="home-section home-steps" aria-labelledby="home-steps-heading">
       <div class="container">
+        <p class="section-eyebrow" style="text-align: center; display: block;">02 — THE JOURNEY</p>
         <h2 id="home-steps-heading">How It Works</h2>
         <ol class="steps home-steps-grid">
           <li class="step">
@@ -149,6 +177,12 @@
             <img src="images/icons/icon-step-4.svg" alt="" width="96" height="96">
             <h3>Unbox and learn the stories</h3>
             <p>Dig into the snacks, handmade pieces, and maker stories.</p>
+            <ul class="step-includes-tags" aria-label="Every box includes">
+              <li>Local goods</li>
+              <li>City guide card</li>
+              <li>Maker story card</li>
+              <li>Ships on the 1st</li>
+            </ul>
           </li>
           <li class="step">
             <img src="images/icons/icon-step-5.svg" alt="" width="96" height="96">
@@ -157,59 +191,6 @@
           </li>
         </ol>
         <p class="home-section-link"><a class="home-link" href="how-it-works.html">See how it works</a></p>
-      </div>
-    </section>
-
-    <section class="home-section box-includes" aria-labelledby="includes-heading">
-      <div class="container">
-        <h2 id="includes-heading">Every Box Includes</h2>
-        <ul class="includes-grid">
-          <li class="includes-item">
-            <span class="includes-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z" />
-                <path d="M3 8l9 5 9-5" />
-                <path d="M12 13v9" />
-              </svg>
-            </span>
-            <span class="includes-label">Local goods from small makers</span>
-          </li>
-          <li class="includes-item">
-            <span class="includes-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z" />
-                <path d="M9 4v14" />
-                <path d="M15 6v14" />
-              </svg>
-            </span>
-            <span class="includes-label">A city guide card</span>
-          </li>
-          <li class="includes-item">
-            <span class="includes-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="M7 10h6" />
-                <path d="M7 14h10" />
-              </svg>
-            </span>
-            <span class="includes-label">A maker story card</span>
-          </li>
-          <li class="includes-item">
-            <span class="includes-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="17" rx="2" />
-                <path d="M8 2v4" />
-                <path d="M16 2v4" />
-                <path d="M3 10h18" />
-              </svg>
-            </span>
-            <span class="includes-label">Ships on the 1st</span>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -226,16 +207,21 @@
             </div>
           </div>
           <div class="home-featured-text">
+            <span class="section-eyebrow">03 — JANUARY DROP</span>
             <p class="city-month">January Box</p>
             <h2 id="month-heading">This Month: Albuquerque, New Mexico</h2>
             <p>In Albuquerque, dinner starts with one question: "red or green?" Either way, you're getting chile.</p>
             <h3>Inside the box</h3>
-            <ul class="featured-box-list">
-              <li>Green Chile Salsa</li>
-              <li>Blue Corn Pancake Mix</li>
-              <li>A Handmade Clay Dish</li>
-              <li>A City Guide Card</li>
+            <ul class="box-inspector-list">
+              <li><button type="button" class="inspector-btn" data-item="salsa" aria-pressed="true">Green Chile Salsa</button></li>
+              <li><button type="button" class="inspector-btn" data-item="pancake" aria-pressed="false">Blue Corn Pancake Mix</button></li>
+              <li><button type="button" class="inspector-btn" data-item="clay" aria-pressed="false">A Handmade Clay Dish</button></li>
+              <li><button type="button" class="inspector-btn" data-item="guide" aria-pressed="false">A City Guide Card</button></li>
             </ul>
+            <div class="inspector-detail" id="abq-inspector-detail" aria-live="polite" hidden>
+              <p id="abq-inspector-text">Small-batch roasted green chile salsa by Marisol at Mesa Verde Chile Co.</p>
+              <a class="inspector-link" id="abq-inspector-link" href="makers.html#mesa-verde">Meet Mesa Verde Chile Co. →</a>
+            </div>
             <a class="button" href="cities.html">Explore Albuquerque</a>
           </div>
         </div>
@@ -244,34 +230,44 @@
 
     <section class="home-section home-explore" aria-labelledby="explore-heading">
       <div class="container">
+        <p class="section-eyebrow" style="text-align: center; display: block;">04 — EXPLORE MARLOWBY</p>
         <h2 id="explore-heading">Explore Marlowby</h2>
-        <div class="explore-grid">
+        <div class="explore-grid bento-grid">
+          <a class="explore-card explore-card--wide" href="cities.html">
+            <span class="explore-badge">12 U.S. Cities</span>
+            <h3>Featured Cities</h3>
+            <p>A new U.S. city every month. From Albuquerque to Richmond.</p>
+            <p class="bento-meta">Albuquerque → Lafayette → Boise → Modesto → Richmond</p>
+            <span class="explore-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="explore-card explore-card--tall" href="plans.html">
+            <span class="explore-badge">From $30/box</span>
+            <h3>Plans</h3>
+            <p>Pick monthly, 3 months, or a full year.</p>
+            <p class="bento-meta">Free shipping on 3- &amp; 12-month plans</p>
+            <span class="explore-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="explore-card explore-card--quote" href="makers.html">
+            <span class="explore-badge">6 Local Makers</span>
+            <h3>Local Makers</h3>
+            <p>Meet the small businesses behind every box.</p>
+            <p class="bento-quote">“Every jar tastes like the roasting season at home.”</p>
+            <span class="explore-arrow" aria-hidden="true">→</span>
+          </a>
           <a class="explore-card" href="how-it-works.html">
+            <span class="explore-badge">5 Steps</span>
             <h3>How It Works</h3>
             <p>From sign-up to unboxing in a few simple steps.</p>
             <span class="explore-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="explore-card" href="plans.html">
-            <h3>Plans</h3>
-            <p>Pick monthly, 3 months, or a full year.</p>
-            <span class="explore-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="explore-card" href="cities.html">
-            <h3>Featured Cities</h3>
-            <p>A new U.S. city every month. From Albuquerque to Richmond.</p>
-            <span class="explore-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="explore-card" href="makers.html">
-            <h3>Local Makers</h3>
-            <p>Meet the small businesses behind every box.</p>
-            <span class="explore-arrow" aria-hidden="true">→</span>
-          </a>
           <a class="explore-card" href="about.html">
+            <span class="explore-badge">Our Mission</span>
             <h3>About</h3>
             <p>Learn why we started Marlowby.</p>
             <span class="explore-arrow" aria-hidden="true">→</span>
           </a>
-          <a class="explore-card" href="subscribe.html">
+          <a class="explore-card explore-card--accent" href="subscribe.html">
+            <span class="explore-badge">Ships Jan 1</span>
             <h3>Subscribe</h3>
             <p>Choose a plan and start exploring.</p>
             <span class="explore-arrow" aria-hidden="true">→</span>
@@ -308,10 +304,27 @@
     </section>
 
     <section class="gift-band" aria-labelledby="home-gift-heading">
-      <div class="container gift-band-inner">
-        <h2 id="home-gift-heading">Give a City</h2>
-        <p>Any plan can be a gift, and we'll tuck in a printed card with your note.</p>
-        <a class="button" href="subscribe.html?gift=yes">Send a Gift</a>
+      <div class="container gift-band-grid">
+        <div>
+          <span class="section-eyebrow">05 — GIFT A BOX</span>
+          <h2 id="home-gift-heading">Give a City</h2>
+          <p>Any plan can be a gift, and we'll tuck in a printed card with your note.</p>
+          <div class="gift-preview-form" hidden>
+            <div>
+              <label for="home-gift-to">Recipient name</label>
+              <input type="text" id="home-gift-to" placeholder="e.g. Jordan">
+            </div>
+            <div>
+              <label for="home-gift-note">Short gift note</label>
+              <input type="text" id="home-gift-note" placeholder="Enjoy exploring Albuquerque!" maxlength="120">
+            </div>
+          </div>
+          <a class="button" id="home-gift-cta" href="subscribe.html?gift=yes">Send a Gift</a>
+        </div>
+        <div class="gift-mini-card" aria-live="polite">
+          <p class="gift-mini-to" id="home-gift-preview-to">To: Someone you love</p>
+          <p class="gift-mini-note" id="home-gift-preview-note">"A new U.S. city in your mailbox—enjoy every bite!"</p>
+        </div>
       </div>
     </section>
 

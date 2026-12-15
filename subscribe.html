@@ -181,12 +181,22 @@
               characters.</p>
             <textarea id="gift-note" name="gift-note" rows="3" aria-describedby="gift-note-help gift-note-error"
               maxlength="200"></textarea>
+            <p class="char-counter" id="gift-char-count">0 / 200</p>
+            <div class="gift-mini-card" aria-live="polite">
+              <p class="gift-mini-to">Printed Gift Card Preview</p>
+              <p class="gift-mini-note" id="gift-card-preview">Your message will appear here.</p>
+            </div>
             <p class="error" id="gift-note-error"></p>
           </div>
 
           <div class="field">
             <label for="note">Anything else we should know? (optional)</label>
             <p class="help" id="note-help">Allergies, delivery instructions, or anything else.</p>
+            <div class="pref-chips" hidden>
+              <button type="button" class="pref-chip" data-pref="Nut-Free" aria-pressed="false">+ Nut-Free</button>
+              <button type="button" class="pref-chip" data-pref="Vegetarian" aria-pressed="false">+ Vegetarian</button>
+              <button type="button" class="pref-chip" data-pref="Mild Spice" aria-pressed="false">+ Mild Spice</button>
+            </div>
             <textarea id="note" name="note" rows="3" aria-describedby="note-help"></textarea>
           </div>
 

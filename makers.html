@@ -75,14 +75,25 @@
     </section>
 
     <div class="container">
+      <div class="maker-filters" role="group" aria-label="Filter makers by city or category" hidden>
+        <button type="button" class="filter-btn" data-maker-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-maker-filter="Albuquerque" aria-pressed="false">Albuquerque</button>
+        <button type="button" class="filter-btn" data-maker-filter="Lafayette" aria-pressed="false">Lafayette</button>
+        <button type="button" class="filter-btn" data-maker-filter="Boise" aria-pressed="false">Boise</button>
+        <button type="button" class="filter-btn" data-maker-filter="Modesto" aria-pressed="false">Modesto</button>
+        <button type="button" class="filter-btn" data-maker-filter="food" aria-pressed="false">Food</button>
+        <button type="button" class="filter-btn" data-maker-filter="crafts" aria-pressed="false">Crafts</button>
+      </div>
+
       <div class="makers">
         <div class="maker-grid">
-          <article class="maker-card">
+          <article class="maker-card" id="mesa-verde" data-city="Albuquerque" data-cat="food">
             <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
             <div class="img-slot img-slot--maker" role="img"
               aria-label="Photo of a woman stirring a pot of green chile salsa in a bright kitchen"></div>
-            <p class="maker-city">Albuquerque, New Mexico</p>
+            <p class="maker-city">Albuquerque, New Mexico <span class="coord-tag">35.0844° N, 106.6504° W</span></p>
             <h2>Mesa Verde Chile Co.</h2>
+            <p class="provenance-tag">Small-Batch Pantry</p>
             <p class="maker-products">Green chile salsa and blue corn pancake mix</p>
             <p class="maker-story">Marisol started roasting chile in her family’s backyard every fall. Friends kept
               asking for jars, so she turned her kitchen recipes into a small business. Today she makes each batch by
@@ -92,12 +103,13 @@
             </blockquote>
           </article>
 
-          <article class="maker-card">
+          <article class="maker-card" id="cottonwood-clay" data-city="Albuquerque" data-cat="crafts">
             <!-- <img src="images/photos/maker-cottonwood-clay.jpg" alt="A potter shaping a small clay dish on a spinning wheel" width="800" height="600" class="img-slot--maker"> -->
             <div class="img-slot img-slot--maker" role="img"
               aria-label="A potter shaping a small clay dish on a spinning wheel"></div>
-            <p class="maker-city">Albuquerque, New Mexico</p>
+            <p class="maker-city">Albuquerque, New Mexico <span class="coord-tag">35.0844° N, 106.6504° W</span></p>
             <h2>Cottonwood Clay Studio</h2>
+            <p class="provenance-tag">Wheel-Thrown Craft</p>
             <p class="maker-products">Handmade clay dishes</p>
             <p class="maker-story">Teo shapes every dish on a wheel in a sunny studio. Each piece is fired in a small batch, so no two are exactly alike.</p>
             <blockquote class="maker-quote">
@@ -105,12 +117,13 @@
             </blockquote>
           </article>
 
-          <article class="maker-card">
-            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+          <article class="maker-card" id="bayou-bell" data-city="Lafayette" data-cat="food">
+            <!-- <img src="images/photos/maker-bayou-bell.jpg" alt="Photo of Jars of Cajun spice blend lined up on a kitchen counter" width="800" height="600" class="img-slot--maker"> -->
             <div class="img-slot img-slot--maker" role="img"
               aria-label="Photo of Jars of Cajun spice blend lined up on a kitchen counter"></div>
-            <p class="maker-city">Lafayette, Louisiana</p>
+            <p class="maker-city">Lafayette, Louisiana <span class="coord-tag">30.2241° N, 92.0198° W</span></p>
             <h2>Bayou Bell Kitchen</h2>
+            <p class="provenance-tag">Heritage Spice Blend</p>
             <p class="maker-products">Cajun spice blend</p>
             <p class="maker-story">Celeste grew up cooking beside her grandfather, who mixed spices by feel. She
               measured his recipe, wrote it down and now shares it with neighbors and Marlowby subscribers.</p>
@@ -119,12 +132,12 @@
             </blockquote>
           </article>
 
-          <article class="maker-card">
-            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
-            <div class="img-slot img-slot--maker" role="img" aria-label="Hands mixing red spices in a ceramic bowl">
-            </div>
-            <p class="maker-city">Boise, Idaho</p>
+          <article class="maker-card" id="lauburu-kitchen" data-city="Boise" data-cat="food">
+            <!-- <img src="images/photos/maker-lauburu-kitchen.jpg" alt="Hands mixing red spices in a ceramic bowl" width="800" height="600" class="img-slot--maker"> -->
+            <div class="img-slot img-slot--maker" role="img" aria-label="Hands mixing red spices in a ceramic bowl"></div>
+            <p class="maker-city">Boise, Idaho <span class="coord-tag">43.6150° N, 116.2023° W</span></p>
             <h2>Lauburu Kitchen</h2>
+            <p class="provenance-tag">Family Recipe Seasoning</p>
             <p class="maker-products">Chorizo seasoning</p>
             <p class="maker-story">Ane learned to season chorizo from her grandmother, whose family comes from the
               Basque Country. She carefully mixes hot paprika, garlic, and other spices by hand in her small Boise
@@ -134,12 +147,13 @@
             </blockquote>
           </article>
 
-          <article class="maker-card">
+          <article class="maker-card" id="foothill-jar" data-city="Boise" data-cat="food">
             <!-- <img src="images/photos/maker-foothill-jar.jpg" alt="Jars of purple huckleberry jam on a wooden shelf" width="800" height="600" class="img-slot--maker"> -->
             <div class="img-slot img-slot--maker" role="img"
               aria-label="Jars of purple huckleberry jam on a wooden shelf"></div>
-            <p class="maker-city">Boise, Idaho</p>
+            <p class="maker-city">Boise, Idaho <span class="coord-tag">43.6150° N, 116.2023° W</span></p>
             <h2>Foothill Jar Co.</h2>
+            <p class="provenance-tag">Wild-Foraged Preserves</p>
             <p class="maker-products">Huckleberry jam</p>
             <p class="maker-story">Every summer, Will and his sister hike into the towering mountains outside of Boise to pick fresh, wild huckleberries. They cook the berries in small batches and carefully craft and seal each jar by hand.</p>
             <blockquote class="maker-quote">
@@ -147,12 +161,13 @@
             </blockquote>
           </article>
 
-          <article class="maker-card">
-            <!-- <img src="images/photos/maker-[name].jpg" width="800" height="600" class="img-slot--maker"> -->
+          <article class="maker-card" id="blossom-row" data-city="Modesto" data-cat="food">
+            <!-- <img src="images/photos/maker-blossom-row.jpg" alt="Almond trees in bloom beside a jar of almond butter" width="800" height="600" class="img-slot--maker"> -->
             <div class="img-slot img-slot--maker" role="img"
               aria-label="Almond trees in bloom beside a jar of almond butter"></div>
-            <p class="maker-city">Modesto, California</p>
+            <p class="maker-city">Modesto, California <span class="coord-tag">37.6391° N, 120.9969° W</span></p>
             <h2>Blossom Row Orchards</h2>
+            <p class="provenance-tag">Orchard Harvest</p>
             <p class="maker-products">Almond butter and dried fruit</p>
             <p class="maker-story">The Reyes family has grown almonds near Modesto for three generations. Daniela, the
               oldest daughter, roasts the almonds before grinding them into a smooth butter, and also dries fruit from
@@ -188,9 +203,35 @@
         <h2 id="become-heading">Become a Maker</h2>
         <p>Do you run a small, local business? We would love to meet you. Tell us about your products and your story,
           and we may feature you in a future box.</p>
-        <a class="button" href="about.html#contact">Become a maker</a>
+        <p><button type="button" class="button" data-open-dialog="become-maker-dialog" hidden>Become a maker</button></p>
+        <noscript><a class="button" href="about.html#contact">Become a maker</a></noscript>
       </section>
     </div>
+
+    <dialog class="marlowby-dialog" id="become-maker-dialog" aria-labelledby="maker-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <h3 id="maker-dialog-title">Apply to Be Featured</h3>
+          <button type="button" class="dialog-close" aria-label="Close">✕</button>
+        </div>
+        <form id="maker-apply-form">
+          <div class="field">
+            <label for="maker-biz">Business name</label>
+            <input type="text" id="maker-biz" required>
+          </div>
+          <div class="field">
+            <label for="maker-loc">City &amp; State</label>
+            <input type="text" id="maker-loc" required>
+          </div>
+          <div class="field">
+            <label for="maker-item">What do you make?</label>
+            <textarea id="maker-item" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="button">Submit Application</button>
+        </form>
+        <p class="dialog-status" id="maker-dialog-status" hidden role="status"></p>
+      </div>
+    </dialog>
   </main>
 
   <!-- ===== SHARED FOOTER: copy this exact block onto every page ===== -->

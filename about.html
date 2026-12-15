@@ -70,6 +70,7 @@
     <div class="container">
       <section class="about-story" aria-labelledby="story-heading">
         <div class="story-text">
+          <span class="section-eyebrow">FIELD DISPATCH · ORIGIN STORY</span>
           <h2 id="story-heading">Our Story</h2>
           <p>Marlowby started with a simple idea: The best way to know a city is to taste it. Our founders loved wandering into small shops on trips, but they could only visit so many places, so they built a box that brings the makers to you. Now we work with small businesses across the country and pass their stories along to every subscriber.</p>
           <p>We skip the giant tourist cities you already know and spend our time hunting down medium-sized towns with food and craft traditions worth sharing—from green chile roasters in Albuquerque to Basque spice makers in Boise. Along with the snacks, pantry goods, and handmade pieces, each box includes a city guide card and maker story cards so you know the people behind what's on your kitchen counter.</p>
@@ -96,46 +97,59 @@
             <p>We pack using recyclable materials and favor makers who use local ingredients.</p>
           </article>
         </div>
+        <div class="cost-breakdown" aria-labelledby="cost-heading">
+          <h3 id="cost-heading">Where Every $35 Explorer Box Goes</h3>
+          <div class="cost-bar" role="img" aria-label="68 percent to local makers and goods, 17 percent to recyclable packaging and cards, 15 percent to packing and fulfillment">
+            <span class="cost-seg--makers"></span>
+            <span class="cost-seg--pack"></span>
+            <span class="cost-seg--ship"></span>
+          </div>
+          <ul class="cost-legend">
+            <li><span class="legend-dot" style="background-color: var(--color-primary);"></span>68% Local makers &amp; goods</li>
+            <li><span class="legend-dot" style="background-color: var(--color-accent);"></span>17% Recyclable packaging &amp; story cards</li>
+            <li><span class="legend-dot" style="background-color: var(--color-highlight);"></span>15% Packing &amp; fulfillment</li>
+          </ul>
+        </div>
       </section>
 
       <section class="about-team" aria-labelledby="team-heading">
         <h2 id="team-heading">Meet the Team</h2>
         <div class="team-grid">
           <article class="team-card">
-            <!-- <img src="images/photos/team-founder.jpg" alt="Photo of Name" width="400" height="400" class="img-slot--avatar"> -->
-            <!-- TODO: update initial and first name -->
-            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Name">N</div>
-            <h3>Name</h3>
+            <!-- <img src="images/photos/team-founder.jpg" alt="Photo of Elena" width="400" height="400" class="img-slot--avatar"> -->
+            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Elena">E</div>
+            <h3>Elena</h3>
             <p class="team-role">Founder</p>
-            <!-- TODO: add one-line bio -->
-            <p class="team-bio">One-line bio coming soon.</p>
+            <p class="team-bio">Started Marlowby after a road trip turned into a suitcase full of local hot sauce.</p>
+            <button type="button" class="team-food-btn" aria-expanded="false" hidden>Favorite local food</button>
+            <p class="team-food-note" hidden>Hatch green chile stew in Albuquerque</p>
           </article>
           <article class="team-card">
-            <!-- <img src="images/photos/team-city-scout.jpg" alt="Photo of Name" width="400" height="400" class="img-slot--avatar"> -->
-            <!-- TODO: update initial and first name -->
-            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Name">N</div>
-            <h3>Name</h3>
+            <!-- <img src="images/photos/team-city-scout.jpg" alt="Photo of Devon" width="400" height="400" class="img-slot--avatar"> -->
+            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Devon">D</div>
+            <h3>Devon</h3>
             <p class="team-role">City Scout</p>
-            <!-- TODO: add one-line bio -->
-            <p class="team-bio">One-line bio coming soon.</p>
+            <p class="team-bio">Hunts down mid-sized towns with neighborhood bakeries, spice shops, and Saturday markets.</p>
+            <button type="button" class="team-food-btn" aria-expanded="false" hidden>Favorite local food</button>
+            <p class="team-food-note" hidden>Fresh pralines in Lafayette</p>
           </article>
           <article class="team-card">
-            <!-- <img src="images/photos/team-maker-partnerships.jpg" alt="Photo of Name" width="400" height="400" class="img-slot--avatar"> -->
-            <!-- TODO: update initial and first name -->
-            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Name">N</div>
-            <h3>Name</h3>
+            <!-- <img src="images/photos/team-maker-partnerships.jpg" alt="Photo of Maya" width="400" height="400" class="img-slot--avatar"> -->
+            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Maya">M</div>
+            <h3>Maya</h3>
             <p class="team-role">Maker Partnerships</p>
-            <!-- TODO: add one-line bio -->
-            <p class="team-bio">One-line bio coming soon.</p>
+            <p class="team-bio">Works directly with small family kitchens and studios so every batch ships on time.</p>
+            <button type="button" class="team-food-btn" aria-expanded="false" hidden>Favorite local food</button>
+            <p class="team-food-note" hidden>Wild huckleberry jam from Boise</p>
           </article>
           <article class="team-card">
-            <!-- <img src="images/photos/team-customer-care.jpg" alt="Photo of Name" width="400" height="400" class="img-slot--avatar"> -->
-            <!-- TODO: update initial and first name -->
-            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Name">N</div>
-            <h3>Name</h3>
+            <!-- <img src="images/photos/team-customer-care.jpg" alt="Photo of Sam" width="400" height="400" class="img-slot--avatar"> -->
+            <div class="img-slot img-slot--avatar" role="img" aria-label="Photo of Sam">S</div>
+            <h3>Sam</h3>
             <p class="team-role">Customer Care</p>
-            <!-- TODO: add one-line bio -->
-            <p class="team-bio">One-line bio coming soon.</p>
+            <p class="team-bio">Handles gift notes, allergy requests, and tracking questions before boxes leave on the 1st.</p>
+            <button type="button" class="team-food-btn" aria-expanded="false" hidden>Favorite local food</button>
+            <p class="team-food-note" hidden>Roasted almond butter from Modesto</p>
           </article>
         </div>
         <p class="fiction-note">Team members are fictional, created for this project.</p>
@@ -145,10 +159,36 @@
         <h2 id="contact-heading">Get in Touch</h2>
         <p>Questions, city ideas, or want to become a Marlowby maker? We'd love to hear from you.</p>
         <p><a class="contact-email" href="mailto:hello@marlowbybox.com">hello@marlowbybox.com</a></p>
+        <p><button type="button" class="button" data-open-dialog="contact-dialog" hidden>Send a Message</button></p>
         <p class="contact-socials">@marlowbybox on Instagram and Facebook</p>
         <p class="fiction-note">(Marlowby is a fictional company created for a BPA student project.)</p>
       </section>
     </div>
+
+    <dialog class="marlowby-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-header">
+          <h3 id="contact-dialog-title">Send Us a Note</h3>
+          <button type="button" class="dialog-close" aria-label="Close">✕</button>
+        </div>
+        <form id="contact-modal-form">
+          <div class="field">
+            <label for="contact-name">Your name</label>
+            <input type="text" id="contact-name" required>
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" required>
+          </div>
+          <div class="field">
+            <label for="contact-msg">Message</label>
+            <textarea id="contact-msg" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="button">Send Message</button>
+        </form>
+        <p class="dialog-status" id="contact-dialog-status" hidden role="status"></p>
+      </div>
+    </dialog>
 
     <section class="about-cta" aria-labelledby="about-cta-heading">
       <div class="container">
