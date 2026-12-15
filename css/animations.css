@@ -323,6 +323,47 @@ textarea {
   animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes art-crossfade {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-art-swap {
+  animation: art-crossfade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.city-art-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.city-carousel:hover .city-art-img {
+  transform: scale(1.035);
+  filter: saturate(1.06);
+}
+
+.hero-art-img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.hero-art-img:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: var(--shadow-elevation-high);
+}
+
+.plan-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plan-card:hover .plan-icon {
+  transform: translateY(-4px) scale(1.06);
+}
+
 /* Reduced motion: no movement, everything shows immediately */
 @media (prefers-reduced-motion: reduce) {
   html {

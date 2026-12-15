@@ -360,19 +360,25 @@ if (cityTabs) {
             badge: 'January Box · Albuquerque, NM',
             title: 'Albuquerque, New Mexico',
             items: 'Green chile salsa, blue corn pancake mix, and a handmade clay dish.',
-            alt: 'An open Marlowby box filled with local goods from Albuquerque, New Mexico'
+            src: 'images/city-art/city-albuquerque.png',
+            alt: 'Illustration of Albuquerque, New Mexico with a hot air balloon, adobe dunes, and a chile market',
+            caption: 'Handmade illustration of Albuquerque featuring a hot air balloon over desert dunes, Zia sun symbols, and a chile market stand.'
         },
         lafayette: {
             badge: 'February Box · Lafayette, LA',
             title: 'Lafayette, Louisiana',
             items: 'Cajun spice blend, small-batch pralines, and a zydeco playlist.',
-            alt: 'An open Marlowby box filled with local goods from Lafayette, Louisiana'
+            src: 'images/city-art/city-lafayette.png',
+            alt: 'Illustration of downtown Lafayette with musicians, festival stage, and community gathering',
+            caption: 'Handmade illustration of Lafayette celebrating Festival International de Louisiane, live zydeco musicians, and Cajun community culture.'
         },
         boise: {
             badge: 'March Box · Boise, ID',
             title: 'Boise, Idaho',
             items: 'Basque chorizo seasoning, wild huckleberry jam, and Idaho potato chips.',
-            alt: 'An open Marlowby box filled with local goods from Boise, Idaho'
+            src: 'images/city-art/city-boise.png',
+            alt: 'Illustration of Boise foothills, pine-lined river, and Basque dancers',
+            caption: 'Handmade illustration of Boise showing the snow-capped foothills, Boise River, and traditional Basque dancers.'
         }
     };
 
@@ -395,7 +401,15 @@ if (cityTabs) {
             badgeEl.textContent = data.badge;
             titleEl.textContent = data.title;
             itemsEl.textContent = data.items;
-            imageEl.setAttribute('aria-label', data.alt);
+            if (imageEl) {
+                imageEl.setAttribute('src', data.src);
+                imageEl.setAttribute('alt', data.alt);
+                imageEl.dataset.lightboxTitle = data.title + ' — City Illustration';
+                imageEl.dataset.lightboxCaption = data.caption;
+                imageEl.classList.remove('hero-art-swap');
+                void imageEl.offsetWidth;
+                imageEl.classList.add('hero-art-swap');
+            }
         });
     });
 }
@@ -1085,13 +1099,18 @@ if (lightboxImages.length) {
     const lbTitle = dialog.querySelector('#lightbox-title');
     const lbDesc = dialog.querySelector('#lightbox-desc');
 
+    let savedScrollY = 0;
+
     function openLightbox(img) {
+        savedScrollY = window.scrollY;
         lbImg.src = img.getAttribute('src');
         lbImg.alt = img.getAttribute('alt') || '';
         lbTitle.textContent = img.dataset.lightboxTitle || lbImg.alt;
         lbDesc.textContent = img.dataset.lightboxCaption || '';
         if (typeof dialog.showModal === 'function') {
             dialog.showModal();
+            closeBtn.focus({ preventScroll: true });
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
         }
     }
 
@@ -1112,6 +1131,9 @@ if (lightboxImages.length) {
 
     closeBtn.addEventListener('click', function () {
         dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
     });
     dialog.addEventListener('click', function (event) {
         if (event.target === dialog) {

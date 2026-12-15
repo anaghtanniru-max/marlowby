@@ -62,7 +62,8 @@
   --map-state-border: #D2CCC0;
   --map-soon-state: #DCE3F2;
 
-  --font-heading: "Bricolage Grotesque", Arial, sans-serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-display: "Sedgwick Ave Display", cursive;
   --font-body: "Space Grotesk", Arial, sans-serif;
   --font-accent: "Staatliches", "Arial Narrow", sans-serif;
   --font-script: "Caveat", "Brush Script MT", cursive;
@@ -3622,6 +3623,12 @@ main:has(.home-cta)+.site-footer {
   margin-bottom: 1rem;
 }
 
+.city-letter .city-carousel {
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 8px 20px rgb(22 17 94 / 0.34), 0 18px 38px rgb(22 17 94 / 0.24);
+  background-color: var(--color-paper);
+}
+
 .city-carousel-track {
   display: flex;
   overflow-x: auto;
@@ -3639,6 +3646,7 @@ main:has(.home-cta)+.site-footer {
   flex: 0 0 100%;
   scroll-snap-align: start;
   position: relative;
+  overflow: hidden;
 }
 
 .city-carousel-slide .img-slot--city {
@@ -3653,6 +3661,30 @@ main:has(.home-cta)+.site-footer {
   object-fit: cover;
   display: block;
   border-radius: var(--radius);
+}
+
+.city-art-img {
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 10px 24px rgb(22 17 94 / 0.28), 0 20px 42px rgb(22 17 94 / 0.2);
+  background-color: var(--color-paper);
+}
+
+.city-carousel .city-art-img {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.hero-art-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 10px 24px rgb(22 17 94 / 0.28), 0 20px 42px rgb(22 17 94 / 0.2);
+  cursor: zoom-in;
 }
 
 .slide-tag {
@@ -3789,6 +3821,8 @@ main:has(.home-cta)+.site-footer {
 .image-lightbox {
   max-width: min(900px, 92vw);
   width: 100%;
+  height: fit-content;
+  margin: auto;
   padding: 0;
   border: 2px solid var(--color-highlight);
   border-radius: var(--radius);
@@ -3796,7 +3830,8 @@ main:has(.home-cta)+.site-footer {
   color: var(--color-primary);
   box-shadow: var(--shadow-elevation-high);
   overflow: hidden;
-  position: relative;
+  position: fixed;
+  inset: 0;
 }
 
 .image-lightbox::backdrop {
@@ -3859,4 +3894,26 @@ main:has(.home-cta)+.site-footer {
   margin: 0;
   line-height: 1.55;
   max-width: 72ch;
+}
+
+/* ----- Display Typography Pairing (Sedgwick Ave Display focal + Fraunces headings) ----- */
+.hero h1,
+.page-intro h1,
+.home-hero h1,
+.home-featured-text h2,
+.home-cta h2,
+.about-cta h2,
+.page-cta h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+}
+
+.plan-icon {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.85rem;
 }
