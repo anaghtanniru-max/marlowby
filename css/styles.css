@@ -3592,6 +3592,7 @@ main:has(.home-cta)+.site-footer {
   color: var(--color-light);
   font-weight: 700;
   letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .city-letter[data-city-theme="va"] .city-month {
@@ -3643,6 +3644,15 @@ main:has(.home-cta)+.site-footer {
 .city-carousel-slide .img-slot--city {
   margin-bottom: 0;
   position: relative;
+}
+
+.carousel-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
 }
 
 .slide-tag {
@@ -3769,4 +3779,84 @@ main:has(.home-cta)+.site-footer {
   .carousel-arrow {
     display: none;
   }
+}
+
+/* ----- Click-to-Expand Image Lightbox ----- */
+.carousel-img[data-lightbox-caption] {
+  cursor: zoom-in;
+}
+
+.image-lightbox {
+  max-width: min(900px, 92vw);
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--color-highlight);
+  border-radius: var(--radius);
+  background-color: var(--color-paper);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-elevation-high);
+  overflow: hidden;
+  position: relative;
+}
+
+.image-lightbox::backdrop {
+  background-color: rgb(22 17 94 / 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--color-light);
+  background-color: var(--color-primary);
+  color: var(--color-light);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  outline: none;
+}
+
+.lightbox-media {
+  background-color: var(--color-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.lightbox-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.lightbox-caption {
+  margin: 0;
+  line-height: 1.55;
+  max-width: 72ch;
 }

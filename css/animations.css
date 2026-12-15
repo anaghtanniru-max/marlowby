@@ -244,6 +244,85 @@ textarea {
   }
 }
 
+/* ----- City Carousels, Envelope Stamps & Route Map Interactions ----- */
+@keyframes carousel-slide-pop {
+  from {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tag-glide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes map-preview-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.city-carousel-slide .carousel-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.city-carousel:hover .carousel-img {
+  transform: scale(1.04);
+}
+
+.city-carousel-slide.is-entering .carousel-img,
+.city-carousel-slide.is-entering .img-slot--city {
+  animation: carousel-slide-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.city-carousel-slide.is-entering .slide-tag {
+  animation: tag-glide 0.32s ease 0.06s both;
+}
+
+.carousel-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.city-card.postcard.city-letter .postcard-stamp {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.city-card.postcard.city-letter:hover .postcard-stamp {
+  transform: rotate(5deg) scale(1.07);
+}
+
+.map-preview-card.is-updating {
+  animation: map-preview-swap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#back-to-map-btn:not([hidden]) {
+  animation: pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.image-lightbox[open] {
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Reduced motion: no movement, everything shows immediately */
 @media (prefers-reduced-motion: reduce) {
   html {

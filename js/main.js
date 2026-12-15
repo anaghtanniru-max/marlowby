@@ -848,6 +848,12 @@ if (usRouteMap) {
             subLink.hidden = !slug;
             if (slug) { subLink.setAttribute('href', 'subscribe.html?city=' + slug); }
         }
+        const previewCard = document.querySelector('#map-preview-card');
+        if (previewCard && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            previewCard.classList.remove('is-updating');
+            void previewCard.offsetWidth;
+            previewCard.classList.add('is-updating');
+        }
     }
 
     usStates.forEach(function (stateEl) {
@@ -1017,6 +1023,13 @@ if (cityCarousels.length) {
                 dot.classList.toggle('is-active', active);
                 dot.setAttribute('aria-selected', String(active));
             });
+            slides.forEach(function (slide, i) {
+                slide.classList.remove('is-entering');
+                if (i === index) {
+                    void slide.offsetWidth;
+                    slide.classList.add('is-entering');
+                }
+            });
         }
 
         function goToSlide(index) {
@@ -1048,5 +1061,61 @@ if (cityCarousels.length) {
                 }
             }, 60);
         }, { passive: true });
+    });
+}
+
+// Click-to-expand image lightbox with description
+const lightboxImages = document.querySelectorAll('img[data-lightbox-caption]');
+if (lightboxImages.length) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'image-lightbox';
+    dialog.id = 'image-lightbox';
+    dialog.setAttribute('aria-labelledby', 'lightbox-title');
+    dialog.innerHTML =
+        '<button type="button" class="lightbox-close" aria-label="Close expanded image">&times;</button>' +
+        '<div class="lightbox-media"><img class="lightbox-img" src="" alt=""></div>' +
+        '<div class="lightbox-body">' +
+        '<h3 class="lightbox-title" id="lightbox-title"></h3>' +
+        '<p class="lightbox-caption" id="lightbox-desc"></p>' +
+        '</div>';
+    document.body.appendChild(dialog);
+
+    const closeBtn = dialog.querySelector('.lightbox-close');
+    const lbImg = dialog.querySelector('.lightbox-img');
+    const lbTitle = dialog.querySelector('#lightbox-title');
+    const lbDesc = dialog.querySelector('#lightbox-desc');
+
+    function openLightbox(img) {
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt') || '';
+        lbTitle.textContent = img.dataset.lightboxTitle || lbImg.alt;
+        lbDesc.textContent = img.dataset.lightboxCaption || '';
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        }
+    }
+
+    lightboxImages.forEach(function (img) {
+        img.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            openLightbox(img);
+        });
+        img.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                event.stopPropagation();
+                openLightbox(img);
+            }
+        });
+    });
+
+    closeBtn.addEventListener('click', function () {
+        dialog.close();
+    });
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) {
+            dialog.close();
+        }
     });
 }

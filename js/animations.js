@@ -80,7 +80,14 @@ const revealSelectors = [
     '.about-team h2',
     '.team-grid > .team-card',
     '.about-contact',
-    '.about-cta .container'
+    '.about-cta .container',
+    '.us-map-card',
+    '.map-preview-card',
+    '.cost-breakdown',
+    '.credits-section',
+    '.box-stage',
+    '.shipping-estimator',
+    '.home-impact-strip'
 ];
 
 if (!reduceMotion && 'IntersectionObserver' in window) {
