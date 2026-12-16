@@ -388,7 +388,7 @@ if (cityTabs) {
     const itemsEl = document.querySelector('#box-items');
     const imageEl = document.querySelector('#box-image');
 
-    tabButtons.forEach(function (tab) {
+    tabButtons.forEach(function (tab, idx) {
         tab.addEventListener('click', function () {
             tabButtons.forEach(function (otherTab) {
                 const isSelected = otherTab === tab;
@@ -409,6 +409,15 @@ if (cityTabs) {
                 imageEl.classList.remove('hero-art-swap');
                 void imageEl.offsetWidth;
                 imageEl.classList.add('hero-art-swap');
+            }
+        });
+        tab.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                const dir = event.key === 'ArrowRight' ? 1 : -1;
+                const nextTab = tabButtons[(idx + dir + tabButtons.length) % tabButtons.length];
+                nextTab.focus();
+                nextTab.click();
             }
         });
     });
@@ -579,6 +588,15 @@ document.querySelectorAll('[data-open-dialog]').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
         const dlg = document.getElementById(trigger.dataset.openDialog);
         if (dlg && typeof dlg.showModal === 'function') {
+            const dlgForm = dlg.querySelector('form');
+            const dlgStatus = dlg.querySelector('[id$="-dialog-status"]');
+            if (dlgForm) {
+                dlgForm.reset();
+                dlgForm.hidden = false;
+            }
+            if (dlgStatus) {
+                dlgStatus.hidden = true;
+            }
             dlg.showModal();
         }
     });
@@ -646,10 +664,14 @@ if (prefChipsWrap && subNoteArea) {
             const pref = chip.dataset.pref;
             const isActive = chip.getAttribute('aria-pressed') === 'true';
             chip.setAttribute('aria-pressed', String(!isActive));
-            const current = subNoteArea.value.trim();
-            if (!isActive && !current.includes(pref)) {
-                subNoteArea.value = current ? current + ', ' + pref : pref;
+            const parts = subNoteArea.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+            if (!isActive) {
+                if (parts.indexOf(pref) === -1) { parts.push(pref); }
+            } else {
+                const idx = parts.indexOf(pref);
+                if (idx !== -1) { parts.splice(idx, 1); }
             }
+            subNoteArea.value = parts.join(', ');
         });
     });
 }
@@ -1002,11 +1024,29 @@ if (creditsFilters) {
         copyBtn.className = 'copy-cite-btn';
         copyBtn.textContent = 'Copy';
         copyBtn.addEventListener('click', function () {
+            function markCopied() {
+                copyBtn.textContent = 'Copied!';
+                setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+            }
+            function fallbackCopy() {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    markCopied();
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(function () {
-                    copyBtn.textContent = 'Copied!';
-                    setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
-                });
+                navigator.clipboard.writeText(text).then(markCopied, fallbackCopy);
+            } else {
+                fallbackCopy();
             }
         });
         li.appendChild(copyBtn);

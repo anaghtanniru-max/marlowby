@@ -122,6 +122,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
@@ -1522,14 +1523,8 @@ legend {
 
 .maker-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.75rem;
-}
-
-@media (max-width: 900px) {
-  .maker-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .maker-card {
@@ -1831,11 +1826,19 @@ legend {
 .home-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 76vh, 760px);
+  padding: clamp(4.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 6vw, 5rem);
   text-align: left;
   background-color: var(--color-primary);
-  background-image: radial-gradient(rgba(255, 252, 235, 0.10) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(rgba(255, 252, 235, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 17, 94, 0.78) 0%, rgba(22, 17, 94, 0.56) 40%, rgba(22, 17, 94, 0.24) 72%, rgba(22, 17, 94, 0.06) 100%),
+    url("../images/photos/photo-hero-box.jpg");
+  background-size: 24px 24px, 100% 100%, cover;
+  background-position: 0 0, center, center 55%;
+  background-repeat: repeat, no-repeat, no-repeat;
   color: var(--color-light);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -1885,7 +1888,8 @@ legend {
 .home-hero-inner {
   position: relative;
   z-index: 2;
-  max-width: 720px;
+  max-width: 600px;
+  margin-left: 0;
 }
 
 .home-hero-inner h1 {
@@ -1896,6 +1900,18 @@ legend {
   margin: 0 0 1.75rem;
   max-width: 55ch;
   color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    min-height: 0;
+    background-image:
+      radial-gradient(rgba(255, 252, 235, 0.10) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(22, 17, 94, 0.86) 0%, rgba(22, 17, 94, 0.72) 100%),
+      url("../images/photos/photo-hero-box.jpg");
+    background-size: 24px 24px, 100% 100%, cover;
+    background-position: 0 0, center, center;
+  }
 }
 
 .hero-scroll-cue {
@@ -1919,7 +1935,8 @@ legend {
 }
 
 .home-peek {
-  background-color: var(--color-bg);
+  background-color: var(--color-tint);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .home-peek-grid {
@@ -2050,7 +2067,8 @@ legend {
 
 .home-about {
   text-align: center;
-  padding: 2.5rem 0;
+  background-color: var(--color-bg);
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
 }
 
 .home-about-inner {
@@ -2300,15 +2318,23 @@ main:has(.home-cta)+.site-footer {
 
 @media (max-width: 700px) {
   .home-hero {
-    padding: 1.75rem 0 2.5rem;
+    padding: 2.5rem 0 2.75rem;
   }
 
   .home-hero-grid,
   .home-steps-grid,
   .home-featured-grid,
   .explore-grid,
+  .bento-grid,
   .reviews-grid {
     grid-template-columns: 1fr;
+  }
+
+  .bento-grid .explore-card,
+  .explore-card--wide,
+  .explore-card--tall,
+  .explore-card--quote {
+    grid-column: auto;
   }
 
   .trust-list {
@@ -2595,12 +2621,13 @@ main:has(.home-cta)+.site-footer {
 
 .city-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
   margin-bottom: 0.9rem;
 }
 
 .city-tab {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 44px;
   padding: 0.45rem 0.65rem;
   border: 2px solid var(--color-primary);
@@ -4412,5 +4439,62 @@ main:has(.home-cta)+.site-footer {
 
   .faq-form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Original Maker & Story Photos ----- */
+.maker-photo,
+.story-photo {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-elevation-low);
+  cursor: zoom-in;
+}
+
+/* ----- Mobile Layout Polish (<= 700px) ----- */
+@media (max-width: 700px) {
+  .home-hero-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .maker-grid,
+  .quiz-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .map-preview-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .map-preview-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .map-preview-actions .button {
+    width: 100%;
+  }
+
+  .city-tabs {
+    gap: 0.4rem;
+  }
+
+  .city-tab {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .marlowby-dialog {
+    width: min(94vw, 540px);
+    max-height: 90vh;
+  }
+
+  .image-lightbox {
+    width: min(94vw, 760px);
+    max-height: 92vh;
   }
 }
