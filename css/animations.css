@@ -186,18 +186,12 @@ html {
 }
 
 .plan-card,
-.city-card,
-.city-tile,
-.maker-card,
-.impact-stat {
+.city-card {
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .plan-card:hover,
-.city-card:hover,
-.city-tile:hover,
-.maker-card:hover,
-.impact-stat:hover {
+.city-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(22, 17, 94, 0.12);
 }
@@ -440,6 +434,11 @@ textarea {
   transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.hero-watermark {
+  transform: translate3d(0, calc(var(--hero-scroll, 0) * 0.15px), 0);
+  will-change: transform;
+}
+
 /* Reduced motion: no movement, everything shows immediately */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -459,6 +458,14 @@ textarea {
   .reveal,
   .step-reveal {
     opacity: 1;
+    transform: none;
+  }
+
+  .hero-dot-spotlight {
+    display: none;
+  }
+
+  .hero-watermark {
     transform: none;
   }
 }

@@ -59,27 +59,19 @@ const revealSelectors = [
     '#subscribe-form > .field',
     '#subscribe-form > fieldset',
     '.order-summary',
-    '.faq h2',
     '.faq details',
-    '.steps-section h2',
-    '.box-contents h2',
     '.box-list > .box-item',
-    '.box-includes h2',
     '.includes-grid > .includes-item',
     '.shipping-info',
     '.page-cta',
     '.city-controls',
     '.city-grid > .city-card',
-    '.fiction-note',
-    '.coming-soon h2',
     '.tile-grid > .city-tile',
     '.maker-grid > .maker-card',
-    '.impact h2',
     '.impact-grid > .impact-stat',
     '.trust-list > li',
+    '.home-peek-stage',
     '.home-about-inner',
-    '.home-section h2',
-    '.home-section-link',
     '.home-featured-grid',
     '.explore-grid > .explore-card',
     '.reviews-grid > .review-card',
@@ -87,9 +79,7 @@ const revealSelectors = [
     '.home-cta .container',
     '.story-text',
     '.story-media',
-    '.about-values h2',
     '.values-grid > .value-card',
-    '.about-team h2',
     '.team-grid > .team-card',
     '.about-contact',
     '.about-cta .container',
@@ -434,13 +424,18 @@ const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 if (isFinePointer && !reduceMotion) {
     document.querySelectorAll('.city-card.postcard.city-letter, .plan-card').forEach(function (card) {
         card.classList.add('tilt-card');
+        const isPlan = card.classList.contains('plan-card');
+        const strength = isPlan ? 5 : 1.8;
+        const persp = isPlan ? '900px' : '1200px';
+        const lift = isPlan ? ' translateY(-4px)' : '';
+
         card.addEventListener('pointermove', function (event) {
             const rect = card.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
-            const rotateX = (-y * 5).toFixed(2);
-            const rotateY = (x * 5).toFixed(2);
-            card.style.transform = 'perspective(900px) translateY(-4px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
+            const rotateX = (-y * strength).toFixed(2);
+            const rotateY = (x * strength).toFixed(2);
+            card.style.transform = 'perspective(' + persp + ')' + lift + ' rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg)';
         });
         card.addEventListener('pointerleave', function () {
             card.style.transform = '';
@@ -506,4 +501,50 @@ if (planSelectButtons.length && !reduceMotion) {
             }, 520);
         });
     });
+}
+
+// ----- 12. Home hero: interactive dot-matrix spotlight & postmark scroll parallax -----
+const homeHero = document.querySelector('.home-hero');
+if (homeHero && !reduceMotion) {
+    // Cursor-revealed gold dot matrix (desktop fine pointers only)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let pointerRaf = null;
+        let lastX = -999;
+        let lastY = -999;
+
+        homeHero.addEventListener('mousemove', function (event) {
+            const rect = homeHero.getBoundingClientRect();
+            lastX = event.clientX - rect.left;
+            lastY = event.clientY - rect.top;
+            if (!pointerRaf) {
+                pointerRaf = requestAnimationFrame(function () {
+                    homeHero.style.setProperty('--mx', lastX.toFixed(1) + 'px');
+                    homeHero.style.setProperty('--my', lastY.toFixed(1) + 'px');
+                    pointerRaf = null;
+                });
+            }
+        });
+
+        homeHero.addEventListener('mouseleave', function () {
+            if (pointerRaf) {
+                cancelAnimationFrame(pointerRaf);
+                pointerRaf = null;
+            }
+            homeHero.style.setProperty('--mx', '-999px');
+            homeHero.style.setProperty('--my', '-999px');
+        });
+    }
+
+    // Gentle scroll parallax on the faint postmark/route watermark
+    let scrollRaf = null;
+    window.addEventListener('scroll', function () {
+        if (scrollRaf) { return; }
+        scrollRaf = requestAnimationFrame(function () {
+            const rect = homeHero.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                homeHero.style.setProperty('--hero-scroll', String(Math.max(0, window.scrollY)));
+            }
+            scrollRaf = null;
+        });
+    }, { passive: true });
 }

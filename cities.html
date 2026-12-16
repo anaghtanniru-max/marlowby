@@ -541,7 +541,16 @@
 
       <section class="coming-soon" aria-labelledby="coming-soon-heading">
         <h2 id="coming-soon-heading">Coming Soon</h2>
-        <div class="tile-grid">
+        <div class="ring-controls" id="coming-soon-controls" hidden>
+          <p class="ring-hint" id="ring-status" aria-live="polite">Click any city to pause and bring it to center.</p>
+          <div class="ring-buttons">
+            <button type="button" class="ring-btn" id="ring-prev" aria-label="Previous upcoming city">&#8249;</button>
+            <button type="button" class="ring-btn ring-btn--resume" id="ring-resume" hidden>Resume rotation</button>
+            <button type="button" class="ring-btn" id="ring-next" aria-label="Next upcoming city">&#8250;</button>
+          </div>
+        </div>
+        <div class="ring-stage" id="coming-soon-ring">
+          <div class="tile-grid">
           <article class="city-tile postcard-tile" data-region="Southwest" data-name="Tucson, Arizona">
             <span class="postcard-stamp postcard-stamp--mini" aria-hidden="true">
               <img src="images/logo/marlowby-logo-transparent.svg" alt="" width="24" height="22">
@@ -622,6 +631,7 @@
             <h3>Milwaukee, Wisconsin</h3>
             <p>German roots and cozy supper club dinners.</p>
           </article>
+          </div>
         </div>
       </section>
 

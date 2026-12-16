@@ -1205,3 +1205,158 @@ if (faqContactForm) {
         });
     }
 }
+
+// Cities page: Coming Soon 3D curved circular gallery
+const comingSoonRing = document.querySelector('#coming-soon-ring');
+if (comingSoonRing) {
+    const ringControls = document.querySelector('#coming-soon-controls');
+    const ringStatus = document.querySelector('#ring-status');
+    const ringPrev = document.querySelector('#ring-prev');
+    const ringNext = document.querySelector('#ring-next');
+    const ringResume = document.querySelector('#ring-resume');
+    const allTiles = Array.from(comingSoonRing.querySelectorAll('.city-tile'));
+    const reduceMotionRing = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIndex = 0;
+    let isPaused = false;
+    let ringTimer = null;
+
+    comingSoonRing.classList.add('is-ring-active');
+    if (ringControls) { ringControls.hidden = false; }
+
+    function getVisibleTiles() {
+        return allTiles.filter(function (tile) { return !tile.hidden; });
+    }
+
+    function layoutRing() {
+        const tiles = getVisibleTiles();
+        if (!tiles.length) {
+            if (ringControls) { ringControls.hidden = true; }
+            return;
+        }
+        if (ringControls) { ringControls.hidden = false; }
+        if (activeIndex >= tiles.length) { activeIndex = 0; }
+
+        const n = tiles.length;
+        const isMobile = window.innerWidth <= 700;
+        const spacing = isMobile ? 175 : 220;
+
+        tiles.forEach(function (tile, idx) {
+            let offset = idx - activeIndex;
+            if (offset > n / 2) { offset -= n; }
+            if (offset < -n / 2) { offset += n; }
+
+            const absOff = Math.abs(offset);
+            const x = offset * spacing;
+            const z = -absOff * 78;
+            const rotY = -offset * 22;
+            const scale = offset === 0 ? 1 : Math.max(0.84, 1 - absOff * 0.06);
+
+            tile.style.transform =
+                'translate(-50%, -50%) translate3d(' + x + 'px, 0, ' + z + 'px) rotateY(' + rotY + 'deg) scale(' + scale + ')';
+            tile.style.zIndex = String(20 - Math.round(absOff));
+            tile.classList.toggle('is-focused', isPaused && offset === 0);
+
+            if (!isPaused) {
+                tile.style.opacity = absOff > 2 ? '0.15' : '1';
+            } else {
+                tile.style.opacity = offset === 0 ? '1' : (absOff > 2 ? '0.15' : '0.52');
+            }
+        });
+    }
+
+    function stopAutoRotate() {
+        if (ringTimer) {
+            clearInterval(ringTimer);
+            ringTimer = null;
+        }
+    }
+
+    function startAutoRotate() {
+        stopAutoRotate();
+        if (reduceMotionRing || isPaused) { return; }
+        ringTimer = setInterval(function () {
+            const tiles = getVisibleTiles();
+            if (tiles.length > 1) {
+                activeIndex = (activeIndex + 1) % tiles.length;
+                layoutRing();
+            }
+        }, 3200);
+    }
+
+    function pauseOnTile(tile) {
+        const tiles = getVisibleTiles();
+        const idx = tiles.indexOf(tile);
+        if (idx === -1) { return; }
+
+        if (isPaused && idx === activeIndex) {
+            resumeRing();
+            return;
+        }
+
+        isPaused = true;
+        activeIndex = idx;
+        stopAutoRotate();
+        comingSoonRing.classList.add('is-ring-paused');
+        if (ringResume) { ringResume.hidden = false; }
+        if (ringStatus) {
+            ringStatus.textContent = 'Viewing ' + (tile.dataset.name || 'city') + '. Click again or Resume rotation to continue.';
+        }
+        layoutRing();
+    }
+
+    function resumeRing() {
+        isPaused = false;
+        comingSoonRing.classList.remove('is-ring-paused');
+        if (ringResume) { ringResume.hidden = true; }
+        if (ringStatus) {
+            ringStatus.textContent = 'Click any city to pause and bring it to center.';
+        }
+        layoutRing();
+        startAutoRotate();
+    }
+
+    allTiles.forEach(function (tile) {
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('role', 'button');
+        tile.addEventListener('click', function () { pauseOnTile(tile); });
+        tile.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                pauseOnTile(tile);
+            }
+        });
+    });
+
+    if (ringPrev) {
+        ringPrev.addEventListener('click', function () {
+            const tiles = getVisibleTiles();
+            if (!tiles.length) { return; }
+            activeIndex = (activeIndex - 1 + tiles.length) % tiles.length;
+            layoutRing();
+        });
+    }
+    if (ringNext) {
+        ringNext.addEventListener('click', function () {
+            const tiles = getVisibleTiles();
+            if (!tiles.length) { return; }
+            activeIndex = (activeIndex + 1) % tiles.length;
+            layoutRing();
+        });
+    }
+    if (ringResume) {
+        ringResume.addEventListener('click', resumeRing);
+    }
+
+    const citySearchInput = document.querySelector('#city-search');
+    if (citySearchInput) {
+        citySearchInput.addEventListener('input', function () { setTimeout(layoutRing, 0); });
+    }
+    document.querySelectorAll('.filter-btn[data-region]').forEach(function (btn) {
+        btn.addEventListener('click', function () { setTimeout(layoutRing, 0); });
+    });
+
+    window.addEventListener('resize', layoutRing);
+    layoutRing();
+    startAutoRotate();
+}

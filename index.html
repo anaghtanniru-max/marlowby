@@ -79,22 +79,45 @@
 
   <main id="main">
     <section class="hero home-hero">
-      <div class="container home-hero-grid">
-        <div class="home-hero-text">
-          <p class="home-tagline">Explore Your City, One Box at a Time</p>
-          <h1>A New City <span class="hero-accent">at Your Door</span> Every Month</h1>
-          <p class="lead">Every month, a box of handmade local goods from a new U.S. city lands on your doorstep.</p>
-          <div class="home-hero-actions">
-            <a class="button" href="subscribe.html">Start Your Box</a>
-            <a class="button-secondary" href="#month-heading">Peek Inside January's Box</a>
-          </div>
-          <svg class="hero-route" viewBox="0 0 260 36" width="260" height="36" fill="none" aria-hidden="true">
-            <path class="hero-route-path" d="M4 28 Q 95 4, 244 16" stroke="currentColor" stroke-width="2.5"
-              stroke-dasharray="6 6" stroke-linecap="round" />
-            <circle cx="248" cy="16" r="5" fill="currentColor" />
-          </svg>
+      <div class="hero-dot-spotlight" aria-hidden="true"></div>
+      <svg class="hero-watermark" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+        <circle cx="300" cy="128" r="88" stroke="rgba(255, 252, 235, 0.08)" stroke-width="1.5" stroke-dasharray="6 5" />
+        <circle cx="300" cy="128" r="68" stroke="rgba(255, 252, 235, 0.08)" stroke-width="1" />
+        <path d="M228 118 H372 M234 132 H366 M242 146 H358" stroke="rgba(255, 252, 235, 0.07)" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M18 214 Q145 78 296 128" stroke="rgba(255, 252, 235, 0.08)" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round" />
+        <circle cx="296" cy="128" r="4" fill="rgba(255, 252, 235, 0.10)" />
+      </svg>
+      <div class="container home-hero-inner">
+        <p class="home-tagline">Explore Your City, One Box at a Time</p>
+        <h1>A New City <span class="hero-accent">at Your Door</span> Every Month</h1>
+        <p class="lead">Every month, a box of handmade local goods from a new U.S. city lands on your doorstep.</p>
+        <div class="home-hero-actions">
+          <a class="button" href="subscribe.html">Start Your Box &#8594;</a>
+          <a class="button-secondary" href="#peek-boxes">Peek Inside January's Box</a>
         </div>
-        <div class="home-hero-media">
+        <a class="hero-scroll-cue" href="#peek-boxes" aria-label="Scroll to preview boxes">&#8964;</a>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container">
+        <ul class="trust-list">
+          <li>Ships on the 1st of every month <span class="ship-countdown" id="ship-countdown" hidden></span></li>
+          <li>Free shipping on 3- and 12-month plans</li>
+          <li>Skip or cancel anytime</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="home-section home-peek" id="peek-boxes" aria-labelledby="peek-heading">
+      <div class="container home-peek-grid">
+        <div class="home-peek-copy">
+          <span class="section-eyebrow">PEEK INSIDE</span>
+          <h2 id="peek-heading">Preview Recent City Boxes</h2>
+          <p>Switch between our featured U.S. cities to see the handmade artwork and local goods packed inside each monthly box.</p>
+          <a class="button" href="cities.html">Explore All Featured Cities</a>
+        </div>
+        <div class="home-peek-stage">
           <div class="box-showcase" aria-live="polite">
             <p class="hero-tab-cue">Select a city to preview</p>
             <div class="city-tabs" role="tablist" aria-label="Sample Monthly Boxes" hidden>
@@ -115,16 +138,6 @@
         </div>
       </div>
     </section>
-
-    <div class="trust-strip">
-      <div class="container">
-        <ul class="trust-list">
-          <li>Ships on the 1st of every month <span class="ship-countdown" id="ship-countdown" hidden></span></li>
-          <li>Free shipping on 3- and 12-month plans</li>
-          <li>Skip or cancel anytime</li>
-        </ul>
-      </div>
-    </div>
 
     <section class="home-section home-about" aria-labelledby="who-heading">
       <div class="container home-about-inner">
