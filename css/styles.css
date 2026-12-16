@@ -51,6 +51,22 @@
   --city-ca: #3B66CE;
   --city-va: #F2A85B;
 
+  /* upcoming city tile light tints (sampled from upcoming city art) */
+  --tile-az: #FBF0EB;
+  --tile-az-border: #D98564;
+  --tile-oh: #F8EEEE;
+  --tile-oh-border: #9E6666;
+  --tile-ga: #EEF5F0;
+  --tile-ga-border: #7EA38C;
+  --tile-ri: #EEF2FA;
+  --tile-ri-border: #556FA6;
+  --tile-pa: #F2F1F7;
+  --tile-pa-border: #7D7A9E;
+  --tile-al: #FAEEEB;
+  --tile-al-border: #C46B58;
+  --tile-wi: #ECF3FA;
+  --tile-wi-border: #5C8AB5;
+
   /* Google-Maps-style cartographic map tokens */
   --map-ocean-top: #D8EBF8;
   --map-ocean-bottom: #BDD9EE;
@@ -2692,16 +2708,25 @@ main:has(.home-cta)+.site-footer {
 /* Cities page Vibe Quiz */
 .vibe-quiz {
   margin-top: 4rem;
-  padding: 2rem;
+  padding: 2.5rem;
+  background-color: var(--color-primary);
+  background-image: radial-gradient(rgba(255, 252, 235, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--color-light);
+  border: 3px solid var(--color-highlight);
+  box-shadow: var(--shadow-elevation-high);
 }
 
 .vibe-quiz h2 {
   margin: 0 0 0.5rem;
+  color: var(--color-highlight);
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
 }
 
 .quiz-intro {
   margin: 0 0 1.5rem;
   max-width: 65ch;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .quiz-steps {
@@ -2712,16 +2737,21 @@ main:has(.home-cta)+.site-footer {
 
 .quiz-step {
   margin: 0;
-  padding: 1rem;
-  background-color: var(--color-light);
-  border: 1px solid var(--color-line);
+  padding: 1.15rem;
+  background-color: var(--color-paper);
+  color: var(--color-primary);
+  border: 2px solid var(--color-highlight);
   border-radius: var(--radius);
 }
 
 .quiz-step legend {
   font-size: 1rem;
+  font-weight: 700;
   margin-bottom: 0.65rem;
-  padding: 0 0.25rem;
+  padding: 0.15rem 0.5rem;
+  background-color: var(--color-highlight);
+  color: var(--color-primary);
+  border-radius: 4px;
 }
 
 .quiz-options {
@@ -2734,7 +2764,7 @@ main:has(.home-cta)+.site-footer {
   min-height: 44px;
   padding: 0.5rem 0.85rem;
   border: 2px solid var(--color-primary);
-  border-radius: var(--radius);
+  border-radius: 4px;
   background-color: var(--color-light);
   color: var(--color-primary);
   font: inherit;
@@ -2746,18 +2776,21 @@ main:has(.home-cta)+.site-footer {
 
 .quiz-option:hover {
   border-color: var(--color-accent);
+  background-color: var(--color-tint);
 }
 
 .quiz-option[aria-pressed="true"] {
-  background-color: var(--color-primary);
-  color: var(--color-light);
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .quiz-result {
   margin-top: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  background-color: var(--color-light);
-  border: 2px solid var(--color-accent);
+  padding: 1.5rem;
+  background-color: var(--color-paper);
+  color: var(--color-primary);
+  border: 3px solid var(--color-accent);
   border-radius: var(--radius);
 }
 
@@ -3911,7 +3944,8 @@ main:has(.home-cta)+.site-footer {
 }
 
 /* ----- Click-to-Expand Image Lightbox ----- */
-.carousel-img[data-lightbox-caption] {
+.carousel-img[data-lightbox-caption],
+.tile-art-img[data-lightbox-caption] {
   cursor: zoom-in;
 }
 
@@ -4204,6 +4238,170 @@ main:has(.home-cta)+.site-footer {
   .home-hero-actions .button,
   .home-hero-actions .button-secondary {
     width: 100%;
+  }
+}
+
+.tile-art-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--color-line);
+  box-shadow: var(--shadow-elevation-low);
+  background-color: var(--color-paper);
+}
+
+.city-tile.is-focused .tile-art-img {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+/* Light illustration-matched card tints for each Coming Soon city */
+.city-tile.postcard-tile[data-name="Tucson, Arizona"] {
+  background-color: var(--tile-az);
+  border-color: var(--tile-az-border);
+}
+
+.city-tile.postcard-tile[data-name="Columbus, Ohio"] {
+  background-color: var(--tile-oh);
+  border-color: var(--tile-oh-border);
+}
+
+.city-tile.postcard-tile[data-name="Savannah, Georgia"] {
+  background-color: var(--tile-ga);
+  border-color: var(--tile-ga-border);
+}
+
+.city-tile.postcard-tile[data-name="Providence, Rhode Island"] {
+  background-color: var(--tile-ri);
+  border-color: var(--tile-ri-border);
+}
+
+.city-tile.postcard-tile[data-name="Pittsburgh, Pennsylvania"] {
+  background-color: var(--tile-pa);
+  border-color: var(--tile-pa-border);
+}
+
+.city-tile.postcard-tile[data-name="Birmingham, Alabama"] {
+  background-color: var(--tile-al);
+  border-color: var(--tile-al-border);
+}
+
+.city-tile.postcard-tile[data-name="Milwaukee, Wisconsin"] {
+  background-color: var(--tile-wi);
+  border-color: var(--tile-wi-border);
+}
+
+.city-tile.postcard-tile.is-focused {
+  border-color: var(--color-accent);
+}
+
+/* Prominent Suggest a City banner */
+.page-cta--suggest {
+  padding: clamp(3rem, 6vw, 4.75rem) 2rem;
+  margin: 4.5rem 0 2.5rem;
+  background-color: var(--color-paper);
+  border: 3px solid var(--color-primary);
+  border-top: 8px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-elevation-high);
+}
+
+.page-cta--suggest h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  margin: 0 0 0.75rem;
+}
+
+.page-cta--suggest > p:first-of-type {
+  font-size: 1.15rem;
+  max-width: 52ch;
+  margin: 0 auto 1.5rem;
+}
+
+.page-cta--suggest .button {
+  padding: 0.95rem 2.25rem;
+  font-size: 1.1rem;
+}
+
+.page-cta--suggest .wishlist-bar {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.45rem 1.05rem;
+  background-color: var(--color-tint);
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ----- Home & Impact Site Icons ----- */
+.explore-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.explore-top .explore-badge {
+  margin-bottom: 0;
+}
+
+.explore-icon {
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  object-fit: contain;
+  border-radius: 4px;
+  background-color: var(--color-tint);
+  border: 1px solid var(--color-line);
+  flex-shrink: 0;
+}
+
+.explore-card--accent .explore-icon {
+  background-color: var(--color-paper);
+  border-color: var(--color-highlight);
+}
+
+.impact-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.55rem;
+  padding: 5px;
+  border-radius: 4px;
+  background-color: var(--color-tint);
+  border: 1px solid var(--color-line);
+}
+
+/* ----- Custom City Postmark Seals ----- */
+.envelope-postmark-img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+  background-color: var(--color-paper);
+  border-radius: 4px;
+  padding: 2px 6px;
+  box-shadow: var(--shadow-elevation-low);
+  flex-shrink: 0;
+}
+
+.featured-postmark-img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.65rem;
+}
+
+@media (max-width: 700px) {
+  .envelope-postmark-img {
+    height: 44px;
   }
 }
 

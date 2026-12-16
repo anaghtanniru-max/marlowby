@@ -327,6 +327,11 @@ if (impactNumbers.length && !reduceMotion && 'IntersectionObserver' in window) {
             impactObserver.unobserve(entry.target);
 
             const el = entry.target;
+            const statItem = el.closest('.home-impact-item, .impact-stat');
+            if (statItem) {
+                const statIcon = statItem.querySelector('.impact-icon');
+                if (statIcon) { statIcon.classList.add('is-popped'); }
+            }
             const match = el.textContent.trim().match(/^([^0-9]*)([0-9,]+)(.*)$/);
             if (!match) { return; }
 
@@ -547,4 +552,20 @@ if (homeHero && !reduceMotion) {
             scrollRaf = null;
         });
     }, { passive: true });
+}
+
+// ----- 13. Custom City Postmarks: ink-press stamp animation on scroll -----
+const postmarkSeals = document.querySelectorAll('.envelope-postmark-img, .featured-postmark-img');
+if (postmarkSeals.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const stampObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { return; }
+            entry.target.classList.add('is-stamped');
+            stampObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.25 });
+
+    postmarkSeals.forEach(function (seal) {
+        stampObserver.observe(seal);
+    });
 }

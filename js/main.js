@@ -1356,6 +1356,24 @@ if (comingSoonRing) {
         btn.addEventListener('click', function () { setTimeout(layoutRing, 0); });
     });
 
+    let touchStartX = 0;
+    comingSoonRing.addEventListener('touchstart', function (event) {
+        if (event.touches.length === 1) {
+            touchStartX = event.touches[0].clientX;
+        }
+    }, { passive: true });
+
+    comingSoonRing.addEventListener('touchend', function (event) {
+        if (!event.changedTouches.length) { return; }
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const tiles = getVisibleTiles();
+        if (!tiles.length || Math.abs(dx) < 40) { return; }
+        activeIndex = dx > 0
+            ? (activeIndex - 1 + tiles.length) % tiles.length
+            : (activeIndex + 1) % tiles.length;
+        layoutRing();
+    }, { passive: true });
+
     window.addEventListener('resize', layoutRing);
     layoutRing();
     startAutoRotate();
