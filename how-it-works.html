@@ -133,13 +133,13 @@
         <h2 id="box-heading">What's in a box</h2>
         <div class="box-stage" id="box-stage" hidden>
           <div class="box-stage-tabs" role="tablist" aria-label="Inside a Marlowby box">
-            <button type="button" class="box-stage-tab" role="tab" aria-selected="true" data-part="snacks">Snacks</button>
-            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="pantry">Pantry goods</button>
-            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="handmade">A handmade item</button>
-            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="guide">A city guide card</button>
-            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" data-part="story">A maker story card</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="true" aria-controls="box-stage-panel" data-part="snacks">Snacks</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" aria-controls="box-stage-panel" data-part="pantry">Pantry goods</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" aria-controls="box-stage-panel" data-part="handmade">A handmade item</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" aria-controls="box-stage-panel" data-part="guide">A city guide card</button>
+            <button type="button" class="box-stage-tab" role="tab" aria-selected="false" aria-controls="box-stage-panel" data-part="story">A maker story card</button>
           </div>
-          <div class="box-stage-panel" aria-live="polite">
+          <div class="box-stage-panel" id="box-stage-panel" role="tabpanel" aria-live="polite">
             <h3 id="stage-title">Snacks</h3>
             <p id="stage-desc">A small batch of treats to share or keep to yourself.</p>
             <p class="quiz-match" id="stage-example">January example: Blue corn &amp; green chile tortilla snacks from Albuquerque.</p>

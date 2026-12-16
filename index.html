@@ -122,12 +122,13 @@
             <p class="hero-tab-cue">Select a city to preview</p>
             <div class="city-tabs" role="tablist" aria-label="Sample Monthly Boxes" hidden>
               <button type="button" class="city-tab active" role="tab" aria-selected="true"
-                data-city="albuquerque">Albuquerque</button>
+                aria-controls="box-preview-panel" data-city="albuquerque">Albuquerque</button>
               <button type="button" class="city-tab" role="tab" aria-selected="false"
-                data-city="lafayette">Lafayette</button>
-              <button type="button" class="city-tab" role="tab" aria-selected="false" data-city="boise">Boise</button>
+                aria-controls="box-preview-panel" data-city="lafayette">Lafayette</button>
+              <button type="button" class="city-tab" role="tab" aria-selected="false"
+                aria-controls="box-preview-panel" data-city="boise">Boise</button>
             </div>
-            <div class="box-preview-card">
+            <div class="box-preview-card" id="box-preview-panel" role="tabpanel">
               <span class="box-preview-badge" id="box-badge">January Box · Albuquerque, NM</span>
               <img src="images/city-art/city-albuquerque.png" alt="Illustration of Albuquerque, New Mexico with a hot air balloon, adobe dunes, and a chile market" width="1200" height="800" class="hero-art-img" id="box-image" tabindex="0" data-lightbox-title="Albuquerque, New Mexico — January Box Illustration" data-lightbox-caption="Handmade illustration of Albuquerque featuring a hot air balloon over desert dunes, Zia sun symbols, and a chile market stand.">
               <p class="box-preview-title" id="box-title">Albuquerque, New Mexico</p>
